@@ -1,0 +1,324 @@
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const qs = new URLSearchParams(location.search);
+  const SPEED = Math.max(0.25, parseFloat(qs.get('speed')) || 1); // doar pentru teste
+  const W = ['zero', 'unu', 'doi', 'trei', 'patru', 'cinci', 'șase', 'șapte', 'opt', 'nouă', 'zece',
+    'unsprezece', 'doisprezece', 'treisprezece', 'paisprezece', 'cincisprezece'];
+  const prog = window.PROGRAM;
+  const PH = prog.phrases;
+  const fmt = (tpl, v) => tpl.replace(/\{(\w+)\}/g, (_, k) => (k in v ? v[k] : ''));
+
+  /* ---------- stocare + setări ---------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignorat */ } }
+  };
+  const settings = Object.assign(
+    { reps: prog.defaults.reps, rest: prog.defaults.rest, rate: 1, voiceOn: true, voiceURI: '' },
+    store.get('settings', {})
+  );
+  if (qs.has('reps')) settings.reps = Math.min(10, Math.max(1, parseInt(qs.get('reps'), 10) || settings.reps));
+  const saveSettings = () => store.set('settings', settings);
+  const todayKey = () => 'sessions-' + new Date().toISOString().slice(0, 10);
+
+  /* ---------- ceas care îngheață la pauză ---------- */
+  const Clock = {
+    t: 0, last: performance.now(), paused: false,
+    _sync() { const n = performance.now(); if (!this.paused) this.t += (n - this.last) * SPEED; this.last = n; },
+    now() { this._sync(); return this.t; },
+    pause() { this._sync(); this.paused = true; },
+    resume() { this._sync(); this.paused = false; }
+  };
+
+  /* ---------- semnale de control (oprește / sari / înapoi) ---------- */
+  class Sig { constructor(type) { this.type = type; } }
+  let run = { sig: null };
+  let inPlayer = false;
+  let exStart = 0;
+  let introSkip = null;
+
+  const sleep = (ms) => new Promise((res, rej) => {
+    const end = Clock.now() + ms;
+    const poll = () => {
+      if (run.sig) return rej(run.sig);
+      if (Clock.now() >= end) return res();
+      setTimeout(poll, 40);
+    };
+    poll();
+  });
+  const gate = async () => {
+    while (Clock.paused) {
+      if (run.sig) throw run.sig;
+      await new Promise((r) => setTimeout(r, 80));
+    }
+    if (run.sig) throw run.sig;
+  };
+  const cancelable = (p) => new Promise((res, rej) => {
+    let done = false;
+    p.then((v) => { done = true; res(v); }, (e) => { done = true; rej(e); });
+    const poll = () => { if (done) return; if (run.sig) return rej(run.sig); setTimeout(poll, 40); };
+    poll();
+  });
+  const say = async (text) => { await gate(); return cancelable(Voice.speak(text)); };
+  const signal = (type) => { run.sig = new Sig(type); Voice.cancel(); if (introSkip) introSkip(); };
+
+  /* ---------- UI ---------- */
+  const show = (id) => {
+    ['home', 'player', 'done'].forEach((s) => { $(s).hidden = s !== id; });
+    inPlayer = id === 'player';
+    window.scrollTo(0, 0);
+  };
+  const setCue = (t) => { $('cue').textContent = t || ''; };
+  const setTimer = (n, of) => {
+    $('timerNum').textContent = n === '' ? '' : String(n);
+    $('timerOf').textContent = of === '' ? '' : (typeof of === 'number' ? 'din ' + of : of);
+  };
+  const setRep = (r, N) => { $('repLabel').textContent = r ? `Repetarea ${r} din ${N}` : ' '; };
+  const setBar = (f) => { $('bar').style.width = Math.round(Math.min(1, Math.max(0, f)) * 100) + '%'; };
+  const setPauseBtn = (paused) => { $('btnPause').textContent = paused ? '▶ Continuă' : '⏸ Pauză'; };
+  const showExercise = (ex, i) => {
+    $('exCount').textContent = `Exercițiul ${i + 1} din ${prog.exercises.length}`;
+    $('exTitle').textContent = ex.title;
+    $('plain').textContent = ex.plain;
+    Figure.set(ex.start);
+    Figure.setHl([]);
+  };
+
+  /* ---------- ecran Acasă ---------- */
+  const estSec = (ex) => Math.round(settings.reps * (ex.steps.reduce((a, s) => a + (s.move || 2) + (s.hold || 0), 0) + 2) + 12);
+  const fmtMin = (s) => { const m = Math.round(s / 60); return m < 1 ? '< 1 min' : '≈ ' + m + ' min'; };
+
+  function renderHome() {
+    $('progSubtitle').textContent = prog.subtitle;
+    $('phaseTitle').textContent = prog.title;
+    $('phaseNote').textContent = prog.note;
+    $('perDay').textContent = prog.defaults.perDay;
+    $('todayCount').textContent = store.get(todayKey(), 0);
+    const total = prog.exercises.reduce((a, e) => a + estSec(e), 0) + (prog.exercises.length - 1) * settings.rest;
+    $('startAll').textContent = '▶ Începe tot programul';
+    $('phaseNote').textContent = `${prog.note} Durată totală: ${fmtMin(total)}.`;
+    const ol = $('exList');
+    ol.innerHTML = '';
+    prog.exercises.forEach((ex, i) => {
+      const li = document.createElement('li');
+      li.innerHTML =
+        `<div class="head"><div class="num">${i + 1}</div><div><h3></h3><div class="meta"></div></div></div>` +
+        `<p></p><details><summary>Textul din fișă</summary><span></span></details>` +
+        `<button class="btn small">▶ Doar acest exercițiu</button>`;
+      li.querySelector('h3').textContent = ex.title;
+      li.querySelector('.meta').textContent = `${settings.reps} repetări · ${fmtMin(estSec(ex))}`;
+      li.querySelector('p').textContent = ex.plain;
+      li.querySelector('details span').textContent = ex.sheet;
+      li.querySelector('button').addEventListener('click', () => start(i, true));
+      ol.appendChild(li);
+    });
+  }
+
+  /* ---------- setări ---------- */
+  function initSettings() {
+    $('setReps').value = String(settings.reps);
+    $('setRest').value = settings.rest;
+    $('setVoiceOn').checked = settings.voiceOn;
+    $('setRate').value = settings.rate;
+    $('rateVal').textContent = Number(settings.rate).toFixed(2);
+    $('setReps').onchange = (e) => { settings.reps = +e.target.value; saveSettings(); renderHome(); };
+    $('setRest').onchange = (e) => {
+      settings.rest = Math.min(60, Math.max(3, parseInt(e.target.value, 10) || 10));
+      e.target.value = settings.rest; saveSettings(); renderHome();
+    };
+    $('setVoiceOn').onchange = (e) => { settings.voiceOn = e.target.checked; saveSettings(); applyVoice(); };
+    $('setRate').oninput = (e) => {
+      settings.rate = +e.target.value; $('rateVal').textContent = settings.rate.toFixed(2); saveSettings(); applyVoice();
+    };
+    $('setVoice').onchange = (e) => { settings.voiceURI = e.target.value; saveSettings(); applyVoice(); };
+    $('testVoice').onclick = () => { Voice.unlock(); applyVoice(); Voice.enabled = true; Voice.speak(PH.test); };
+  }
+  function applyVoice() {
+    Voice.enabled = settings.voiceOn && !qs.has('mute');
+    Voice.rate = settings.rate;
+    Voice.voiceURI = settings.voiceURI;
+    $('btnVoice').textContent = Voice.enabled ? '🔊' : '🔇';
+  }
+  function fillVoices() {
+    const sel = $('setVoice');
+    const ro = Voice.voices.filter((v) => Voice.isRo(v));
+    const list = ro.length ? ro : Voice.voices;
+    sel.innerHTML = '';
+    const auto = document.createElement('option');
+    auto.value = ''; auto.textContent = ro.length ? 'Automat (română)' : 'Automat';
+    sel.appendChild(auto);
+    list.forEach((v) => {
+      const o = document.createElement('option');
+      o.value = v.voiceURI; o.textContent = `${v.name} (${v.lang})`;
+      sel.appendChild(o);
+    });
+    sel.value = settings.voiceURI;
+    const warn = $('voiceWarn');
+    if (!Voice.hasRomanian()) {
+      warn.hidden = false;
+      warn.textContent = 'Nu am găsit o voce în limba română pe acest dispozitiv. Pe Samsung: Setări → Administrare generală → ' +
+        'Conversie text în vorbire → motorul Google → Instalează datele vocale → Română. Apoi reîncarcă pagina.';
+    } else warn.hidden = true;
+  }
+
+  /* ---------- wake lock (ecranul rămâne aprins) ---------- */
+  let wl = null;
+  async function wake() { try { if ('wakeLock' in navigator) wl = await navigator.wakeLock.request('screen'); } catch (e) { wl = null; } }
+  function unwake() { try { if (wl) wl.release(); } catch (e) { /* ignorat */ } wl = null; }
+  document.addEventListener('visibilitychange', () => {
+    if (!inPlayer) return;
+    if (document.visibilityState === 'visible') wake();
+    else if (!Clock.paused) pause();
+  });
+
+  /* ---------- pauză ---------- */
+  function pause() { Clock.pause(); Voice.cancel(); setPauseBtn(true); }
+  function resume() { Clock.resume(); setPauseBtn(false); }
+
+  /* ---------- derularea exercițiilor ---------- */
+  async function runStep(st) {
+    await gate();
+    setCue(st.label || st.cue);
+    setTimer('', '');
+    Figure.setHl(st.hl || []);
+    const mv = Figure.tween(st.pose, st.move || 2);
+    const sp = say(st.cue);
+    await Promise.all([cancelable(mv), sp]);
+    if (st.hold) {
+      for (let k = 1; k <= st.hold; k++) {
+        await gate();
+        setTimer(k, st.hold);
+        Voice.speak(W[k]);
+        await sleep(1000);
+      }
+      setTimer('', '');
+    }
+  }
+
+  async function runExercise(i) {
+    const ex = prog.exercises[i];
+    const N = settings.reps;
+    exStart = Clock.now();
+    showExercise(ex, i);
+    setTimer('', '');
+    setRep(0, N);
+    setBar(0);
+    setCue('Pregătește-te');
+
+    const skip = new Promise((r) => { introSkip = r; });
+    $('btnGo').hidden = false;
+    const intro = (async () => {
+      await say(fmt(PH.exIntro, { i: W[i + 1], title: ex.title, intro: ex.intro }));
+      await sleep(2500);
+    })();
+    try { await Promise.race([cancelable(intro), skip]); } finally { introSkip = null; $('btnGo').hidden = true; }
+    await gate();
+
+    const total = N * ex.steps.length;
+    let done = 0;
+    for (let r = 1; r <= N; r++) {
+      setRep(r, N);
+      await say(N > 1 && r === N ? PH.repLast : r === 1 ? fmt(PH.repFirst, { n: W[r], N: W[N] }) : fmt(PH.repN, { n: W[r] }));
+      for (const st of ex.steps) {
+        await runStep(st);
+        setBar(++done / total);
+      }
+    }
+    Figure.setHl([]);
+    setCue('Bravo! Exercițiu terminat');
+    await say(PH.exDone);
+    await sleep(600);
+  }
+
+  async function runRest(nextIdx) {
+    const next = prog.exercises[nextIdx];
+    const T = settings.rest;
+    Figure.set(next.start);
+    $('exCount').textContent = `Urmează: exercițiul ${nextIdx + 1} din ${prog.exercises.length}`;
+    $('exTitle').textContent = next.title;
+    $('plain').textContent = next.plain;
+    setCue('Pauză');
+    setRep(0, 0);
+    Voice.speak(fmt(PH.rest, { T: W[T] || T, next: next.title }));
+    for (let k = T; k >= 1; k--) {
+      await gate();
+      setTimer(k, 'sec');
+      await sleep(1000);
+    }
+    setTimer('', '');
+  }
+
+  async function start(from, only) {
+    Voice.unlock();
+    applyVoice();
+    Voice.preload();
+    run = { sig: null };
+    Clock.t = 0; Clock.last = performance.now(); Clock.paused = false;
+    setPauseBtn(false);
+    show('player');
+    wake();
+    const N = prog.exercises.length;
+    let i = from;
+    while (i < N) {
+      try {
+        await runExercise(i);
+        if (only) break;
+        if (i < N - 1) await runRest(i + 1);
+        i++;
+      } catch (sig) {
+        if (!(sig instanceof Sig)) throw sig;
+        run.sig = null;
+        Clock.resume(); setPauseBtn(false);
+        if (sig.type === 'stop') { goHome(); return; }
+        if (sig.type === 'next') { if (only) { goHome(); return; } i++; }
+        else if (sig.type === 'prev') { if (Clock.now() - exStart < 5000) i = Math.max(0, i - 1); }
+      }
+    }
+    // terminat
+    const key = todayKey();
+    store.set(key, store.get(key, 0) + 1);
+    unwake();
+    show('done');
+    $('doneTitle').textContent = only ? 'Exercițiu terminat' : 'Ai terminat ' + prog.title + '!';
+    $('doneText').textContent = `Sesiuni făcute azi: ${store.get(key, 0)} din ${prog.defaults.perDay}.`;
+    if (!only) { applyVoice(); Voice.speak(PH.phaseDone); }
+  }
+
+  function goHome() {
+    Voice.cancel();
+    unwake();
+    renderHome();
+    show('home');
+  }
+
+  /* ---------- evenimente ---------- */
+  $('startAll').addEventListener('click', () => start(0, false));
+  $('btnStop').addEventListener('click', () => signal('stop'));
+  $('btnNext').addEventListener('click', () => signal('next'));
+  $('btnPrev').addEventListener('click', () => signal('prev'));
+  $('btnGo').addEventListener('click', () => { Voice.cancel(); if (introSkip) introSkip(); });
+  $('btnPause').addEventListener('click', () => { if (Clock.paused) resume(); else pause(); });
+  $('btnVoice').addEventListener('click', () => {
+    settings.voiceOn = !settings.voiceOn; saveSettings(); applyVoice(); $('setVoiceOn').checked = settings.voiceOn;
+    if (!Voice.enabled) Voice.cancel();
+  });
+  $('btnHome').addEventListener('click', goHome);
+
+  /* ---------- pornire ---------- */
+  Figure.init($('fig'), () => Clock.now());
+  (function frame() { Figure.update(); requestAnimationFrame(frame); })();
+  Voice.onVoices = fillVoices;
+  Voice.init();
+  fillVoices();
+  initSettings();
+  applyVoice();
+  renderHome();
+  show('home');
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').catch(() => { /* ignorat */ });
+  }
+  if (navigator.onLine) setTimeout(() => Voice.warmCache(), 1500);
+  window.__app = { start, settings, Clock, Figure };
+})();

@@ -12,6 +12,7 @@
   // exercițiile cu „variante" (ex. genunchii tot mai puțin îndoiți) folosesc prima variantă pentru demonstrație și estimări
   PROGRAMS.forEach((p) => p.exercises.forEach((ex) => { if (!ex.steps && ex.variants) ex.steps = ex.variants[0]; }));
   const fmt = (tpl, v) => tpl.replace(/\{(\w+)\}/g, (_, k) => (k in v ? v[k] : ''));
+  const GO = 'Și!';
   // exercițiile din fișe pot avea: reps (repetări fixe), sets (serii), sides (părți: câte o variantă de pași pentru fiecare)
   const exInfo = (ex, p) => ({ N: ex.reps || repsOf(p), sets: ex.sets || 1, sides: ex.sides || null });
   const stepsFor = (ex, info, sideIdx, r) => {
@@ -263,6 +264,8 @@
     const sp = st.quiet ? Promise.resolve() : say(st.cue); // pașii „quiet" nu repetă indicația vocală
     await Promise.all([cancelable(mv), sp]);
     if (st.hold) {
+      // „... ține zece secunde. Și! 1, 2, 3 ..." – un semnal scurt înainte de numărătoare
+      await say(GO);
       for (let k = 1; k <= st.hold; k++) {
         await gate();
         setTimer(k, st.hold);
@@ -302,6 +305,7 @@
       t.push(fmt(PH.setRest, { T: W[T] || T }));
     }
     for (let k = 1; k <= 10; k++) t.push(W[k]);
+    t.push(GO);
     const nxt = prog.exercises[i + 1];
     if (nxt) t.push(fmt(PH.rest, { T: W[T] || T, next: nxt.title }));
     return t;

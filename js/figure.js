@@ -1,9 +1,10 @@
 /* Manechin animat desenat în SVG.
  * Familii de vedere:
  *  - lateral (supine*, prone, seated*, standing*, quad*, lunge, floorSit): x spre dreapta, y în sus
- *    (0 = podeaua); membrele sunt rezolvate cu IK pe două segmente. În vederile cu capul la stânga
- *    (culcat, patru labe) membrul „apropiat" este cel stâng; în vederile cu fața spre dreapta
- *    (așezat, în picioare) membrul apropiat este cel drept.
+ *    (0 = podeaua); membrele sunt rezolvate cu IK pe două segmente. Partea persoanei vizibilă din lateral
+ *    („apropiată", desenată în față): culcat pe spate, capul la stânga: DREAPTA (de aceea flipLR: „legL"/„armL"
+ *    din date se desenează în planul îndepărtat); culcat pe burtă și patru labe, capul la stânga: STÂNGA;
+ *    așezat, în picioare, fandare, fața spre dreapta: DREAPTA (legL/armL din cod = membrele drepte).
  *  - top / topHook: persoană culcată pe spate văzută de sus (capul jos, picioarele sus pe ecran);
  *  - topSeat: persoană așezată văzută de sus (privește în sus pe ecran);
  *  - back*: persoană văzută din spate (în picioare sau așezată), cu înclinare laterală (lean);
@@ -58,12 +59,12 @@
   /* ---------- poze laterale ---------- */
   const SIDE_BASE = {
     pillow: 0, roll: 0, wall: 0, wallGlow: 0, footRot: 90, neckAng: 0, headDx: 0, stick: 0, faceSign: 1,
-    glow: 0, chair: 0, chairBack: 0
+    flipLR: 0, glow: 0, chair: 0, chairBack: 0
   };
   const mkSide = (defs) => (o) => Object.assign({}, SIDE_BASE, defs, o);
 
   const supine = mkSide({
-    view: 'supine', hip: HIP, torso: 180, arch: 6,
+    view: 'supine', flipLR: 1, hip: HIP, torso: 180, arch: 6,
     legL: leg(rh(201, -6)), legR: leg(rh(200, -2)),
     armL: arm(rs(135, -8), 1), armR: arm(rs(134, -3), 1)
   });
@@ -317,6 +318,8 @@
     lungeBHold: lungeBase({ legL: leg([390, 9]), legR: leg([148, 11]), torso: 100, armR: arm([290, 408], 1) }),
     crossA: seated({ torso: 75, legL: legS([398, 122], 1, [372, 140]), armL: arm([396, 126], 1), armR: arm([394, 112], 1) }),
     crossBend: seated({ torso: 45, legL: legS([398, 122], 1, [372, 140]), armL: arm([396, 126], 1), armR: arm([394, 112], 1) }),
+    crossB: seated({ torso: 75, legR: legS([398, 122], 1, [372, 140]), armR: arm([396, 126], 1), armL: arm([394, 112], 1) }),
+    crossBendB: seated({ torso: 45, legR: legS([398, 122], 1, [372, 140]), armR: arm([396, 126], 1), armL: arm([394, 112], 1) }),
     hookGlow: supine(Object.assign({}, hookLegs, { arch: 0, glow: 1 })),
     hookArch: supine(Object.assign({}, hookLegs, { arch: 14 })),
     quadHollow: quad({ torso: 168, arch: -9 }),
@@ -860,10 +863,13 @@
         hand.setAttribute('fill', c);
         return r.end;
       };
-      drawLeg(this.legR, p.legR, 'far', hl.has('legR'));
-      drawLeg(this.legL, p.legL, 'near', hl.has('legL'));
-      drawArm(this.armR, p.armR, 'far', hl.has('armR'), this.hands.R);
-      const eL = drawArm(this.armL, p.armL, 'near', hl.has('armL'), this.hands.L);
+      // Culcat pe spate cu capul la stânga, spre privitor este partea DREAPTĂ a persoanei (flipLR):
+      // membrul stâng („legL"/„armL" din date) se desenează atunci în planul îndepărtat.
+      const fl = p.flipLR > 0.5;
+      drawLeg(this.legR, fl ? p.legL : p.legR, 'far', hl.has(fl ? 'legL' : 'legR'));
+      drawLeg(this.legL, fl ? p.legR : p.legL, 'near', hl.has(fl ? 'legR' : 'legL'));
+      drawArm(this.armR, fl ? p.armL : p.armR, 'far', hl.has(fl ? 'armL' : 'armR'), this.hands.R);
+      const eL = drawArm(this.armL, fl ? p.armR : p.armL, 'near', hl.has(fl ? 'armR' : 'armL'), this.hands.L);
       // bastonul, văzut din lateral, apare ca o secțiune circulară în mâini
       if (p.stick > 0.5) {
         this.stickDot.setAttribute('cx', X(eL[0])); this.stickDot.setAttribute('cy', Y(eL[1]));

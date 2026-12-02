@@ -65,8 +65,8 @@ window.PROGRAMS.push({
           { "cue": "Revino drept.", "label": "Revino drept", "pose": "seatedUp", "move": 3, "hl": [] }
         ],
         [
-          { "cue": "Glezna stângă peste genunchiul drept, cu mâna dreaptă. Palma stângă pe genunchiul stâng.", "label": "Glezna peste genunchiul opus", "pose": "crossA", "move": 3.5, "hl": ["legL"] },
-          { "cue": "Apleacă trunchiul înainte, cu coloana lombară dreaptă. Ține cinci secunde.", "label": "Apleacă-te, spatele drept", "pose": "crossBend", "move": 3.5, "hold": 5, "hl": ["legL", "back"] },
+          { "cue": "Glezna stângă peste genunchiul drept, cu mâna dreaptă. Palma stângă pe genunchiul stâng.", "label": "Glezna peste genunchiul opus", "pose": "crossB", "move": 3.5, "hl": ["legR"] },
+          { "cue": "Apleacă trunchiul înainte, cu coloana lombară dreaptă. Ține cinci secunde.", "label": "Apleacă-te, spatele drept", "pose": "crossBendB", "move": 3.5, "hold": 5, "hl": ["legR", "back"] },
           { "cue": "Revino drept.", "label": "Revino drept", "pose": "seatedUp", "move": 3, "hl": [] }
         ]
       ]

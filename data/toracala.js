@@ -80,18 +80,18 @@ window.PROGRAMS.push({
       "plain": "Întins pe o parte, cu genunchii îndoiți și o pernă între ei, brațele întinse înainte cu palmele împreunate. Ridică palma de sus și deschide brațul în spate, privind-o cu capul, cât permite mobilitatea. Cu cealaltă palmă ții bazinul pe loc. Vederea e de sus. 2 serii de 10 repetări pe fiecare parte.",
       "intro": "Întinde-te pe o parte, cu genunchii îndoiți și o pernă între ei, cu brațele întinse înainte, palmele împreunate. Ridică palma de sus și deschide brațul în spate, privind-o cu capul, cât permite mobilitatea. Cu cealaltă palmă ții bazinul pe loc. Două serii de zece repetări pe fiecare parte.",
       "view": "lieView",
-      "start": "lieClosedL",
+      "start": "lieClosedR",
       "reps": 10,
       "sets": 2,
       "sides": ["Pe partea stângă, rotație spre dreapta.", "Pe partea dreaptă, rotație spre stânga."],
       "variants": [
         [
-          { "cue": "Ridică palma dreaptă și deschide brațul spre dreapta, privind-o cu capul. Expiră.", "label": "Brațul drept se deschide", "pose": "lieOpenL", "move": 4, "hl": ["armL", "head"] },
-          { "cue": "Revino, palmele împreunate.", "label": "Revino, palmele împreunate", "pose": "lieClosedL", "move": 3.5, "hl": [] }
+          { "cue": "Ridică palma dreaptă și deschide brațul spre dreapta, privind-o cu capul. Expiră.", "label": "Brațul drept se deschide", "pose": "lieOpenR", "move": 4, "hl": ["armL", "head"] },
+          { "cue": "Revino, palmele împreunate.", "label": "Revino, palmele împreunate", "pose": "lieClosedR", "move": 3.5, "hl": [] }
         ],
         [
-          { "cue": "Ridică palma stângă și deschide brațul spre stânga, privind-o cu capul. Expiră.", "label": "Brațul stâng se deschide", "pose": "lieOpenR", "move": 4, "hl": ["armL", "head"] },
-          { "cue": "Revino, palmele împreunate.", "label": "Revino, palmele împreunate", "pose": "lieClosedR", "move": 3.5, "hl": [] }
+          { "cue": "Ridică palma stângă și deschide brațul spre stânga, privind-o cu capul. Expiră.", "label": "Brațul stâng se deschide", "pose": "lieOpenL", "move": 4, "hl": ["armL", "head"] },
+          { "cue": "Revino, palmele împreunate.", "label": "Revino, palmele împreunate", "pose": "lieClosedL", "move": 3.5, "hl": [] }
         ]
       ]
     },

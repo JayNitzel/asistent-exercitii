@@ -10,6 +10,7 @@ window.AUDIO_MANIFEST = {
  "opt": "audio/c_a60d67244307.mp3",
  "nouă": "audio/c_d2b7c34babf2.mp3",
  "zece": "audio/c_17f512b59871.mp3",
+ "Și!": "audio/c_9ba3809f4c46.mp3",
  "Repetarea unu din patru.": "audio/c_c15e78084860.mp3",
  "Repetarea unu din cinci.": "audio/c_1a794bb3679a.mp3",
  "Repetarea unu din șase.": "audio/c_149a7b3ff7f3.mp3",

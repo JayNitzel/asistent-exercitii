@@ -132,7 +132,16 @@
       settings.rate = +e.target.value; $('rateVal').textContent = settings.rate.toFixed(2); saveSettings(); applyVoice();
     };
     $('setVoice').onchange = (e) => { settings.voiceURI = e.target.value; saveSettings(); applyVoice(); };
-    $('testVoice').onclick = () => { Voice.unlock(); applyVoice(); Voice.enabled = true; Voice.speak(PH.test); };
+    $('testVoice').onclick = async () => {
+      Voice.unlock(); applyVoice(); Voice.enabled = true; Voice.preload();
+      Voice.last.error = '';
+      const box = $('voiceDiag');
+      box.hidden = false; box.textContent = 'Se redă…';
+      const t = performance.now();
+      await Voice.speak(PH.test);
+      const ms = Math.round(performance.now() - t);
+      box.textContent = Voice.diag(ms) + (ms < 400 ? '\n⚠ Redarea a fost prea scurtă: probabil nu se aude nimic.' : '');
+    };
   }
   function applyVoice() {
     Voice.enabled = settings.voiceOn && !qs.has('mute');

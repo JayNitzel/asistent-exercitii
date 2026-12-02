@@ -9,6 +9,8 @@
   let prog = PROGRAMS[0];
   let PH = prog.phrases;
   const setProg = (idx) => { prog = PROGRAMS[idx]; PH = prog.phrases; };
+  // exercițiile cu „variante" (ex. genunchii tot mai puțin îndoiți) folosesc prima variantă pentru demonstrație și estimări
+  PROGRAMS.forEach((p) => p.exercises.forEach((ex) => { if (!ex.steps && ex.variants) ex.steps = ex.variants[0]; }));
   const fmt = (tpl, v) => tpl.replace(/\{(\w+)\}/g, (_, k) => (k in v ? v[k] : ''));
 
   /* ---------- stocare + setări ---------- */
@@ -17,11 +19,16 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignorat */ } }
   };
   const settings = Object.assign(
-    { reps: prog.defaults.reps, rest: prog.defaults.rest, rate: 1, voiceOn: true, voiceURI: '' },
+    { repsBy: {}, rest: prog.defaults.rest, rate: 1, voiceOn: true, voiceURI: '' },
     store.get('settings', {})
   );
-  if (qs.has('reps')) settings.reps = Math.min(10, Math.max(1, parseInt(qs.get('reps'), 10) || settings.reps));
+  if (!settings.repsBy) settings.repsBy = {};
   const saveSettings = () => store.set('settings', settings);
+  // numărul de repetări: setarea utilizatorului pentru program, altfel valoarea implicită a programului
+  const repsOf = (p) => {
+    if (qs.has('reps')) return Math.min(10, Math.max(1, parseInt(qs.get('reps'), 10) || p.defaults.reps));
+    return settings.repsBy[p.id] || p.defaults.reps;
+  };
   const todayKey = (p) => {
     const d = new Date(); // data locală, nu UTC
     const ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -92,24 +99,25 @@
   };
 
   /* ---------- ecran Acasă ---------- */
-  const estSec = (ex) => Math.round(settings.reps * (ex.steps.reduce((a, s) => a + (s.move || 2) + (s.hold || 0), 0) + 2) + 12);
+  const estSec = (ex, p) => Math.round(repsOf(p) * (ex.steps.reduce((a, s) => a + (s.move || 2) + (s.hold || 0), 0) + 2) + 12);
   const fmtMin = (s) => { const m = Math.round(s / 60); return m < 1 ? '< 1 min' : '≈ ' + m + ' min'; };
 
   function renderHome() {
-    $('progSubtitle').textContent = PROGRAMS[0].subtitle;
     const box = $('phases');
     const openIdx = Array.from(box.querySelectorAll('details.exs')).map((d) => d.open);
     box.innerHTML = '';
     PROGRAMS.forEach((p, pi) => {
-      const total = p.exercises.reduce((a, e) => a + estSec(e), 0) + (p.exercises.length - 1) * settings.rest;
+      const total = p.exercises.reduce((a, e) => a + estSec(e, p), 0) + (p.exercises.length - 1) * settings.rest;
       const sec = document.createElement('section');
       sec.className = 'card';
       sec.innerHTML =
-        '<h2></h2><p class="mute note1"></p>' +
+        '<h2></h2><p class="mute sub1"></p><p class="mute note1"></p>' +
         '<p class="today">Azi: <b></b> din <span></span> sesiuni făcute</p>' +
         '<button class="btn primary big">▶ Începe tot programul</button>' +
         '<details class="exs"><summary></summary><ol class="exlist"></ol></details>';
       sec.querySelector('h2').textContent = p.title;
+      sec.querySelector('.sub1').textContent = p.subtitle || '';
+      sec.querySelector('.sub1').hidden = !p.subtitle;
       sec.querySelector('.note1').textContent = `${p.note} Durată totală: ${fmtMin(total)}.`;
       sec.querySelector('.today b').textContent = store.get(todayKey(p), 0);
       sec.querySelector('.today span').textContent = p.defaults.perDay;
@@ -125,7 +133,7 @@
           `<p></p><details><summary>Textul din fișă</summary><span></span></details>` +
           `<button class="btn small">▶ Doar acest exercițiu</button>`;
         li.querySelector('h3').textContent = ex.title;
-        li.querySelector('.meta').textContent = `${settings.reps} repetări · ${fmtMin(estSec(ex))}`;
+        li.querySelector('.meta').textContent = `${repsOf(p)} repetări · ${fmtMin(estSec(ex, p))}`;
         li.querySelector('p').textContent = ex.plain;
         li.querySelector('details span').textContent = ex.sheet;
         li.querySelector('button').addEventListener('click', () => start(pi, i, true));
@@ -137,12 +145,24 @@
 
   /* ---------- setări ---------- */
   function initSettings() {
-    $('setReps').value = String(settings.reps);
+    // câte o alegere de repetări pentru fiecare program
+    const box = $('repSettings');
+    box.innerHTML = '';
+    PROGRAMS.forEach((p) => {
+      const lab = document.createElement('label');
+      lab.append(`Repetări – ${p.title}`);
+      const sel = document.createElement('select');
+      const [lo, hi] = p.repsRange || [p.defaults.reps, p.defaults.reps];
+      for (let n = lo; n <= hi; n++) { const o = document.createElement('option'); o.value = o.textContent = String(n); sel.appendChild(o); }
+      sel.value = String(settings.repsBy[p.id] || p.defaults.reps);
+      sel.onchange = () => { settings.repsBy[p.id] = +sel.value; saveSettings(); renderHome(); };
+      lab.appendChild(sel);
+      box.appendChild(lab);
+    });
     $('setRest').value = settings.rest;
     $('setVoiceOn').checked = settings.voiceOn;
     $('setRate').value = settings.rate;
     $('rateVal').textContent = Number(settings.rate).toFixed(2);
-    $('setReps').onchange = (e) => { settings.reps = +e.target.value; saveSettings(); renderHome(); };
     $('setRest').onchange = (e) => {
       settings.rest = Math.min(60, Math.max(3, parseInt(e.target.value, 10) || 10));
       e.target.value = settings.rest; saveSettings(); renderHome();
@@ -212,7 +232,7 @@
     setTimer('', '');
     Figure.setHl(st.hl || []);
     const mv = Figure.tween(st.pose, st.move || 2);
-    const sp = say(st.cue);
+    const sp = st.quiet ? Promise.resolve() : say(st.cue); // pașii „quiet" nu repetă indicația vocală
     await Promise.all([cancelable(mv), sp]);
     if (st.hold) {
       for (let k = 1; k <= st.hold; k++) {
@@ -243,7 +263,9 @@
 
   async function runExercise(i) {
     const ex = prog.exercises[i];
-    const N = settings.reps;
+    const N = repsOf(prog);
+    // variante: repetările se împart în părți egale între variante (ex. genunchii tot mai puțin îndoiți)
+    const stepsFor = (r) => (ex.variants ? ex.variants[Math.min(ex.variants.length - 1, Math.floor(((r - 1) * ex.variants.length) / N))] : ex.steps);
     exStart = Clock.now();
     showExercise(ex, i);
     setTimer('', '');
@@ -275,12 +297,13 @@
     setCue('Pregătește-te');
     await gate();
 
-    const total = N * ex.steps.length;
+    let total = 0;
+    for (let r = 1; r <= N; r++) total += stepsFor(r).length;
     let done = 0;
     for (let r = 1; r <= N; r++) {
       setRep(r, N);
       await say(N > 1 && r === N ? PH.repLast : r === 1 ? fmt(PH.repFirst, { n: W[r], N: W[N] }) : fmt(PH.repN, { n: W[r] }));
-      for (const st of ex.steps) {
+      for (const st of stepsFor(r)) {
         await runStep(st);
         setBar(++done / total);
       }
@@ -341,7 +364,7 @@
     store.set(key, store.get(key, 0) + 1);
     unwake();
     show('done');
-    $('doneTitle').textContent = only ? 'Exercițiu terminat' : 'Ai terminat ' + prog.title + '!';
+    $('doneTitle').textContent = only ? 'Exercițiu terminat' : 'Ai terminat: ' + prog.title;
     $('doneText').textContent = `Sesiuni făcute azi: ${store.get(key, 0)} din ${prog.defaults.perDay}.`;
     if (!only) { applyVoice(); Voice.speak(PH.phaseDone); }
   }

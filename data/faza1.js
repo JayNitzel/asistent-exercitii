@@ -8,6 +8,7 @@ window.PROGRAMS.push({
   "subtitle": "Programul Williams · coloana lombară",
   "note": "Fiecare exercițiu se repetă de 5-7 ori, de 2 ori pe zi.",
   "defaults": { "reps": 6, "rest": 10, "perDay": 2 },
+  "repsRange": [5, 7],
   "phrases": {
     "repFirst": "Repetarea {n} din {N}.",
     "repN": "Repetarea {n}.",

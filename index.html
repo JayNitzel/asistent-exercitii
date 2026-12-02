@@ -15,7 +15,7 @@
 <main id="home" class="screen">
   <header class="hero">
     <h1>Asistent exerciții</h1>
-    <p id="progSubtitle"></p>
+    <p id="progSubtitle">Recuperare medicală · exerciții ghidate</p>
   </header>
 
   <div id="phases"></div>
@@ -23,9 +23,7 @@
   <details id="settings" class="card">
     <summary>Setări</summary>
     <div class="set-grid">
-      <label>Repetări / exercițiu
-        <select id="setReps"><option>5</option><option>6</option><option>7</option></select>
-      </label>
+      <div id="repSettings" class="set-grid"></div>
       <label>Pauză între exerciții (sec)
         <input id="setRest" type="number" min="3" max="60" step="1">
       </label>
@@ -84,6 +82,9 @@
 
 <script src="data/faza1.js"></script>
 <script src="data/faza2.js"></script>
+<script src="data/faza3.js"></script>
+<script src="data/cervical.js"></script>
+<script src="data/baston.js"></script>
 <script src="audio/manifest.js"></script>
 <script src="js/figure.js"></script>
 <script src="js/voice.js"></script>

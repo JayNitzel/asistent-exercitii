@@ -5,8 +5,10 @@
   const SPEED = Math.max(0.25, parseFloat(qs.get('speed')) || 1); // doar pentru teste
   const W = ['zero', 'unu', 'doi', 'trei', 'patru', 'cinci', 'șase', 'șapte', 'opt', 'nouă', 'zece',
     'unsprezece', 'doisprezece', 'treisprezece', 'paisprezece', 'cincisprezece'];
-  const prog = window.PROGRAM;
-  const PH = prog.phrases;
+  const PROGRAMS = window.PROGRAMS;
+  let prog = PROGRAMS[0];
+  let PH = prog.phrases;
+  const setProg = (idx) => { prog = PROGRAMS[idx]; PH = prog.phrases; };
   const fmt = (tpl, v) => tpl.replace(/\{(\w+)\}/g, (_, k) => (k in v ? v[k] : ''));
 
   /* ---------- stocare + setări ---------- */
@@ -20,7 +22,11 @@
   );
   if (qs.has('reps')) settings.reps = Math.min(10, Math.max(1, parseInt(qs.get('reps'), 10) || settings.reps));
   const saveSettings = () => store.set('settings', settings);
-  const todayKey = () => 'sessions-' + new Date().toISOString().slice(0, 10);
+  const todayKey = (p) => {
+    const d = new Date(); // data locală, nu UTC
+    const ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    return 'sessions-' + p.id + '-' + ymd;
+  };
 
   /* ---------- ceas care îngheață la pauză ---------- */
   const Clock = {
@@ -90,28 +96,42 @@
   const fmtMin = (s) => { const m = Math.round(s / 60); return m < 1 ? '< 1 min' : '≈ ' + m + ' min'; };
 
   function renderHome() {
-    $('progSubtitle').textContent = prog.subtitle;
-    $('phaseTitle').textContent = prog.title;
-    $('phaseNote').textContent = prog.note;
-    $('perDay').textContent = prog.defaults.perDay;
-    $('todayCount').textContent = store.get(todayKey(), 0);
-    const total = prog.exercises.reduce((a, e) => a + estSec(e), 0) + (prog.exercises.length - 1) * settings.rest;
-    $('startAll').textContent = '▶ Începe tot programul';
-    $('phaseNote').textContent = `${prog.note} Durată totală: ${fmtMin(total)}.`;
-    const ol = $('exList');
-    ol.innerHTML = '';
-    prog.exercises.forEach((ex, i) => {
-      const li = document.createElement('li');
-      li.innerHTML =
-        `<div class="head"><div class="num">${i + 1}</div><div><h3></h3><div class="meta"></div></div></div>` +
-        `<p></p><details><summary>Textul din fișă</summary><span></span></details>` +
-        `<button class="btn small">▶ Doar acest exercițiu</button>`;
-      li.querySelector('h3').textContent = ex.title;
-      li.querySelector('.meta').textContent = `${settings.reps} repetări · ${fmtMin(estSec(ex))}`;
-      li.querySelector('p').textContent = ex.plain;
-      li.querySelector('details span').textContent = ex.sheet;
-      li.querySelector('button').addEventListener('click', () => start(i, true));
-      ol.appendChild(li);
+    $('progSubtitle').textContent = PROGRAMS[0].subtitle;
+    const box = $('phases');
+    const openIdx = Array.from(box.querySelectorAll('details.exs')).map((d) => d.open);
+    box.innerHTML = '';
+    PROGRAMS.forEach((p, pi) => {
+      const total = p.exercises.reduce((a, e) => a + estSec(e), 0) + (p.exercises.length - 1) * settings.rest;
+      const sec = document.createElement('section');
+      sec.className = 'card';
+      sec.innerHTML =
+        '<h2></h2><p class="mute note1"></p>' +
+        '<p class="today">Azi: <b></b> din <span></span> sesiuni făcute</p>' +
+        '<button class="btn primary big">▶ Începe tot programul</button>' +
+        '<details class="exs"><summary></summary><ol class="exlist"></ol></details>';
+      sec.querySelector('h2').textContent = p.title;
+      sec.querySelector('.note1').textContent = `${p.note} Durată totală: ${fmtMin(total)}.`;
+      sec.querySelector('.today b').textContent = store.get(todayKey(p), 0);
+      sec.querySelector('.today span').textContent = p.defaults.perDay;
+      sec.querySelector('.btn.primary').addEventListener('click', () => start(pi, 0, false));
+      const det = sec.querySelector('details.exs');
+      det.querySelector('summary').textContent = `Exercițiile (${p.exercises.length})`;
+      if (openIdx[pi]) det.open = true;
+      const ol = det.querySelector('ol');
+      p.exercises.forEach((ex, i) => {
+        const li = document.createElement('li');
+        li.innerHTML =
+          `<div class="head"><div class="num">${i + 1}</div><div><h3></h3><div class="meta"></div></div></div>` +
+          `<p></p><details><summary>Textul din fișă</summary><span></span></details>` +
+          `<button class="btn small">▶ Doar acest exercițiu</button>`;
+        li.querySelector('h3').textContent = ex.title;
+        li.querySelector('.meta').textContent = `${settings.reps} repetări · ${fmtMin(estSec(ex))}`;
+        li.querySelector('p').textContent = ex.plain;
+        li.querySelector('details span').textContent = ex.sheet;
+        li.querySelector('button').addEventListener('click', () => start(pi, i, true));
+        ol.appendChild(li);
+      });
+      box.appendChild(sec);
     });
   }
 
@@ -138,7 +158,7 @@
       const box = $('voiceDiag');
       box.hidden = false; box.textContent = 'Se redă…';
       const t = performance.now();
-      await Voice.speak(PH.test);
+      await Voice.speak(PROGRAMS[0].phrases.test);
       const ms = Math.round(performance.now() - t);
       box.textContent = Voice.diag(ms) + (ms < 400 ? '\n⚠ Redarea a fost prea scurtă: probabil nu se aude nimic.' : '');
     };
@@ -289,7 +309,8 @@
     setTimer('', '');
   }
 
-  async function start(from, only) {
+  async function start(progIdx, from, only) {
+    setProg(progIdx);
     Voice.unlock();
     applyVoice();
     Voice.preload();
@@ -316,7 +337,7 @@
       }
     }
     // terminat
-    const key = todayKey();
+    const key = todayKey(prog);
     store.set(key, store.get(key, 0) + 1);
     unwake();
     show('done');
@@ -333,7 +354,6 @@
   }
 
   /* ---------- evenimente ---------- */
-  $('startAll').addEventListener('click', () => start(0, false));
   $('btnStop').addEventListener('click', () => signal('stop'));
   $('btnNext').addEventListener('click', () => signal('next'));
   $('btnPrev').addEventListener('click', () => signal('prev'));

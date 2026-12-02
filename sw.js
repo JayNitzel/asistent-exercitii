@@ -2,7 +2,7 @@
 const CACHE = 'asistent-ex-v1';
 const CORE = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
-  'js/figure.js', 'js/voice.js', 'js/app.js', 'data/faza1.js', 'audio/manifest.js',
+  'js/figure.js', 'js/voice.js', 'js/app.js', 'data/faza1.js', 'data/faza2.js', 'audio/manifest.js',
   'icons/icon-192.png', 'icons/icon-512.png'
 ];
 

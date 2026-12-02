@@ -1,7 +1,8 @@
 /* Faza 1 – Programul Williams pentru patologia coloanei lombare.
  * Fișier de date pur (JSON atribuit unei variabile), citit și de scriptul care generează vocea.
  * Pozele (pose) sunt definite în js/figure.js. Timpii (move, hold) sunt în secunde. */
-window.PROGRAM = {
+window.PROGRAMS = window.PROGRAMS || [];
+window.PROGRAMS.push({
   "id": "williams-faza1",
   "title": "Faza 1",
   "subtitle": "Programul Williams · coloana lombară",
@@ -92,4 +93,4 @@ window.PROGRAM = {
       ]
     }
   ]
-};
+});

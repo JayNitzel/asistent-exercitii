@@ -196,6 +196,22 @@
     }
   }
 
+  /* Demonstrație în buclă (fără numărătoare, mișcări puțin mai rapide) cât timp vocea explică. */
+  async function demoLoop(ex, stopped) {
+    try {
+      while (!stopped()) {
+        for (const st of ex.steps) {
+          if (stopped()) return;
+          setCue(st.label || st.cue);
+          Figure.setHl(st.hl || []);
+          await Figure.tween(st.pose, Math.min(st.move || 2, 2.2));
+          if (stopped()) return;
+          await sleep(st.hold ? 1200 : 250);
+        }
+      }
+    } catch (e) { /* oprit prin semnal */ }
+  }
+
   async function runExercise(i) {
     const ex = prog.exercises[i];
     const N = settings.reps;
@@ -206,13 +222,28 @@
     setBar(0);
     setCue('Pregătește-te');
 
+    // Pregătire: cât timp vocea explică exercițiul, figura îl demonstrează în buclă.
     const skip = new Promise((r) => { introSkip = r; });
     $('btnGo').hidden = false;
+    let aborted = false;
+    let demoStop = false;
+    $('repLabel').textContent = 'Demonstrație';
+    demoLoop(ex, () => aborted || demoStop);
     const intro = (async () => {
       await say(fmt(PH.exIntro, { i: W[i + 1], title: ex.title, intro: ex.intro }));
+      if (aborted) return;
+      demoStop = true;
+      setCue('Pregătește-te');
+      $('repLabel').textContent = ' ';
+      Figure.setHl([]);
+      await Figure.tween(ex.start, 1.2);
+      if (aborted) return;
       await sleep(2500);
     })();
-    try { await Promise.race([cancelable(intro), skip]); } finally { introSkip = null; $('btnGo').hidden = true; }
+    try { await Promise.race([cancelable(intro), skip]); } finally { aborted = true; introSkip = null; $('btnGo').hidden = true; }
+    Figure.set(ex.start);
+    Figure.setHl([]);
+    setCue('Pregătește-te');
     await gate();
 
     const total = N * ex.steps.length;

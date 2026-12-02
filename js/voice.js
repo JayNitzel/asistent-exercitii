@@ -30,6 +30,7 @@
     stopCur: null,
     seq: 0,
     nDecoded: 0,
+    ctxBlocked: false,
     onVoices: null,
     last: { path: 'niciuna', error: '', clipSec: 0 },
 
@@ -120,9 +121,11 @@
       const file = this.manifest[text];
       if (file) {
         let ok = false;
-        if (this.ctx && this.ctx.state !== 'running') {
-          // Firefox pornește contextul „suspendat" și îl activează abia după o clipă
+        if (this.ctx && this.ctx.state !== 'running' && !this.ctxBlocked) {
+          // Firefox pornește contextul „suspendat" și îl activează abia după o clipă.
+          // Dacă rămâne blocat (ex. Waterfox pe Android), așteptăm o singură dată și apoi folosim elementul audio.
           try { await Promise.race([this.ctx.resume(), new Promise((r) => setTimeout(r, 400))]); } catch (e) { /* ignorat */ }
+          if (this.ctx.state !== 'running') this.ctxBlocked = true;
           if (my !== this.seq) return;
         }
         if (this.ctx && this.ctx.state === 'running') ok = await this._playBuf(file, my);

@@ -5,6 +5,7 @@ window.PROGRAMS = window.PROGRAMS || [];
 window.PROGRAMS.push({
   "id": "baston",
   "title": "Exerciții cu bastonul",
+  "group": "Programe de kinetoterapie",
   "subtitle": "Mobilitate pentru umeri și spate, cu un baston",
   "note": "Ai nevoie de un baston (sau o coadă de mătură). Fișa nu precizează repetările; folosim 6 (se schimbă în Setări).",
   "defaults": { "reps": 6, "rest": 10, "perDay": 2 },

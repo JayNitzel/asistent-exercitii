@@ -5,6 +5,7 @@ window.PROGRAMS = window.PROGRAMS || [];
 window.PROGRAMS.push({
   "id": "williams-faza3",
   "title": "Faza 3",
+  "group": "Programul Williams · coloana lombară",
   "subtitle": "Programul Williams · asuplizarea coloanei lombare și tonifierea musculaturii slabe",
   "note": "Fișa cere 8-10 repetări pentru fiecare exercițiu, însoțite de respirație lentă (se schimbă în Setări).",
   "defaults": { "reps": 8, "rest": 10, "perDay": 2 },

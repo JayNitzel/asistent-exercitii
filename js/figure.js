@@ -1,11 +1,13 @@
 /* Manechin animat desenat în SVG.
  * Familii de vedere:
- *  - lateral (supine*, seated*, standing*, quad): x spre dreapta, y în sus (0 = podeaua); membrele sunt
- *    rezolvate cu IK pe două segmente. În vederile cu capul la stânga (culcat, patru labe) membrul „apropiat"
- *    este cel stâng; în vederile cu fața spre dreapta, cel apropiat este cel drept.
+ *  - lateral (supine*, prone, seated*, standing*, quad*, lunge, floorSit): x spre dreapta, y în sus
+ *    (0 = podeaua); membrele sunt rezolvate cu IK pe două segmente. În vederile cu capul la stânga
+ *    (culcat, patru labe) membrul „apropiat" este cel stâng; în vederile cu fața spre dreapta
+ *    (așezat, în picioare) membrul apropiat este cel drept.
  *  - top / topHook: persoană culcată pe spate văzută de sus (capul jos, picioarele sus pe ecran);
  *  - topSeat: persoană așezată văzută de sus (privește în sus pe ecran);
- *  - back: persoană văzută din spate (în picioare sau așezată).
+ *  - back*: persoană văzută din spate (în picioare sau așezată), cu înclinare laterală (lean);
+ *  - lieView: persoană întinsă pe o parte, văzută de sus (rotații de trunchi).
  *  În vederile de sus și din spate, stânga persoanei este și stânga ecranului.
  * Pozele sunt interpolate între ele; la schimbarea familiei de vedere poza se schimbă direct. */
 (function (global) {
@@ -16,9 +18,11 @@
   const HIP = [320, 17], SH = [190, 17];
   const rh = (dx, dy) => [HIP[0] + dx, HIP[1] + dy];
   const rs = (dx, dy) => [SH[0] + dx, SH[1] + dy];
-  const legS = (t, s) => ({ t, s });
+  // k = poziția genunchiului/cotului dată direct (scurtare în perspectivă), în loc de IK
+  const legS = (t, s, k) => ({ t, s, k: k || null });
   const leg = (t) => legS(t, 1);
-  const arm = (t, s) => ({ t, s });
+  const arm = (t, s, k) => ({ t, s, k: k || null });
+  const rad = (d) => (d * Math.PI) / 180;
 
   const VIEWS = {
     supine: '35 138 540 132',
@@ -26,22 +30,34 @@
     seated: '235 -42 300 312',
     seatedTall: '235 -140 300 410',
     seatedWide: '110 -42 420 312',
+    seatedWideTall: '110 -140 420 410',
     standing: '225 -140 270 410',
     standingTall: '210 -240 300 510',
     standing2: '150 -140 345 410',
+    lunge: '120 -170 400 440',
     quad: '25 70 515 200',
-    quadTall: '25 0 515 270',
+    quadTall: '25 -15 515 285',
+    floorSit: '170 30 360 240',
     top: '150 -190 300 465',
     topHook: '150 -125 300 400',
     topSeat: '215 15 170 205',
+    lieView: '130 -20 340 300',
     back: '90 -145 420 415',
-    backSeat: '190 -48 220 318'
+    backSeat: '190 -48 220 318',
+    backSeatWide: '100 -48 400 318',
+    backSeatTall: '120 -150 360 420'
   };
-  const family = (v) => (v.indexOf('topSeat') === 0 ? 'topSeat' : v.indexOf('top') === 0 ? 'top' : v.indexOf('back') === 0 ? 'back' : 'side');
+  const family = (v) => {
+    if (v.indexOf('topSeat') === 0) return 'topSeat';
+    if (v.indexOf('top') === 0) return 'top';
+    if (v.indexOf('back') === 0) return 'back';
+    if (v === 'lieView') return 'lie';
+    return 'side';
+  };
 
   /* ---------- poze laterale ---------- */
   const SIDE_BASE = {
-    pillow: 0, wall: 0, wallGlow: 0, footRot: 90, neckAng: 0, headDx: 0, stick: 0, faceSign: 1,
+    pillow: 0, roll: 0, wall: 0, wallGlow: 0, footRot: 90, neckAng: 0, headDx: 0, stick: 0, faceSign: 1,
     glow: 0, chair: 0, chairBack: 0
   };
   const mkSide = (defs) => (o) => Object.assign({}, SIDE_BASE, defs, o);
@@ -50,6 +66,12 @@
     view: 'supine', hip: HIP, torso: 180, arch: 6,
     legL: leg(rh(201, -6)), legR: leg(rh(200, -2)),
     armL: arm(rs(135, -8), 1), armR: arm(rs(134, -3), 1)
+  });
+  // culcat cu fața în jos, capul la stânga
+  const prone = mkSide({
+    view: 'supineTall', hip: HIP, torso: 180, arch: 0, faceSign: -1, footRot: 0,
+    legL: leg(rh(201, -6)), legR: leg(rh(200, -2)),
+    armL: arm(rs(-135, -8), -1), armR: arm(rs(-134, -3), -1)
   });
   const seated = mkSide({
     view: 'seated', hip: [300, 112], torso: 90, arch: 0, chair: 1,
@@ -67,16 +89,26 @@
     legL: legS([400, 9], -1), legR: legS([394, 9], -1),
     armL: arm([170, 6], 1), armR: arm([182, 6], 1)
   });
+  // așezat pe podea, cu genunchii îndoiți, fața spre dreapta
+  const floorSit = mkSide({
+    view: 'floorSit', hip: [300, 17], torso: 90, arch: 0,
+    legL: leg([402, 11]), legR: leg([396, 9]),
+    armL: arm([434, 147], 1), armR: arm([430, 151], 1)
+  });
+  const lungeBase = (o) => standing(Object.assign({
+    view: 'lunge', hip: [300, 140], legL: leg([152, 12]), legR: leg([390, 9]),
+    armL: arm([304, 140], 1), armR: arm([300, 140], 1)
+  }, o));
 
-  /* ---------- poze de sus (culcat) ---------- */
+  /* ---------- poze de sus (culcat pe spate) ---------- */
   const topP = (o) => Object.assign({
-    view: 'top', kL: [278, 315], aL: [278, 415], kR: [322, 315], aR: [322, 415]
+    view: 'top', ao: 0, kL: [278, 315], aL: [278, 415], kR: [322, 315], aR: [322, 415]
   }, o);
 
   /* ---------- poze de sus (așezat) ---------- */
   const C = [300, 125];
   const tsPose = (tw, hd, hands) => {
-    const r = (tw * Math.PI) / 180;
+    const r = rad(tw);
     const H = [C[0] + 58 * Math.sin(r), C[1] + 58 * Math.cos(r)];
     const front = hands === 'front';
     return {
@@ -85,15 +117,28 @@
       aR: front ? [H[0] + 5 * Math.cos(r), H[1] - 5 * Math.sin(r)] : [318, 172]
     };
   };
+  const tsHands = (tw, hd, aL, aR) => Object.assign(tsPose(tw, hd, 'knees'), { aL, aR });
 
   /* ---------- poze din spate ---------- */
-  const bk =(o) => Object.assign({
-    view: 'back', seat: 0, hy: 209, tilt: 0, stick: 0,
+  const bk = (o) => Object.assign({
+    view: 'back', seat: 0, hy: 209, tilt: 0, lean: 0, stick: 0,
     aL: [262, 196], aR: [338, 196], sL: -1, sR: 1
   }, o);
   const bkSeat = (o) => bk(Object.assign({
     view: 'backSeat', seat: 1, hy: 112, aL: [258, 112], aR: [342, 112]
   }, o));
+  // punct în cadrul trunchiului (x lateral, y în sus față de șold), pentru o înclinare dată
+  const bkT = (hy, leanDeg) => {
+    const c = Math.cos(rad(leanDeg)), s = Math.sin(rad(leanDeg));
+    return (x, y) => [300 + x * c + y * s, hy - x * s + y * c];
+  };
+  const bkLean = (leanDeg, fn, view) => {
+    const T = bkT(112, leanDeg);
+    return bkSeat(Object.assign({ view: view || 'backSeatWide', lean: leanDeg }, fn(T)));
+  };
+
+  /* ---------- întins pe o parte, văzut de sus ---------- */
+  const lieP = (m, open) => ({ view: 'lieView', m, open });
 
   const kneeA = rh(30, 43), kneeB = rh(44, 60);
   const hookLegs = { legL: leg(rh(100, -6)), legR: leg(rh(106, -4)) };
@@ -115,6 +160,24 @@
     torso: 150, arch: -16, armL: arm([338, ay], 1), armR: arm([346, ay + 8], 1)
   }));
   const bdLeg = [501, 118];
+
+  // părți ale capului/gâtului pentru pozițiile așezat cu mâinile la ceafă
+  const nape = (torso) => {
+    const t = rad(torso);
+    const sh = [300 + 130 * Math.cos(t), 112 + 130 * Math.sin(t)];
+    const hc = [sh[0] + 31 * Math.cos(t), sh[1] + 31 * Math.sin(t)];
+    return [hc[0] - 17 * Math.sin(t), hc[1] + 17 * Math.cos(t)];
+  };
+  const shoulderPt = (hip, torso, len) => [hip[0] + len * Math.cos(rad(torso)), hip[1] + len * Math.sin(rad(torso))];
+  const chin = (neckAng, extra) => {
+    const t = rad(90 + neckAng);
+    const hc = [300 + 31 * Math.cos(t), 242 + 31 * Math.sin(t)];
+    return [hc[0] + 17 * Math.sin(t) + (extra ? extra[0] : 0), hc[1] - 17 * Math.cos(t) + (extra ? extra[1] : 0)];
+  };
+  const SHQ = [172, 132]; // umărul în poziția de patru labe
+  const quadArmAt = (a) => [SHQ[0] + 134 * Math.cos(rad(a)), SHQ[1] + 134 * Math.sin(rad(a))];
+  const SHS = [300, 242]; // umărul în poziția așezat
+  const seatedArmAt = (a, d) => [SHS[0] + 134 * Math.cos(rad(a)) + (d || 0), SHS[1] + 134 * Math.sin(rad(a)) + (d || 0)];
 
   const POSES = {
     /* ===== Faza 1 ===== */
@@ -170,7 +233,8 @@
       armL: arm([122, 6], 1), armR: arm([132, 6], 1)
     }),
     kneelSit: quad({
-      view: 'quadTall', hip: [386, 58], torso: 90, legL: legS([400, 9], -1), legR: legS([394, 9], -1),
+      view: 'quadTall', hip: [386, 58], torso: 90,
+      legL: legS([400, 9], -1), legR: legS([394, 9], -1),
       armL: arm([252, 190], 1), armR: arm([248, 194], 1)
     }),
     bdArmL: quad({ armL: arm([38, 134], 1) }),
@@ -196,7 +260,7 @@
     bsUp: bkSeat({}),
     bsTiltL: bkSeat({ tilt: -24 }),
     bsTiltR: bkSeat({ tilt: 24 }),
-    tsFront: Object.assign(tsPose(0, 0, 'knees')),
+    tsFront: tsPose(0, 0, 'knees'),
     tsHeadL: tsPose(0, -38, 'knees'),
     tsHeadR: tsPose(0, 38, 'knees'),
     tsTwistL: tsPose(-62, -34, 'front'),
@@ -228,8 +292,114 @@
     stickBackUp: standing({ view: 'standing2', stick: 1, armL: arm([190, 262], 1), armR: arm([186, 266], 1) }),
     stickBackRaise: standing({ view: 'standing2', stick: 1, armL: arm([272, 318], -1), armR: arm([268, 322], -1) }),
     stickFwd: standing({ stick: 1, armL: arm([436, 338], 1), armR: arm([432, 342], 1) }),
-    stickPull: standing({ stick: 1, armL: arm([324, 300], -1), armR: arm([320, 304], -1) })
+    stickPull: standing({ stick: 1, armL: arm([324, 300], -1), armR: arm([320, 304], -1) }),
+
+    /* ===== Coloana cervicală (fișă) ===== */
+    bsTrapR: bkSeat({ tilt: 28, aR: [324, 292], sR: -1, aL: [250, 110], sL: -1 }),
+    bsTrapL: bkSeat({ tilt: -28, aL: [276, 292], sL: 1, aR: [350, 110], sR: 1 }),
+    tuckStart: seated({ armL: arm([326, 262], -1) }),
+    tsLevR1: tsHands(0, 40, [272, 130], [322, 100]),
+    tsLevR2: tsHands(0, 58, [274, 132], [322, 100]),
+    tsLevL1: tsHands(0, -40, [278, 100], [328, 130]),
+    tsLevL2: tsHands(0, -58, [278, 100], [326, 132]),
+    scFlexA: seated({ neckAng: -45, armL: arm(chin(-45, [2, -2]), -1) }),
+    scExtA: seated({ neckAng: 25, armL: arm(chin(25, [3, -2]), -1) }),
+    scFlexB: seated({ neckAng: -45, armR: arm(chin(-45, [2, -2]), -1) }),
+    scExtB: seated({ neckAng: 25, armR: arm(chin(25, [3, -2]), -1) }),
+
+    /* ===== Coloana lombară (fișă) ===== */
+    lStand: standing({ view: 'lunge' }),
+    lungeA: lungeBase({}),
+    lungeAUp: lungeBase({ armL: arm([306, 408], 1) }),
+    lungeAHold: lungeBase({ torso: 100, armL: arm([310, 408], 1) }),
+    lungeB: lungeBase({ legL: leg([390, 9]), legR: leg([148, 11]) }),
+    lungeBUp: lungeBase({ legL: leg([390, 9]), legR: leg([148, 11]), armR: arm([296, 408], 1) }),
+    lungeBHold: lungeBase({ legL: leg([390, 9]), legR: leg([148, 11]), torso: 100, armR: arm([290, 408], 1) }),
+    crossA: seated({ torso: 75, legL: legS([398, 122], 1, [372, 140]), armL: arm([396, 126], 1), armR: arm([394, 112], 1) }),
+    crossBend: seated({ torso: 45, legL: legS([398, 122], 1, [372, 140]), armL: arm([396, 126], 1), armR: arm([394, 112], 1) }),
+    hookGlow: supine(Object.assign({}, hookLegs, { arch: 0, glow: 1 })),
+    hookArch: supine(Object.assign({}, hookLegs, { arch: 14 })),
+    quadHollow: quad({ torso: 168, arch: -9 }),
+    kcLr: quad({ torso: 172, arch: 20, neckAng: 30, legL: legS([300, 40], -1) }),
+    kcRr: quad({ torso: 172, arch: 20, neckAng: 30, legR: legS([300, 40], -1) }),
+
+    /* ===== Coloana toracală (fișă) ===== */
+    nUpright: seated({ view: 'seatedWide', armL: arm(nape(90), -1), armR: arm([nape(90)[0] + 3, nape(90)[1] + 3], -1) }),
+    nFwd: seated({ view: 'seatedWide', torso: 72, armL: arm(nape(72), -1), armR: arm([nape(72)[0] + 3, nape(72)[1] + 3], -1) }),
+    nExt: seated({ view: 'seatedWide', torso: 108, armL: arm(nape(108), 1), armR: arm([nape(108)[0] + 3, nape(108)[1] + 3], 1) }),
+    scapOut: standing({ arch: -8, armL: arm([450, 339], 1), armR: arm([446, 343], 1) }),
+    scapIn: standing({ arch: 6, armL: arm([428, 339], 1), armR: arm([424, 343], 1) }),
+    bsLatStrR: bkLean(-20, (T) => ({ aR: T(52, 134 + 130 - 6), sR: 1, aL: T(-60, 70), sL: -1 }), 'backSeatTall'),
+    bsLatStrL: bkLean(20, (T) => ({ aL: T(-52, 134 + 130 - 6), sL: -1, aR: T(60, 70), sR: 1 }), 'backSeatTall'),
+    bsLatStrC: bkLean(0, (T) => ({ aR: T(52, 70), sR: 1, aL: T(-60, 70), sL: -1 }), 'backSeatTall'),
+    lieClosedL: lieP(1, 0), lieOpenL: lieP(1, 1),
+    lieClosedR: lieP(-1, 0), lieOpenR: lieP(-1, 1),
+    rollUp: supine(Object.assign({ view: 'supineTall', roll: 1 }, hookLegs, { armL: arm([192, 150], 1), armR: arm([196, 148], 1) })),
+    rollOver: supine(Object.assign({ view: 'supineTall', roll: 1, arch: 10 }, hookLegs, overheadArms)),
+
+    /* ===== Spondilită: cervical ===== */
+    wallDown: standing({ view: 'standingTall', wall: 1, hip: [282, 209], armL: arm([292, 206], 1), armR: arm([288, 206], 1) }),
+    wallUpArms: standing({ view: 'standingTall', wall: 1, hip: [282, 209], armL: arm([290, 480], 1), armR: arm([286, 480], 1) }),
+    bsDownW: bkSeat({ view: 'backSeatWide' }),
+    bsOutW: bkSeat({ view: 'backSeatWide', aL: [121, 242], aR: [479, 242] }),
+    tsTurnL: tsPose(0, -75, 'knees'),
+    tsTurnR: tsPose(0, 75, 'knees'),
+
+    /* ===== Spondilită: lombar ===== */
+    topChestA: topP({ view: 'topHook', ao: 1, kL: [268, 190], aL: [272, 212], kR: [332, 190], aR: [328, 212] }),
+    topChestRollL: topP({ view: 'topHook', ao: 1, kL: [226, 188], aL: [244, 210], kR: [258, 192], aR: [272, 210] }),
+    topChestRollR: topP({ view: 'topHook', ao: 1, kL: [342, 192], aL: [328, 210], kR: [374, 188], aR: [356, 210] }),
+    topHookA: topP({ view: 'topHook', ao: 1, kL: [265, 262], aL: [267, 315], kR: [335, 262], aR: [333, 315] }),
+    prFlat: prone({ armL: arm([128, 14], 1, [182, 22]), armR: arm([132, 12], 1, [186, 20]) }),
+    prLegs: prone({ legL: leg(rh(188, 60)), legR: leg(rh(186, 56)), armL: arm([128, 14], 1, [182, 22]), armR: arm([132, 12], 1, [186, 20]) }),
+    prArmsFlat: prone({}),
+    prArmLLegR: prone({ armL: arm(rs(-126, 46), -1), legR: leg(rh(188, 60)) }),
+    prArmRLegL: prone({ armR: arm(rs(-126, 50), -1), legL: leg(rh(188, 60)) }),
+    prChest: prone({ torso: 156, arch: -16, armL: arm([160, 90], 1, [198, 66]), armR: arm([164, 86], 1, [200, 64]) }),
+    fsUp: floorSit({}),
+    fsCurl: floorSit({ torso: 98, arch: -12 }),
+    fsBack: floorSit({ torso: 126, armL: arm([362, 128], 1), armR: arm([358, 132], 1) }),
+
+    /* ===== Spondilită: dorsal ===== */
+    prLiftAll: prone({ torso: 158, arch: -14, armL: arm([74, 114], -1), armR: arm([70, 110], -1) }),
+    prBothArms: prone({ armL: arm(rs(-126, 46), -1), armR: arm(rs(-124, 42), -1) }),
+    prArmL: prone({ armL: arm(rs(-126, 46), -1) }),
+    prArmR: prone({ armR: arm(rs(-126, 50), -1) }),
+    bsLeanHandsL: bkLean(-18, (T) => ({ aL: T(-17, 158), sL: 1, aR: T(17, 158), sR: -1 })),
+    bsLeanHandsR: bkLean(18, (T) => ({ aL: T(-17, 158), sL: 1, aR: T(17, 158), sR: -1 })),
+    bsLeanHands0: bkLean(0, (T) => ({ aL: T(-17, 158), sL: 1, aR: T(17, 158), sR: -1 })),
+
+    /* ===== Spondilită: respirator ===== */
+    rElbBack: seated({ armL: arm(nape(90), 1), armR: arm([nape(90)[0] + 3, nape(90)[1] + 3], 1) }),
+    rBendElb: seated({ torso: 40, armL: arm(nape(40), 1), armR: arm([nape(40)[0] + 3, nape(40)[1] + 3], 1) }),
+    rOneNape: seated({ armL: arm(nape(90), 1), armR: arm([310, 168], 1) }),
+    rOneNapeFwd: seated({ torso: 86, armL: arm(nape(86), -1), armR: arm([310, 168], 1) }),
+    rOneNape2: seated({ armR: arm(nape(90), 1), armL: arm([310, 168], 1) }),
+    rOneNapeFwd2: seated({ torso: 86, armR: arm(nape(86), -1), armL: arm([310, 168], 1) }),
+    rTwistA: seated({ torso: 38, armL: arm(nape(38), 1), armR: arm([380, 190], 1) }),
+    rTwistB: seated({ torso: 38, armR: arm(nape(38), 1), armL: arm([380, 190], 1) }),
+    bsOutT: bkSeat({ view: 'backSeatTall', aL: [121, 242], aR: [479, 242] }),
+    bsDownT: bkSeat({ view: 'backSeatTall' }),
+    bsArmUpR: bkSeat({ view: 'backSeatTall', aR: [352, 376], sR: 1, aL: [270, 150], sL: -1 }),
+    bsArmDownR: bkSeat({ view: 'backSeatTall', aR: [360, 130], sR: 1, aL: [270, 150], sL: -1 }),
+    bsArmUpL: bkSeat({ view: 'backSeatTall', aL: [248, 376], sL: -1, aR: [330, 150], sR: 1 }),
+    bsArmDownL: bkSeat({ view: 'backSeatTall', aL: [240, 130], sL: -1, aR: [330, 150], sR: 1 }),
+    bsFloorR: bkLean(26, (T) => { const sR = T(45, 130); return { aR: [sR[0] + 14, sR[1] - 134], sR: 1, aL: T(-50, 60), sL: -1 }; }, 'backSeatTall'),
+    bsFloorL: bkLean(-26, (T) => { const sL = T(-45, 130); return { aL: [sL[0] - 14, sL[1] - 134], sL: -1, aR: T(50, 60), sR: 1 }; }, 'backSeatTall')
   };
+
+  // cercuri cu brațele, așezat (8 poziții, din 45° în 45°; 0° = înainte)
+  for (let k = 0; k < 8; k++) {
+    const a = k * 45;
+    POSES['sc' + k] = seated({ view: 'seatedWideTall', armL: arm(seatedArmAt(a), 1), armR: arm(seatedArmAt(a, -5), 1) });
+  }
+  POSES.scRest = seated({ view: 'seatedWideTall' });
+  // cerc cu brațul din patru labe (înainte → sus → înapoi); 180° = înainte (spre stânga), 0° = înapoi
+  [180, 135, 90, 45, 0].forEach((a) => {
+    POSES['qaL' + a] = quad({ view: 'quadTall', armL: arm(quadArmAt(a), 1) });
+    POSES['qaR' + a] = quad({ view: 'quadTall', armR: arm(quadArmAt(a), 1) });
+  });
+  POSES.quadT = quad({ view: 'quadTall' });
 
   function ik(root, target, l1, l2, s) {
     const dx = target[0] - root[0], dy = target[1] - root[1];
@@ -243,10 +413,15 @@
       end: [root[0] + ux * dd, root[1] + uy * dd]
     };
   }
+  // IK sau, dacă poza dă direct poziția genunchiului/cotului, doar segmentele
+  const solve = (root, spec, l1, l2) => (spec.k ? { mid: spec.k, end: spec.t } : ik(root, spec.t, l1, l2, spec.s));
 
   function lerpPose(a, b, k) {
     if (typeof a === 'number') return a + (b - a) * k;
-    if (Array.isArray(a)) return a.map((v, i) => lerpPose(v, b[i], k));
+    if (Array.isArray(a)) {
+      if (!Array.isArray(b)) return k < 0.5 ? a : b;
+      return a.map((v, i) => lerpPose(v, b[i], k));
+    }
     if (a && typeof a === 'object') {
       const r = {};
       for (const key in a) r[key] = lerpPose(a[key], b[key], k);
@@ -290,7 +465,7 @@
 
       // perete (aplecare cu spatele la perete)
       const wall = (this.wall = gs('wall'));
-      mk('line', { x1: 258, y1: Y(0), x2: 258, y2: Y(440), stroke: '#34475b', 'stroke-width': 16 }, wall);
+      mk('line', { x1: 258, y1: Y(0), x2: 258, y2: Y(520), stroke: '#34475b', 'stroke-width': 16 }, wall);
       this.wallGlow = mk('line', { x1: 268, x2: 268, stroke: AMBER, 'stroke-width': 4, 'stroke-linecap': 'round' }, side);
 
       // scaun cu persoana pe el (poza așezat)
@@ -307,8 +482,9 @@
       mk('line', Object.assign({ x1: 388, y1: Y(92), x2: 388, y2: Y(0), 'stroke-width': 8 }, cc), cb);
       mk('line', Object.assign({ x1: 464, y1: Y(92), x2: 464, y2: Y(0), 'stroke-width': 8 }, cc), cb);
 
-      // pernă sub cap
+      // pernă sub cap, rulou sub omoplați
       this.pillow = mk('rect', { width: 64, height: 14, rx: 7, fill: '#44586d' }, side);
+      this.rollEl = mk('circle', { r: 12, fill: '#6d5a44', stroke: '#8a7358', 'stroke-width': 2 }, side);
 
       const limb = (parent, widths) => ({
         segs: widths.map((w) => mk('line', { 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, parent))
@@ -332,10 +508,11 @@
       this.buildTop(svg);
       this.buildTopSeat(svg);
       this.buildBack(svg);
+      this.buildLie(svg);
       this.set('flat');
     },
 
-    /* Vederea de sus, culcat: capul jos, picioarele sus. */
+    /* Vederea de sus, culcat pe spate: capul jos, picioarele sus. */
     buildTop(svg) {
       const t = (this.topG = mk('g', { class: 'top' }, svg));
       mk('rect', { x: 195, y: -190, width: 210, height: 460, rx: 26, fill: '#16263a', stroke: '#26394d', 'stroke-width': 2 }, t);
@@ -409,6 +586,19 @@
       };
     },
 
+    /* Întins pe o parte, văzut de sus (rotații de trunchi). */
+    buildLie(svg) {
+      const t = (this.lieG = mk('g', { class: 'lie' }, svg));
+      mk('rect', { x: 125, y: Y(272), width: 350, height: 290, rx: 22, fill: '#16263a', stroke: '#26394d', 'stroke-width': 2 }, t);
+      const line = (w) => mk('line', { 'stroke-width': w, 'stroke-linecap': 'round' }, t);
+      this.ln = {
+        thigh: line(26), shin: line(20), foot: line(14),
+        torso: line(44), head: mk('circle', { r: 22 }, t), nose: mk('circle', { r: 5 }, t),
+        armB: line(13), handB: mk('circle', { r: 7 }, t),
+        armT: line(13), handT: mk('circle', { r: 7.5 }, t)
+      };
+    },
+
     viewFor(name) { return POSES[name].view; },
     set(name) {
       this.anim = null;
@@ -445,9 +635,11 @@
       this.topG.style.display = fam === 'top' ? '' : 'none';
       this.tsG.style.display = fam === 'topSeat' ? '' : 'none';
       this.backG.style.display = fam === 'back' ? '' : 'none';
+      this.lieG.style.display = fam === 'lie' ? '' : 'none';
       if (fam === 'top') return this.drawTop(p);
       if (fam === 'topSeat') return this.drawTopSeat(p);
       if (fam === 'back') return this.drawBack(p);
+      if (fam === 'lie') return this.drawLie(p);
       return this.drawSide(p);
     },
 
@@ -457,8 +649,9 @@
       setLine(tp.torso, [300, 80], [300, 205]);
       setLine(tp.shoulders, [254, 98], [346, 98]);
       setLine(tp.pelvis, [276, 215], [324, 215]);
-      setLine(tp.armL, [250, 98], [240, 190]);
-      setLine(tp.armR, [350, 98], [360, 190]);
+      // brațele pe lângă corp (ao = 0) sau în cruce (ao = 1)
+      setLine(tp.armL, [250, 98], [240 - 80 * p.ao, 190 - 92 * p.ao]);
+      setLine(tp.armR, [350, 98], [360 + 80 * p.ao, 190 - 92 * p.ao]);
       [tp.torso, tp.shoulders, tp.pelvis].forEach((e) => e.setAttribute('stroke', body));
       [tp.armL, tp.armR].forEach((e) => e.setAttribute('stroke', '#c3cfda'));
       tp.head.setAttribute('fill', '#dbe5ee');
@@ -484,7 +677,7 @@
 
     drawTopSeat(p) {
       const hl = this.hl, t = this.ts;
-      const r = (p.tw * Math.PI) / 180;
+      const r = rad(p.tw);
       const sL = [C[0] - 45 * Math.cos(r), C[1] + 45 * Math.sin(r)];
       const sR = [C[0] + 45 * Math.cos(r), C[1] - 45 * Math.sin(r)];
       setLine(t.thL, [284, 118], [280, 205]);
@@ -511,15 +704,16 @@
       t.head.setAttribute('fill', '#dbe5ee');
       t.head.setAttribute('stroke', hl.has('head') ? AMBER : 'none');
       t.head.setAttribute('stroke-width', '4');
-      const a = ((p.tw + p.hd) * Math.PI) / 180;
+      const a = rad(p.tw + p.hd);
       t.nose.setAttribute('cx', X(C[0] + 25 * Math.sin(a))); t.nose.setAttribute('cy', Y(C[1] + 4 + 25 * Math.cos(a)));
       t.nose.setAttribute('fill', '#dbe5ee');
     },
 
     drawBack(p) {
       const hl = this.hl, b = this.bk;
-      const hy = p.hy, sy = hy + 130;
-      const shL = [255, sy], shR = [345, sy];
+      const hy = p.hy;
+      const T = bkT(hy, p.lean);
+      const shL = T(-45, 130), shR = T(45, 130), nb = T(0, 130);
       const seated = p.seat > 0.5;
       this.bkSeat.style.display = seated ? '' : 'none';
       [b.legL, b.legR, b.footL, b.footR].forEach((e) => { e.style.display = seated ? 'none' : ''; });
@@ -532,12 +726,12 @@
         [b.footL, b.footR].forEach((e) => e.setAttribute('fill', '#dbe5ee'));
       }
       const tcol = hl.has('back') ? AMBER : '#aebdca';
-      b.torso.setAttribute('d', `M278,${Y(hy)} L255,${Y(sy)} L345,${Y(sy)} L322,${Y(hy)} Z`);
+      b.torso.setAttribute('d', `M278,${Y(hy)} L${X(shL[0])},${Y(shL[1])} L${X(shR[0])},${Y(shR[1])} L322,${Y(hy)} Z`);
       b.torso.setAttribute('fill', tcol); b.torso.setAttribute('stroke', tcol);
 
-      const tr = (p.tilt * Math.PI) / 180;
-      const hc = [300 + 31 * Math.sin(tr), sy + 31 * Math.cos(tr)];
-      setLine(b.neck, [300, sy], hc);
+      const tr = rad(p.lean + p.tilt);
+      const hc = [nb[0] + 31 * Math.sin(tr), nb[1] + 31 * Math.cos(tr)];
+      setLine(b.neck, nb, hc);
       b.neck.setAttribute('stroke', hl.has('head') ? AMBER : '#aebdca');
       b.head.setAttribute('cx', X(hc[0])); b.head.setAttribute('cy', Y(hc[1]));
       b.head.setAttribute('fill', '#cfd9e2');
@@ -562,14 +756,47 @@
       } else b.stick.style.display = 'none';
     },
 
+    /* Întins pe o parte, văzut de sus. m = +1: pe partea stângă, cu fața în jos pe ecran (brațul
+     * de sus = cel drept); m = -1: pe partea dreaptă (oglindit). open: 0 = brațele înainte, 1 = deschis. */
+    drawLie(p) {
+      const hl = this.hl, n = this.ln;
+      const y0 = 135, m = p.m >= 0 ? 1 : -1;
+      const f = -m; // direcția „în față" pe axa y a ecranului
+      const body = '#aebdca';
+      setLine(n.torso, [215, y0], [330, y0]);
+      n.torso.setAttribute('stroke', hl.has('back') ? AMBER : body);
+      const knee = [340, y0 + f * 88];
+      setLine(n.thigh, [330, y0], knee);
+      setLine(n.shin, knee, [434, knee[1]]);
+      setLine(n.foot, [434, knee[1]], [434, knee[1] + f * 20]);
+      [n.thigh, n.shin, n.foot].forEach((e) => e.setAttribute('stroke', '#dbe5ee'));
+      const ph = Math.PI * p.open; // unghiul brațului de sus: 0 = înainte, π = înapoi
+      const cosv = Math.cos(ph);
+      n.head.setAttribute('cx', '170'); n.head.setAttribute('cy', Y(y0));
+      n.head.setAttribute('fill', '#dbe5ee');
+      n.head.setAttribute('stroke', hl.has('head') ? AMBER : 'none'); n.head.setAttribute('stroke-width', '4');
+      n.nose.setAttribute('cx', '170'); n.nose.setAttribute('cy', Y(y0 + f * 25 * cosv)); n.nose.setAttribute('fill', '#dbe5ee');
+      // brațul de jos rămâne înainte, cel de sus se deschide
+      const shB = [218, y0], handB = [224, y0 + f * 130];
+      setLine(n.armB, shB, handB);
+      n.handB.setAttribute('cx', X(handB[0])); n.handB.setAttribute('cy', Y(handB[1]));
+      const handT = [222 + 10 * Math.sin(ph), y0 + f * 130 * cosv];
+      setLine(n.armT, [215, y0], handT);
+      n.handT.setAttribute('cx', X(handT[0])); n.handT.setAttribute('cy', Y(handT[1]));
+      const ct = hl.has('armL') || hl.has('armR') ? AMBER : '#dbe5ee';
+      [n.armT].forEach((e) => e.setAttribute('stroke', ct));
+      n.handT.setAttribute('fill', ct);
+      n.armB.setAttribute('stroke', '#8ea0b2'); n.handB.setAttribute('fill', '#8ea0b2');
+    },
+
     drawSide(p) {
       const hl = this.hl;
-      const th = (p.torso * Math.PI) / 180;
+      const th = rad(p.torso);
       const dir = [Math.cos(th), Math.sin(th)];
       const nrm = [dir[1], -dir[0]]; // normala spre „în sus" pentru culcat (spre față)
       const hip = p.hip;
       const sh = [hip[0] + L.torso * dir[0], hip[1] + L.torso * dir[1]];
-      const thH = th + (p.neckAng * Math.PI) / 180; // direcția capului față de gât
+      const thH = th + rad(p.neckAng); // direcția capului față de gât
       const headDir = [Math.cos(thH), Math.sin(thH)];
       const headC = [sh[0] + L.neck * headDir[0] + p.headDx, sh[1] + L.neck * headDir[1]];
 
@@ -589,9 +816,11 @@
       this.wallGlow.setAttribute('y1', Y(hip[1] + 8)); this.wallGlow.setAttribute('y2', Y(hip[1] + 70));
       this.wallGlow.setAttribute('opacity', p.wallGlow.toFixed(2));
 
-      // pernă
+      // pernă sub cap, rulou sub omoplați
       this.pillow.setAttribute('x', X(headC[0] - 34)); this.pillow.setAttribute('y', Y(14));
       vis(this.pillow, p.pillow);
+      this.rollEl.setAttribute('cx', X(sh[0] + 16)); this.rollEl.setAttribute('cy', Y(12));
+      vis(this.rollEl, p.roll);
 
       // gât + cap
       const hc = hl.has('head') ? AMBER : '#dbe5ee';
@@ -607,10 +836,10 @@
       this.nose.setAttribute('fill', hc === AMBER ? '#dbe5ee' : '#dbe5ee');
 
       const col = (side, active) => (active ? AMBER : side === 'near' ? '#dbe5ee' : '#6c7d8f');
-      const fr = (p.footRot * Math.PI) / 180;
+      const fr = rad(p.footRot);
 
       const drawLeg = (obj, spec, side, active) => {
-        const r = ik(hip, spec.t, L.thigh, L.shin, spec.s);
+        const r = solve(hip, spec, L.thigh, L.shin);
         const sx = r.end[0] - r.mid[0], sy = r.end[1] - r.mid[1], sl = Math.hypot(sx, sy) || 1;
         const ux = sx / sl, uy = sy / sl;
         const fx = ux * Math.cos(fr) - uy * Math.sin(fr), fy = ux * Math.sin(fr) + uy * Math.cos(fr);
@@ -622,7 +851,7 @@
         obj.segs.forEach((s) => s.setAttribute('stroke', c));
       };
       const drawArm = (obj, spec, side, active, hand) => {
-        const r = ik(sh, spec.t, L.uarm, L.farm, spec.s);
+        const r = solve(sh, spec, L.uarm, L.farm);
         setLine(obj.segs[0], sh, r.mid);
         setLine(obj.segs[1], r.mid, r.end);
         const c = col(side, active);

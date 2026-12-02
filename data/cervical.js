@@ -5,6 +5,7 @@ window.PROGRAMS = window.PROGRAMS || [];
 window.PROGRAMS.push({
   "id": "cervico-dorsal",
   "title": "Program cervico-dorsal",
+  "group": "Programe de kinetoterapie",
   "subtitle": "Kinetoterapie pentru reeducarea coloanei cervico-dorsale",
   "note": "Fișa nu precizează numărul de repetări; folosim 6 (se schimbă în Setări). Mișcările se fac lent.",
   "defaults": { "reps": 6, "rest": 10, "perDay": 2 },

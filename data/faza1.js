@@ -5,6 +5,7 @@ window.PROGRAMS = window.PROGRAMS || [];
 window.PROGRAMS.push({
   "id": "williams-faza1",
   "title": "Faza 1",
+  "group": "Programul Williams · coloana lombară",
   "subtitle": "Programul Williams · coloana lombară",
   "note": "Fiecare exercițiu se repetă de 5-7 ori, de 2 ori pe zi.",
   "defaults": { "reps": 6, "rest": 10, "perDay": 2 },

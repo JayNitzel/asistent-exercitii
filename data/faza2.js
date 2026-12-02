@@ -5,6 +5,7 @@ window.PROGRAMS = window.PROGRAMS || [];
 window.PROGRAMS.push({
   "id": "williams-faza2",
   "title": "Faza 2",
+  "group": "Programul Williams · coloana lombară",
   "subtitle": "Programul Williams · coloana lombară",
   "note": "Fișa nu precizează numărul de repetări la Faza 2; folosim aceeași setare ca la Faza 1 (se schimbă în Setări).",
   "defaults": { "reps": 6, "rest": 10, "perDay": 2 },

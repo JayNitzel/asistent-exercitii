@@ -98,13 +98,26 @@
       return p;
     },
 
-    /* Descarcă clipurile o dată, ca să rămână în cache-ul offline. */
+    /* Descarcă clipurile o dată (câte 3 odată), ca să rămână în cache-ul offline. */
     warmCache() {
-      Array.from(new Set(Object.values(this.manifest))).forEach((f) => { fetch(f).catch(() => {}); });
+      const c = navigator.connection;
+      if (c && c.saveData) return;
+      const files = Array.from(new Set(Object.values(this.manifest)));
+      let next = 0;
+      const worker = async () => {
+        while (next < files.length) {
+          const f = files[next++];
+          try { await fetch(f); } catch (e) { /* ignorat */ }
+        }
+      };
+      for (let i = 0; i < 3; i++) worker();
     },
 
-    preload() {
-      Array.from(new Set(Object.values(this.manifest))).forEach((f) => this._buf(f));
+    /* Păstrează decodate în memorie doar clipurile frazelor date (restul se eliberează). */
+    work(texts) {
+      const keep = new Set(texts.map((t) => this.manifest[t]).filter(Boolean));
+      for (const f of Array.from(this.bufs.keys())) if (!keep.has(f)) this.bufs.delete(f);
+      keep.forEach((f) => this._buf(f));
     },
 
     cancel() {
@@ -205,12 +218,12 @@
 
     /* Text de diagnostic pentru Setări. */
     diag(ms) {
-      const decoded = this.nDecoded;
+      const decoded = this.bufs.size;
       const total = new Set(Object.values(this.manifest)).size;
       const lines = [
         'Redare folosită: ' + this.last.path,
         'AudioContext: ' + (this.ctx ? this.ctx.state : 'indisponibil'),
-        'Clipuri decodate: ' + decoded + ' / ' + total,
+        'Clipuri în memorie: ' + decoded + ' (din ' + total + ' în total)',
         'Element audio: ' + (this.el ? (this.elReady ? 'deblocat' : 'blocat sau în așteptare') : 'indisponibil'),
         'Vocea telefonului: ' + (synth ? 'da (' + this.voices.length + ' voci' +
           (this.voices.some((v) => this.isRo(v)) ? ', cu română' : ', fără română') + ')' : 'nu'),

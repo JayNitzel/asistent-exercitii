@@ -4,7 +4,8 @@
   const qs = new URLSearchParams(location.search);
   const SPEED = Math.max(0.25, parseFloat(qs.get('speed')) || 1); // doar pentru teste
   const W = ['zero', 'unu', 'doi', 'trei', 'patru', 'cinci', 'șase', 'șapte', 'opt', 'nouă', 'zece',
-    'unsprezece', 'doisprezece', 'treisprezece', 'paisprezece', 'cincisprezece'];
+    'unsprezece', 'doisprezece', 'treisprezece', 'paisprezece', 'cincisprezece', 'șaisprezece', 'șaptesprezece', 'optsprezece',
+    'nouăsprezece', 'douăzeci'];
   const PROGRAMS = window.PROGRAMS;
   let prog = PROGRAMS[0];
   let PH = prog.phrases;
@@ -14,13 +15,23 @@
   const fmt = (tpl, v) => tpl.replace(/\{(\w+)\}/g, (_, k) => (k in v ? v[k] : ''));
   const GO = 'Și!';
   // exercițiile din fișe pot avea: reps (repetări fixe), sets (serii), sides (părți: câte o variantă de pași pentru fiecare)
-  const exInfo = (ex, p) => ({ N: ex.reps || repsOf(p), sets: ex.sets || 1, sides: ex.sides || null });
+  // părți (ex. piciorul drept / stâng); la exercițiile „legSides" se poate lăsa doar piciorul afectat (Setări)
+  const exInfo = (ex, p) => {
+    const sides = ex.sides || null;
+    let idx = sides ? sides.map((_, i) => i) : [0];
+    if (sides && ex.legSides) {
+      if (settings.knee === 'right') idx = [0];
+      else if (settings.knee === 'left') idx = [1];
+    }
+    return { N: ex.reps || repsOf(p), sets: ex.sets || 1, sides, sideIdx: idx };
+  };
+  const NUM5 = { 5: 'cinci', 10: 'zece', 15: 'cincisprezece', 20: 'douăzeci', 25: 'douăzeci și cinci', 30: 'treizeci' };
   const stepsFor = (ex, info, sideIdx, r) => {
     if (info.sides) return ex.variants[sideIdx];
     if (ex.variants) return ex.variants[Math.min(ex.variants.length - 1, Math.floor(((r - 1) * ex.variants.length) / info.N))];
     return ex.steps;
   };
-  const secOf = (steps) => steps.reduce((a, s) => a + (s.move || 2) + (s.hold || 0), 0);
+  const secOf = (steps) => steps.reduce((a, s) => a + (s.move || 2) + (s.hold || 0) + (s.pause || 0), 0);
   const demoSteps = (ex) => (ex.sides ? [].concat(...ex.variants) : ex.steps);
   const sideName = (s) => s.replace(/\.$/, '');
 
@@ -30,7 +41,7 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignorat */ } }
   };
   const settings = Object.assign(
-    { repsBy: {}, rest: prog.defaults.rest, rate: 1, voiceOn: true, voiceURI: '' },
+    { repsBy: {}, rest: prog.defaults.rest, rate: 1, voiceOn: true, voiceURI: '', knee: 'both' },
     store.get('settings', {})
   );
   if (!settings.repsBy) settings.repsBy = {};
@@ -112,13 +123,13 @@
   /* ---------- ecran Acasă ---------- */
   const estSec = (ex, p) => {
     const i = exInfo(ex, p);
-    const lists = i.sides ? ex.variants : [ex.steps];
+    const lists = i.sides ? i.sideIdx.map((k) => ex.variants[k]) : [ex.steps];
     const perSet = lists.reduce((a, L) => a + i.N * (secOf(L) + 2) + 8, 0);
-    return Math.round(i.sets * perSet + (i.sets - 1) * settings.rest + 14);
+    return Math.round(i.sets * perSet + (i.sets - 1) * (ex.setRest || settings.rest) + 14);
   };
   const metaText = (ex, p) => {
     const i = exInfo(ex, p);
-    return `${i.sets > 1 ? i.sets + ' serii × ' : ''}${i.N} repetări${i.sides ? ' pe fiecare parte' : ''} · ${fmtMin(estSec(ex, p))}`;
+    return `${i.sets > 1 ? i.sets + ' serii × ' : ''}${i.N} repetări${i.sides ? (i.sideIdx.length > 1 ? ' pe fiecare parte' : ' pe o parte') : ''} · ${fmtMin(estSec(ex, p))}`;
   };
   const fmtMin = (s) => { const m = Math.round(s / 60); return m < 1 ? '< 1 min' : '≈ ' + m + ' min'; };
 
@@ -153,6 +164,13 @@
       const det = sec.querySelector('details.exs');
       det.querySelector('summary').textContent = `Exercițiile (${p.exercises.length})`;
       if (openIdx[pi]) det.open = true;
+      if (p.tips && p.tips.length) { // sfaturi și precauții (ex. din sursele web)
+        const tp = document.createElement('details');
+        tp.className = 'tips';
+        tp.innerHTML = '<summary>Sfaturi și precauții</summary><ul></ul>';
+        p.tips.forEach((t) => { const li = document.createElement('li'); li.textContent = t; tp.querySelector('ul').appendChild(li); });
+        sec.appendChild(tp);
+      }
       const ol = det.querySelector('ol');
       p.exercises.forEach((ex, i) => {
         const li = document.createElement('li');
@@ -188,6 +206,8 @@
       lab.appendChild(sel);
       box.appendChild(lab);
     });
+    $('setKnee').value = settings.knee || 'both';
+    $('setKnee').onchange = (e) => { settings.knee = e.target.value; saveSettings(); renderHome(); };
     $('setRest').value = settings.rest;
     $('setVoiceOn').checked = settings.voiceOn;
     $('setRate').value = settings.rate;
@@ -266,10 +286,20 @@
     if (st.hold) {
       // „... ține zece secunde. Și! 1, 2, 3 ..." – un semnal scurt înainte de numărătoare
       await say(GO);
+      const long = st.hold > 15; // ținerile lungi: se rostește doar din 5 în 5 secunde, cifrele apar pe ecran în fiecare secundă
       for (let k = 1; k <= st.hold; k++) {
         await gate();
         setTimer(k, st.hold);
-        Voice.speak(W[k]);
+        if (!long) Voice.speak(W[k]);
+        else if (k % 5 === 0 && NUM5[k]) Voice.speak(NUM5[k]);
+        await sleep(1000);
+      }
+      setTimer('', '');
+    }
+    if (st.pause) { // pauză cu numărătoare inversă pe ecran, fără voce (ex. „relaxează 30 de secunde")
+      for (let k = st.pause; k >= 1; k--) {
+        await gate();
+        setTimer(k, 'sec');
         await sleep(1000);
       }
       setTimer('', '');
@@ -299,10 +329,11 @@
       fmt(PH.repFirst, { n: W[1], N: W[info.N] })];
     (ex.variants || [ex.steps]).forEach((L) => L.forEach((st) => { if (!st.quiet) t.push(st.cue); }));
     if (info.sides) info.sides.forEach((s) => t.push(s));
+    if ((ex.variants || [ex.steps]).some((L) => L.some((st) => st.hold > 15))) Object.values(NUM5).forEach((w) => t.push(w));
     for (let n = 2; n < info.N; n++) t.push(fmt(PH.repN, { n: W[n] }));
     if (info.sets > 1) {
       for (let s = 1; s <= info.sets; s++) t.push(fmt(PH.setN, { n: W[s], N: W[info.sets] }));
-      t.push(fmt(PH.setRest, { T: W[T] || T }));
+      t.push(ex.setRest ? PH.setRestShort : fmt(PH.setRest, { T: W[T] || T }));
     }
     for (let k = 1; k <= 10; k++) t.push(W[k]);
     t.push(GO);
@@ -311,12 +342,12 @@
     return t;
   }
 
-  async function runSetRest() {
-    const T = settings.rest;
+  async function runSetRest(ex) {
+    const T = ex.setRest || settings.rest;
     Figure.setHl([]);
     setCue('Pauză între serii');
     $('repLabel').textContent = ' ';
-    Voice.speak(fmt(PH.setRest, { T: W[T] || T }));
+    Voice.speak(ex.setRest ? PH.setRestShort : fmt(PH.setRest, { T: W[T] || T }));
     for (let k = T; k >= 1; k--) {
       await gate();
       setTimer(k, 'sec');
@@ -329,7 +360,7 @@
     const ex = prog.exercises[i];
     const info = exInfo(ex, prog);
     const { N, sets, sides } = info;
-    const nSides = sides ? sides.length : 1;
+    const sideIdx = info.sideIdx;
     Voice.work(exerciseTexts(ex, i, info));
     exStart = Clock.now();
     showExercise(ex, i);
@@ -363,14 +394,14 @@
     await gate();
 
     let total = 0;
-    for (let s = 1; s <= sets; s++) for (let k = 0; k < nSides; k++) for (let r = 1; r <= N; r++) total += stepsFor(ex, info, k, r).length;
+    for (let s = 1; s <= sets; s++) for (const k of sideIdx) for (let r = 1; r <= N; r++) total += stepsFor(ex, info, k, r).length;
     let done = 0;
     for (let s = 1; s <= sets; s++) {
       if (sets > 1) {
         setCue(`Seria ${s} din ${sets}`);
         await say(fmt(PH.setN, { n: W[s], N: W[sets] }));
       }
-      for (let k = 0; k < nSides; k++) {
+      for (const k of sideIdx) {
         if (sides) {
           setCue(sideName(sides[k]));
           await say(sides[k]);
@@ -384,7 +415,7 @@
           }
         }
       }
-      if (s < sets) await runSetRest();
+      if (s < sets) await runSetRest(ex);
     }
     Figure.setHl([]);
     setCue('Bravo! Exercițiu terminat');

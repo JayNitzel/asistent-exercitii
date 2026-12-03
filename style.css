@@ -36,6 +36,10 @@ button { font-family: inherit; }
 h3.group { color: var(--mute); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
   margin: 26px 4px 10px; }
 details.exs { margin-top: 14px; }
+details.tips { margin-top: 12px; color: var(--mute); font-size: 14px; line-height: 1.5; }
+details.tips > summary { cursor: pointer; font-size: 16px; font-weight: 600; }
+details.tips ul { margin: 8px 0 0; padding-left: 20px; }
+details.tips li { margin: 4px 0; }
 details.exs > summary { cursor: pointer; font-size: 17px; font-weight: 600; color: var(--mute); }
 .exlist .num { background: var(--card); }
 .exlist .head { display: flex; gap: 12px; align-items: center; }

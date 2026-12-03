@@ -60,7 +60,7 @@
   /* ---------- poze laterale ---------- */
   const SIDE_BASE = {
     pillow: 0, roll: 0, wall: 0, wallGlow: 0, footRot: 90, neckAng: 0, headDx: 0, stick: 0, faceSign: 1,
-    flipLR: 0, fwd: 1, glow: 0, chair: 0, chairBack: 0
+    flipLR: 0, fwd: 1, wallF: 0, step: 0, band: 0, kglow: 0, glow: 0, chair: 0, chairBack: 0
   };
   const mkSide = (defs) => (o) => Object.assign({}, SIDE_BASE, defs, o);
 
@@ -395,6 +395,80 @@
     bsFloorL: bkLean(-26, (T) => { const sL = T(-45, 130); return { aL: [sL[0] - 14, sL[1] - 134], sL: -1, aR: T(50, 60), sR: 1 }; }, 'backSeatTall')
   };
 
+  /* ===== Exerciții pentru genunchi ===== */
+  // În vederile cu fața spre dreapta (în picioare, așezat) membrul „apropiat" (legL/armL în cod) este cel DREPT;
+  // în vederea culcat pe spate, legL/armL = stâng (flipLR). La culcat pe o parte, legL = piciorul de sus.
+  const sideLy = (o) => supine(Object.assign({
+    view: 'supineTall', flipLR: 0, arch: 0, legL: leg(rh(199, -4)), legR: legS(rh(96, -4), 1, rh(62, 4)),
+    armL: arm([140, 24], 1, [176, 22]), armR: arm([150, 18], 1, [180, 16])
+  }, o));
+  const flatLegs = { legL: leg(rh(201, -6)), legR: leg(rh(200, -2)) };
+  const cAnk = [378, 228]; // mâna pe spătarul scaunului
+  Object.assign(POSES, {
+    // întinderea tendonului lui Ahile, cu mâinile pe perete (piciorul drept = apropiat; stâng = îndepărtat)
+    achA: standing({ wallF: 1, hip: [322, 192], torso: 76, legL: leg([232, 9]), legR: leg([380, 9]), armL: arm([432, 318], -1), armR: arm([432, 326], -1) }),
+    achRA: standing({ wallF: 1, hip: [318, 200], torso: 84, legL: leg([232, 9]), legR: leg([380, 9]), armL: arm([432, 318], -1), armR: arm([432, 326], -1) }),
+    achB: standing({ wallF: 1, hip: [322, 192], torso: 76, legR: leg([226, 9]), legL: leg([380, 9]), armL: arm([432, 318], -1), armR: arm([432, 326], -1) }),
+    achRB: standing({ wallF: 1, hip: [318, 200], torso: 84, legR: leg([226, 9]), legL: leg([380, 9]), armL: arm([432, 318], -1), armR: arm([432, 326], -1) }),
+    // întinderea cvadricepsului în picioare, cu o mână pe spătarul scaunului
+    qsR: standing({ chairBack: 1, legL: leg([272, 205]), armL: arm([274, 208], 1), armR: arm(cAnk, -1) }),
+    qsL: standing({ chairBack: 1, legR: leg([272, 205]), armR: arm([274, 208], 1), armL: arm(cAnk, -1) }),
+    // întinderea ischiogambierilor, culcat pe spate (piciorul ridicat, mâinile în spatele coapsei)
+    hsR: supine({ view: 'supineTall', legR: leg(rh(-35, 197)), legL: leg(rh(100, -6)), armL: arm([296, 112], 1), armR: arm([300, 116], 1) }),
+    hsL: supine({ view: 'supineTall', legL: leg(rh(-35, 197)), legR: leg(rh(100, -6)), armL: arm([296, 112], 1), armR: arm([300, 116], 1) }),
+    hsRest: supine(Object.assign({ view: 'supineTall' }, hookLegs)),
+    // genuflexiune cu mâinile înainte
+    sqUp: standing({ armL: arm([436, 339], 1), armR: arm([432, 343], 1) }),
+    sqDown: standing({ hip: [268, 152], torso: 78, armL: arm([428, 290], 1), armR: arm([424, 292], 1) }),
+    // flexia genunchiului în picioare (călcâiul spre tavan), cu mâna pe spătar
+    hcRestR: standing({ chairBack: 1, armL: arm(cAnk, -1), armR: arm([374, 230], -1) }),
+    hcR: standing({ chairBack: 1, legL: leg([212, 170]), armL: arm(cAnk, -1), armR: arm([374, 230], -1) }),
+    hcL: standing({ chairBack: 1, legR: leg([212, 170]), armL: arm(cAnk, -1), armR: arm([374, 230], -1) }),
+    // ridicare pe vârfuri pe un picior (celălalt picior ridicat)
+    crDownR: standing({ chairBack: 1, legL: leg([303, 9]), legR: leg([240, 100]), armL: arm(cAnk, -1), armR: arm([374, 230], -1) }),
+    crUpR: standing({ chairBack: 1, legL: leg([303, 29]), legR: leg([240, 120]), armL: arm(cAnk, -1), armR: arm([374, 230], -1) }),
+    crDownL: standing({ chairBack: 1, legR: leg([297, 9]), legL: leg([240, 100]), armL: arm(cAnk, -1), armR: arm([374, 230], -1) }),
+    crUpL: standing({ chairBack: 1, legR: leg([297, 29]), legL: leg([240, 120]), armL: arm(cAnk, -1), armR: arm([374, 230], -1) }),
+    // extensia genunchiului, așezat
+    seW: seated({ view: 'seatedWide' }),
+    seExtR: seated({ view: 'seatedWide', legL: leg([499, 120]) }),
+    seExtL: seated({ view: 'seatedWide', legR: leg([497, 118]) }),
+    // ridicarea piciorului întins, culcat pe spate (celălalt genunchi îndoiți)
+    slrRestR: supine({ legR: leg(rh(201, -4)), legL: leg(rh(100, -6)) }),
+    slrR: supine({ legR: leg(rh(196, 40)), legL: leg(rh(100, -6)) }),
+    slrKR: supine({ legR: leg(rh(182, 80)), legL: leg(rh(100, -6)) }),
+    slrRestL: supine({ legL: leg(rh(201, -4)), legR: leg(rh(100, -6)) }),
+    slrL: supine({ legL: leg(rh(196, 40)), legR: leg(rh(100, -6)) }),
+    slrKL: supine({ legL: leg(rh(182, 80)), legR: leg(rh(100, -6)) }),
+    // contracția cvadricepsului (piciorul întins, genunchiul apăsat în podea)
+    qsetOff: supine({}),
+    qsetOn: supine({ kglow: 1 }),
+    // ridicarea piciorului, culcat pe burtă (un singur picior)
+    prLegL: prone({ legL: leg(rh(188, 60)), armL: arm([128, 14], 1, [182, 22]), armR: arm([132, 12], 1, [186, 20]) }),
+    prLegR: prone({ legR: leg(rh(186, 56)), armL: arm([128, 14], 1, [182, 22]), armR: arm([132, 12], 1, [186, 20]) }),
+    // culcat pe o parte: abducția și adducția șoldului, scoica (clamshell)
+    lsRest: sideLy({}),
+    lsAbd: sideLy({ legL: leg(rh(142, 142)) }),
+    lsAdd0: sideLy({ legL: legS(rh(130, 10), 1, rh(60, 30)), legR: leg(rh(199, -6)) }),
+    lsAdd1: sideLy({ legL: legS(rh(130, 10), 1, rh(60, 30)), legR: leg(rh(196, 40)) }),
+    lsClamC: sideLy({ legL: legS(rh(74, 4), 1, rh(44, 8)), legR: legS(rh(74, -2), 1, rh(44, 2)) }),
+    lsClamO: sideLy({ legL: legS(rh(74, 4), 1, rh(50, 54)), legR: legS(rh(74, -2), 1, rh(44, 2)) }),
+    // presa cu banda elastică, așezat pe podea (piciorul drept = apropiat; band 1 / stâng: band 2)
+    lpInR: floorSit({ torso: 105, legL: leg([352, 78]), legR: leg([402, 9]), armL: arm([372, 70], 1), armR: arm([368, 74], 1), band: 1 }),
+    lpOutR: floorSit({ torso: 105, legL: leg([440, 158]), legR: leg([402, 9]), armL: arm([372, 70], 1), armR: arm([368, 74], 1), band: 1 }),
+    lpInL: floorSit({ torso: 105, legR: leg([352, 78]), legL: leg([402, 9]), armL: arm([372, 70], 1), armR: arm([368, 74], 1), band: 2 }),
+    lpOutL: floorSit({ torso: 105, legR: leg([440, 158]), legL: leg([402, 9]), armL: arm([372, 70], 1), armR: arm([368, 74], 1), band: 2 }),
+    // ridicarea de pe scaun
+    stsSit: seated({ view: 'seatedTall', armL: arm([430, 248], 1), armR: arm([426, 252], 1) }),
+    stsMid: seated({ view: 'seatedTall', hip: [346, 162], torso: 58, armL: arm([490, 290], 1), armR: arm([486, 294], 1) }),
+    stsStand: seated({ view: 'seatedTall', hip: [392, 209], torso: 90, armL: arm([520, 339], 1), armR: arm([516, 343], 1) }),
+    // urcarea pe o treaptă joasă (piciorul drept = apropiat)
+    suStart: standing({ view: 'standingTall', step: 1, hip: [288, 209], legL: leg([296, 9]), legR: leg([290, 9]) }),
+    suMidR: standing({ view: 'standingTall', step: 1, hip: [352, 222], torso: 88, legL: leg([392, 40]), legR: leg([300, 9]) }),
+    suMidL: standing({ view: 'standingTall', step: 1, hip: [352, 222], torso: 88, legR: leg([392, 40]), legL: leg([300, 9]) }),
+    suTop: standing({ view: 'standingTall', step: 1, hip: [394, 245], legL: leg([398, 40]), legR: leg([388, 40]) })
+  });
+
   // cercuri cu brațele, așezat (8 poziții, din 45° în 45°; 0° = înainte)
   for (let k = 0; k < 8; k++) {
     const a = k * 45;
@@ -527,6 +601,11 @@
       const wall = (this.wall = gs('wall'));
       mk('line', { x1: 258, y1: Y(0), x2: 258, y2: Y(520), stroke: '#34475b', 'stroke-width': 16 }, wall);
       this.wallGlow = mk('line', { x1: 268, x2: 268, stroke: AMBER, 'stroke-width': 4, 'stroke-linecap': 'round' }, side);
+      // perete în fața persoanei (aplecare spre perete) și treaptă joasă
+      const wf = (this.wallFront = gs('wallFront'));
+      mk('line', { x1: 436, y1: Y(0), x2: 436, y2: Y(520), stroke: '#34475b', 'stroke-width': 16 }, wf);
+      const st = (this.stepEl = gs('stepEl'));
+      mk('rect', { x: 345, y: Y(31), width: 125, height: 31, rx: 5, fill: '#4a5f74' }, st);
 
       // scaun cu persoana pe el (poza așezat)
       const chair = (this.chair = gs('chair'));
@@ -564,6 +643,8 @@
         R: mk('circle', { r: 6.5 }, armR.segs[0].parentNode)
       };
       this.stickDot = mk('circle', { r: 6, fill: '#c58b4e', stroke: '#6b4423', 'stroke-width': 1.5 }, side);
+      this.bandLine = mk('line', { stroke: '#ffd27a', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-dasharray': '1 0' }, side);
+      this.kneeGlow = mk('line', { stroke: AMBER, 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0 }, side);
 
       this.buildTop(svg);
       this.buildTopSeat(svg);
@@ -867,6 +948,8 @@
       vis(this.chair, p.chair);
       vis(this.chairBack, p.chairBack);
       vis(this.wall, p.wall);
+      vis(this.wallFront, p.wallF);
+      vis(this.stepEl, p.step);
 
       // trunchi
       const mid = [(hip[0] + sh[0]) / 2 + nrm[0] * 2 * p.arch, (hip[1] + sh[1]) / 2 + nrm[1] * 2 * p.arch];
@@ -912,8 +995,9 @@
         setLine(obj.segs[2], r.end, toe);
         const c = col(side, active);
         obj.segs.forEach((s) => s.setAttribute('stroke', c));
+        return r.end;
       };
-      const drawArm = (obj, spec, side, active, hand) => {
+      const drawArm =(obj, spec, side, active, hand) => {
         const r = solve(sh, spec, L.uarm, L.farm);
         setLine(obj.segs[0], sh, r.mid);
         setLine(obj.segs[1], r.mid, r.end);
@@ -926,10 +1010,18 @@
       // Culcat pe spate cu capul la stânga, spre privitor este partea DREAPTĂ a persoanei (flipLR):
       // membrul stâng („legL"/„armL" din date) se desenează atunci în planul îndepărtat.
       const fl = p.flipLR > 0.5;
-      drawLeg(this.legR, fl ? p.legL : p.legR, 'far', hl.has(fl ? 'legL' : 'legR'));
-      drawLeg(this.legL, fl ? p.legR : p.legL, 'near', hl.has(fl ? 'legR' : 'legL'));
+      const eLegFar = drawLeg(this.legR, fl ? p.legL : p.legR, 'far', hl.has(fl ? 'legL' : 'legR'));
+      const eLegNear = drawLeg(this.legL, fl ? p.legR : p.legL, 'near', hl.has(fl ? 'legR' : 'legL'));
       drawArm(this.armR, fl ? p.armL : p.armR, 'far', hl.has(fl ? 'armL' : 'armR'), this.hands.R);
       const eL = drawArm(this.armL, fl ? p.armR : p.armL, 'near', hl.has(fl ? 'armR' : 'armL'), this.hands.L);
+      // banda elastică: de la mâini la piciorul care împinge (band: 1 = piciorul „L" din cod, 2 = „R")
+      if (p.band > 0.5) {
+        setLine(this.bandLine, eL, p.band < 1.5 ? eLegNear : eLegFar);
+        this.bandLine.style.display = '';
+      } else this.bandLine.style.display = 'none';
+      // genunchiul apăsat pe podea (contracția cvadricepsului)
+      setLine(this.kneeGlow, [hip[0] + 82, 1.5], [hip[0] + 128, 1.5]);
+      this.kneeGlow.setAttribute('opacity', p.kglow.toFixed(2));
       // bastonul, văzut din lateral, apare ca o secțiune circulară în mâini
       if (p.stick > 0.5) {
         this.stickDot.setAttribute('cx', X(eL[0])); this.stickDot.setAttribute('cy', Y(eL[1]));

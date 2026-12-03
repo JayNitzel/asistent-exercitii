@@ -1,10 +1,10 @@
 /* Service worker: aplicația funcționează și fără internet după prima deschidere. */
-const CACHE = 'asistent-ex-v3';
+const CACHE = 'asistent-ex-v4';
 const CORE = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/figure.js', 'js/voice.js', 'js/app.js', 'data/faza1.js', 'data/faza2.js', 'data/faza3.js', 'data/cervical.js', 'data/baston.js',
   'data/cervicala.js', 'data/lombara.js', 'data/toracala.js', 'data/spondilita-cervical.js', 'data/spondilita-lombar.js',
-  'data/spondilita-dorsal.js', 'data/spondilita-respirator.js', 'audio/manifest.js',
+  'data/spondilita-dorsal.js', 'data/spondilita-respirator.js', 'data/genunchi-ortoped.js', 'data/genunchi-reuma.js', 'audio/manifest.js',
   'icons/icon-192.png', 'icons/icon-512.png'
 ];
 

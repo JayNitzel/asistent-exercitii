@@ -49,7 +49,13 @@
     <div class="top-mid">
       <div id="exCount">Exercițiul 1 din 5</div>
     </div>
-    <button id="btnVoice" class="icon" aria-label="Voce pornită/oprită">🔊</button>
+    <div class="top-right">
+      <button id="btnFull" class="icon" aria-label="Ecran complet" title="Ecran complet" hidden>
+        <svg id="icoExpand" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <svg id="icoCompress" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+      </button>
+      <button id="btnVoice" class="icon" aria-label="Voce pornită/oprită">🔊</button>
+    </div>
   </div>
 
   <div class="stage"><svg id="fig" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figură care arată exercițiul"></svg></div>

@@ -465,6 +465,30 @@
   });
   $('btnHome').addEventListener('click', goHome);
 
+  /* ---------- ecran complet ---------- */
+  const fsEl = document.documentElement;
+  const fsSupported = !!(fsEl.requestFullscreen || fsEl.webkitRequestFullscreen);
+  const inFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  function syncFull() {
+    const on = inFullscreen();
+    $('icoExpand').hidden = on;
+    $('icoCompress').hidden = !on;
+    $('btnFull').setAttribute('aria-label', on ? 'Ieși din ecran complet' : 'Ecran complet');
+    $('btnFull').title = on ? 'Ieși din ecran complet' : 'Ecran complet';
+  }
+  if (fsSupported) {
+    $('btnFull').hidden = false;
+    $('btnFull').addEventListener('click', () => {
+      try {
+        if (inFullscreen()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl);
+      } catch (e) { /* ignorat */ }
+    });
+    document.addEventListener('fullscreenchange', syncFull);
+    document.addEventListener('webkitfullscreenchange', syncFull);
+    syncFull();
+  }
+
   /* ---------- pornire ---------- */
   Figure.init($('fig'), () => Clock.now());
   (function frame() { Figure.update(); requestAnimationFrame(frame); })();

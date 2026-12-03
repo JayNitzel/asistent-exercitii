@@ -59,18 +59,18 @@
   /* ---------- poze laterale ---------- */
   const SIDE_BASE = {
     pillow: 0, roll: 0, wall: 0, wallGlow: 0, footRot: 90, neckAng: 0, headDx: 0, stick: 0, faceSign: 1,
-    flipLR: 0, glow: 0, chair: 0, chairBack: 0
+    flipLR: 0, fwd: 1, glow: 0, chair: 0, chairBack: 0
   };
   const mkSide = (defs) => (o) => Object.assign({}, SIDE_BASE, defs, o);
 
   const supine = mkSide({
-    view: 'supine', flipLR: 1, hip: HIP, torso: 180, arch: 6,
+    view: 'supine', flipLR: 1, fwd: -1, hip: HIP, torso: 180, arch: 6,
     legL: leg(rh(201, -6)), legR: leg(rh(200, -2)),
     armL: arm(rs(135, -8), 1), armR: arm(rs(134, -3), 1)
   });
   // culcat cu fața în jos, capul la stânga
   const prone = mkSide({
-    view: 'supineTall', hip: HIP, torso: 180, arch: 0, faceSign: -1, footRot: 0,
+    view: 'supineTall', fwd: -1, hip: HIP, torso: 180, arch: 0, faceSign: -1, footRot: 0,
     legL: leg(rh(201, -6)), legR: leg(rh(200, -2)),
     armL: arm(rs(-135, -8), -1), armR: arm(rs(-134, -3), -1)
   });
@@ -86,7 +86,7 @@
   });
   // patru labe, cu fața spre stânga (capul la stânga, ca la poza culcat)
   const quad = mkSide({
-    view: 'quad', hip: [300, 109], torso: 170, arch: 0, faceSign: -1, footRot: 0,
+    view: 'quad', fwd: -1, hip: [300, 109], torso: 170, arch: 0, faceSign: -1, footRot: 0,
     legL: legS([400, 9], -1), legR: legS([394, 9], -1),
     armL: arm([170, 6], 1), armR: arm([182, 6], 1)
   });
@@ -419,6 +419,42 @@
   // IK sau, dacă poza dă direct poziția genunchiului/cotului, doar segmentele
   const solve = (root, spec, l1, l2) => (spec.k ? { mid: spec.k, end: spec.t } : ik(root, spec.t, l1, l2, spec.s));
 
+  /* Interpolare „în arc": ținta unui membru se mișcă pe un arc în jurul articulației (umăr/șold),
+   * nu pe linie dreaptă. Altfel un braț care urcă din jos spre sus ar trece prin umăr și s-ar îndoi nenatural.
+   * Când cele două poziții sunt opuse (~180°), arcul trece prin „înainte" (fwd) sau, la egalitate, prin sus. */
+  const shoulderOf = (p) => [p.hip[0] + L.torso * Math.cos(rad(p.torso)), p.hip[1] + L.torso * Math.sin(rad(p.torso))];
+  function polarMix(rootA, tA, rootB, tB, rootR, k, fwd) {
+    const va = [tA[0] - rootA[0], tA[1] - rootA[1]], vb = [tB[0] - rootB[0], tB[1] - rootB[1]];
+    const ra = Math.hypot(va[0], va[1]), rb = Math.hypot(vb[0], vb[1]);
+    if (ra < 8 || rb < 8) return [tA[0] + (tB[0] - tA[0]) * k, tA[1] + (tB[1] - tA[1]) * k];
+    const aa = Math.atan2(va[1], va[0]), ab = Math.atan2(vb[1], vb[0]);
+    let d = ab - aa;
+    while (d > Math.PI) d -= 2 * Math.PI;
+    while (d <= -Math.PI) d += 2 * Math.PI;
+    if (Math.abs(d) > Math.PI - 0.4) {
+      const dPos = d >= 0 ? d : d + 2 * Math.PI, dNeg = dPos - 2 * Math.PI;
+      const fa = fwd < 0 ? Math.PI : 0;
+      const score = (dd) => { const m = aa + dd / 2; return Math.cos(m - fa) + 0.01 * Math.sin(m); };
+      d = score(dPos) >= score(dNeg) ? dPos : dNeg;
+    }
+    const ang = aa + d * k, rad_ = ra + (rb - ra) * k;
+    return [rootR[0] + rad_ * Math.cos(ang), rootR[1] + rad_ * Math.sin(ang)];
+  }
+  function blendSide(a, b, k) {
+    const r = lerpPose(a, b, k);
+    const shA = shoulderOf(a), shB = shoulderOf(b), shR = shoulderOf(r);
+    ['armL', 'armR'].forEach((key) => {
+      if (!a[key].k && !b[key].k) r[key].t = polarMix(shA, a[key].t, shB, b[key].t, shR, k, a.fwd);
+      r[key].s = k < 0.5 ? a[key].s : b[key].s; // cotul nu trece prin „întins" la schimbarea părții
+    });
+    ['legL', 'legR'].forEach((key) => {
+      if (!a[key].k && !b[key].k) r[key].t = polarMix(a.hip, a[key].t, b.hip, b[key].t, r.hip, k, a.fwd);
+      r[key].s = k < 0.5 ? a[key].s : b[key].s;
+    });
+    return r;
+  }
+  const blend = (a, b, k) => (family(a.view) === 'side' && family(b.view) === 'side' ? blendSide(a, b, k) : lerpPose(a, b, k));
+
   function lerpPose(a, b, k) {
     if (typeof a === 'number') return a + (b - a) * k;
     if (Array.isArray(a)) {
@@ -626,7 +662,7 @@
       if (!a) return;
       const k = (this.now() - a.t0) / a.dur;
       if (k >= 1) { this.cur = lerpPose(a.to, a.to, 0); this.anim = null; this.draw(); a.res(); return; }
-      this.cur = lerpPose(a.from, a.to, ease(Math.max(0, k)));
+      this.cur = blend(a.from, a.to, ease(Math.max(0, k)));
       this.draw();
     },
 
@@ -719,15 +755,18 @@
       const shL = T(-45, 130), shR = T(45, 130), nb = T(0, 130);
       const seated = p.seat > 0.5;
       this.bkSeat.style.display = seated ? '' : 'none';
-      [b.legL, b.legR, b.footL, b.footR].forEach((e) => { e.style.display = seated ? 'none' : ''; });
-      if (!seated) {
+      // picioarele: în picioare (drepte) sau, așezat, gambele care coboară de sub scaun până la podea
+      if (seated) {
+        setLine(b.legL, [278, 106], [274, 12]);
+        setLine(b.legR, [322, 106], [326, 12]);
+      } else {
         setLine(b.legL, [278, hy], [272, 9]);
         setLine(b.legR, [322, hy], [328, 9]);
-        b.footL.setAttribute('cx', '270'); b.footL.setAttribute('cy', Y(8));
-        b.footR.setAttribute('cx', '330'); b.footR.setAttribute('cy', Y(8));
-        [b.legL, b.legR].forEach((e) => e.setAttribute('stroke', '#dbe5ee'));
-        [b.footL, b.footR].forEach((e) => e.setAttribute('fill', '#dbe5ee'));
       }
+      b.footL.setAttribute('cx', seated ? '271' : '270'); b.footL.setAttribute('cy', Y(seated ? 9 : 8));
+      b.footR.setAttribute('cx', seated ? '329' : '330'); b.footR.setAttribute('cy', Y(seated ? 9 : 8));
+      [b.legL, b.legR].forEach((e) => e.setAttribute('stroke', '#dbe5ee'));
+      [b.footL, b.footR].forEach((e) => e.setAttribute('fill', '#dbe5ee'));
       const tcol = hl.has('back') ? AMBER : '#aebdca';
       b.torso.setAttribute('d', `M278,${Y(hy)} L${X(shL[0])},${Y(shL[1])} L${X(shR[0])},${Y(shR[1])} L322,${Y(hy)} Z`);
       b.torso.setAttribute('fill', tcol); b.torso.setAttribute('stroke', tcol);

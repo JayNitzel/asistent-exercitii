@@ -127,13 +127,13 @@ window.PROGRAMS.push({
       "id": "c8",
       "title": "Brațele deschise",
       "sheet": "Din șezut pe scaun, cu brațele întinse înainte, se trage aer în piept și se depărtează brațele ducându-se în spate; se revine în poziția inițială în timpul expirului.",
-      "plain": "Așezat pe scaun, cu brațele întinse înainte. Inspiră și depărtează brațele, ducându-le în spate. Expiră și revino cu brațele în față.",
+      "plain": "Așezat pe scaun, cu brațele întinse înainte. Inspiră și depărtează brațele, ducându-le în spate. Expiră și revino cu brațele în față. Vederea e de sus: stânga ta este stânga ecranului.",
       "intro": "Stai pe scaun, cu brațele întinse înainte. Trage aer în piept și depărtează brațele, ducându-le în spate. Revino în poziția inițială în timp ce expiri.",
-      "view": "seatedWide",
-      "start": "armsFwd",
+      "view": "topSeatWide",
+      "start": "tsArmsFwd",
       "steps": [
-        { "cue": "Inspiră și depărtează brațele, ducându-le în spate.", "label": "Inspiră, brațele în spate", "pose": "armsBack", "move": 3.5, "hl": ["armL", "armR"] },
-        { "cue": "Expiră și revino cu brațele în față.", "label": "Expiră, brațele în față", "pose": "armsFwd", "move": 3.5, "hl": ["armL", "armR"] }
+        { "cue": "Inspiră și depărtează brațele, ducându-le în spate.", "label": "Inspiră, brațele în spate", "pose": "tsArmsBack", "move": 3.5, "hl": ["armL", "armR"] },
+        { "cue": "Expiră și revino cu brațele în față.", "label": "Expiră, brațele în față", "pose": "tsArmsFwd", "move": 3.5, "hl": ["armL", "armR"] }
       ]
     },
     {

@@ -42,6 +42,7 @@
     top: '150 -190 300 465',
     topHook: '150 -125 300 400',
     topSeat: '215 15 170 205',
+    topSeatWide: '120 15 360 205',
     lieView: '130 -20 340 300',
     back: '90 -145 420 415',
     backSeat: '190 -48 220 318',
@@ -345,6 +346,9 @@
     wallUpArms: standing({ view: 'standingTall', wall: 1, hip: [282, 209], armL: arm([290, 480], 1), armR: arm([286, 480], 1) }),
     bsDownW: bkSeat({ view: 'backSeatWide' }),
     bsOutW: bkSeat({ view: 'backSeatWide', aL: [121, 242], aR: [479, 242] }),
+    // brațele deschise, văzute de sus (test, doar la programul cervico-dorsal, exercițiul 8)
+    tsArmsFwd: Object.assign(tsHands(0, 0, [255, 222], [345, 222]), { view: 'topSeatWide' }),
+    tsArmsBack: Object.assign(tsHands(0, 0, [172, 82], [428, 82]), { view: 'topSeatWide' }),
     tsTurnL: tsPose(0, -75, 'knees'),
     tsTurnR: tsPose(0, 75, 'knees'),
 
@@ -453,7 +457,24 @@
     });
     return r;
   }
-  const blend = (a, b, k) => (family(a.view) === 'side' && family(b.view) === 'side' ? blendSide(a, b, k) : lerpPose(a, b, k));
+  // vederea de sus, așezat: mâinile se mișcă în arc în jurul umerilor (care se rotesc odată cu trunchiul)
+  const tsShoulders = (p) => {
+    const t = rad(p.tw);
+    return { L: [C[0] - 45 * Math.cos(t), C[1] + 45 * Math.sin(t)], R: [C[0] + 45 * Math.cos(t), C[1] - 45 * Math.sin(t)] };
+  };
+  function blendTopSeat(a, b, k) {
+    const r = lerpPose(a, b, k);
+    const A = tsShoulders(a), B = tsShoulders(b), R = tsShoulders(r);
+    r.aL = polarMix(A.L, a.aL, B.L, b.aL, R.L, k, 1);
+    r.aR = polarMix(A.R, a.aR, B.R, b.aR, R.R, k, 1);
+    return r;
+  }
+  const blend = (a, b, k) => {
+    const fa = family(a.view), fb = family(b.view);
+    if (fa === 'side' && fb === 'side') return blendSide(a, b, k);
+    if (fa === 'topSeat' && fb === 'topSeat') return blendTopSeat(a, b, k);
+    return lerpPose(a, b, k);
+  };
 
   function lerpPose(a, b, k) {
     if (typeof a === 'number') return a + (b - a) * k;

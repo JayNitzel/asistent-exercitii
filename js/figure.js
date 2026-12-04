@@ -302,7 +302,8 @@
     tuckRel1: seated({ headDx: -6, neckAng: 3, armL: TK_LIFT[2], armR: TK_REST.armR }),
     tuckRel2: seated({ headDx: -4, neckAng: 2, armL: TK_LIFT[1], armR: TK_REST.armR }),
     tuckRel3: seated({ headDx: -2, neckAng: 1, armL: TK_LIFT[0], armR: TK_REST.armR }),
-    seatedUpT: seated({ view: 'seatedTall' }),
+    // brațele jos, cotul pe partea de flexie (înainte): la ridicarea trunchiului antebrațul nu se îndoaie înapoi
+    seatedUpT: seated({ view: 'seatedTall', armL: arm([304, 108], -1), armR: arm([298, 108], -1) }),
     seatedArmsUp: seated({ view: 'seatedTall', armL: arm([306, 376], 1), armR: arm([298, 376], 1) }),
     seatedAnkles: seated({ view: 'seatedTall', torso: -8, rEase: 6, armL: arm([404, 16], -1), armR: arm([398, 14], -1) }),
     armsFwd: seated({ view: 'seatedWide', armL: arm([440, 242], 1), armR: arm([436, 246], 1) }),

@@ -195,6 +195,8 @@
     tiltStart: supine(Object.assign({}, hookLegs, overheadArms, { arch: 14 })),
     tiltFlat: supine(Object.assign({}, hookLegs, overheadArms, { arch: 0, glow: 1 })),
     seatedUp: seated({}),
+    // brațele jos, cu cotul explicit sub umăr: antebrațul urcă (ca la flexia cotului), nu se pliază spre spate
+    seatedRest: seated({ armL: arm([304, 108], -1, [302, 172]), armR: arm([298, 108], -1, [299, 172]) }),
     seatedBent: seated({ torso: -15, armL: arm([498, 6], 1), armR: arm([484, 6], 1) }),
 
     /* ===== Faza 2 ===== */
@@ -269,8 +271,9 @@
     tsTwistR: tsPose(62, 34, 'front'),
     tsStart: tsPose(0, 0, 'front'),
     pressFore: seated({ armL: arm([322, 284], -1), armR: arm([318, 288], -1) }),
-    pressLift: seated({ armL: arm([376, 213], -1), armR: arm([372, 217], -1) }),
-    pressTop: seated({ armL: arm([305, 330], -1), armR: arm([301, 334], -1) }),
+    pressLift1: seated({ armL: arm([366, 176], -1, [302, 172]), armR: arm([362, 180], -1, [299, 172]) }),
+    pressLift2: seated({ armL: arm([340, 225], -1, [304, 172]), armR: arm([335, 227], -1, [301, 172]) }),
+    pressLift3: seated({ armL: arm([338.5, 255.5], -1, [349.5, 192.5]), armR: arm([334, 258], -1, [345, 195]) }),
     pressNape: seated({ armL: arm([281, 279], -1), armR: arm([284, 283], -1) }),
     bsLatL: bkSeat({ aL: [277, 272], sL: 1 }),
     bsLatR: bkSeat({ aR: [323, 272], sR: -1 }),
@@ -520,7 +523,17 @@
     const ang = aa + d * k, rad_ = ra + (rb - ra) * k;
     return [rootR[0] + rad_ * Math.cos(ang), rootR[1] + rad_ * Math.sin(ang)];
   }
+  // un braț cu cot dat explicit (k) se amestecă liniar; dacă doar una dintre poze are k, celălalt cot se calculează prin IK
+  const armWithK = (p, key) => {
+    const sp = p[key];
+    if (sp.k) return p;
+    const r = ik(shoulderOf(p), sp.t, L.uarm, L.farm, sp.s);
+    return Object.assign({}, p, { [key]: { t: r.end, s: sp.s, k: r.mid } });
+  };
   function blendSide(a, b, k) {
+    ['armL', 'armR'].forEach((key) => {
+      if (!!a[key].k !== !!b[key].k) { a = armWithK(a, key); b = armWithK(b, key); }
+    });
     const r = lerpPose(a, b, k);
     const shA = shoulderOf(a), shB = shoulderOf(b), shR = shoulderOf(r);
     ['armL', 'armR'].forEach((key) => {
@@ -761,26 +774,21 @@
         // alt tip de vedere: poza se schimbă direct (nu se pot interpola), dar pasul își păstrează durata
         if (!sameFam) { this.cur = lerpPose(to, to, 0); this.draw(); }
         if (!sec) { this.cur = lerpPose(to, to, 0); this.draw(); return res(); }
-        const v = sameFam && via && POSES[via] && POSES[via].view === to.view ? POSES[via] : null;
-        this.anim = v
-          ? { from: this.cur, to: v, t0: this.now(), dur: sec * 500, res, queue: [{ to, dur: sec * 500 }] }
-          : { from: this.cur, to, t0: this.now(), dur: sec * 1000, res, queue: [] };
+        const vs = sameFam && via ? [].concat(via).map((n) => POSES[n]).filter((q) => q && q.view === to.view) : [];
+        this.anim = { from: this.cur, to, via: vs, t0: this.now(), dur: sec * 1000, res };
       });
     },
     update() {
       const a = this.anim;
       if (!a) return;
       const k = (this.now() - a.t0) / a.dur;
-      if (k >= 1) {
-        this.cur = lerpPose(a.to, a.to, 0);
-        if (a.queue && a.queue.length) {
-          const nx = a.queue.shift();
-          this.anim = { from: this.cur, to: nx.to, t0: this.now(), dur: nx.dur, res: a.res, queue: a.queue };
-        } else { this.anim = null; a.res(); }
-        this.draw();
-        return;
-      }
-      this.cur = blend(a.from, a.to, ease(Math.max(0, k)));
+      if (k >= 1) { this.cur = lerpPose(a.to, a.to, 0); this.anim = null; this.draw(); a.res(); return; }
+      const e = ease(Math.max(0, k));
+      // cu poze intermediare: o singură mișcare continuă (fără opriri), care trece prin ele pe rând
+      if (a.via && a.via.length) {
+        const pts = [a.from].concat(a.via, [a.to]), m = pts.length - 1, u = e * m, i = Math.min(m - 1, Math.floor(u));
+        this.cur = blend(pts[i], pts[i + 1], u - i);
+      } else this.cur = blend(a.from, a.to, e);
       this.draw();
     },
 

@@ -386,7 +386,8 @@
     stkL: bk({ stick: 1, aL: [130, 338], aR: [286, 248] }),
     stickBackLow: standing({ view: 'standing2', stick: 1, armL: arm([276, 212], -1), armR: arm([272, 212], -1) }),
     stickBackUp: standing({ view: 'standing2', stick: 1, armL: arm([190, 262], -1), armR: arm([186, 266], -1) }),
-    stickBackRaise: standing({ view: 'standing2', stick: 1, armL: arm([272, 318], -1), armR: arm([268, 322], -1) }),
+    // bastonul rămâne jos pe spate (sub umeri); doar coatele urcă, în spate, până la nivelul umerilor
+    stickBackRaise: standing({ view: 'standing2', stick: 1, armL: arm([272, 290], -1, [231, 338]), armR: arm([268, 294], -1, [228, 341]) }),
     stickFwd: standing({ stick: 1, armL: arm([436, 338], -1), armR: arm([432, 342], -1) }),
     stickPull: standing({ stick: 1, armL: arm([324, 300], -1), armR: arm([320, 304], -1) }),
 

@@ -66,13 +66,13 @@ window.PROGRAMS.push({
       "id": "b4",
       "title": "Bastonul la spate, ridicat",
       "sheet": "Cu bastonul la spate, se îndoaie coatele și se ridică bastonul până umerii ajung la 90°. Se trage aer în piept pe ridicare, se scoate aerul afară pe revenire.",
-      "plain": "În picioare, cu bastonul la spate. Inspiră, îndoaie coatele și ridică bastonul pe spate până la nivelul umerilor. Expiră și coboară bastonul.",
-      "intro": "Stai în picioare, cu bastonul la spate. Trage aer în piept, îndoaie coatele și ridică bastonul până la nivelul umerilor. Dă aerul afară când cobori.",
+      "plain": "În picioare, cu bastonul la spate. Inspiră, îndoaie coatele și ridică coatele (nu bastonul) până la nivelul umerilor; bastonul rămâne sub nivelul umerilor. Expiră și coboară coatele.",
+      "intro": "Stai în picioare, cu bastonul la spate. Trage aer în piept, îndoaie coatele și ridică coatele până la nivelul umerilor; bastonul rămâne mai jos. Dă aerul afară când cobori.",
       "view": "standing2",
       "start": "stickBackLow",
       "steps": [
-        { "cue": "Inspiră, îndoaie coatele și ridică bastonul până la nivelul umerilor.", "label": "Inspiră, bastonul ridicat la umeri", "pose": "stickBackRaise", "move": 3.5, "hl": ["armL", "armR"] },
-        { "cue": "Expiră și coboară bastonul.", "label": "Expiră, coboară bastonul", "pose": "stickBackLow", "move": 3.5, "hl": ["armL", "armR"] }
+        { "cue": "Inspiră, îndoaie coatele și ridică coatele până la nivelul umerilor.", "label": "Inspiră, coatele la nivelul umerilor", "pose": "stickBackRaise", "move": 3.5, "hl": ["armL", "armR"] },
+        { "cue": "Expiră și coboară coatele.", "label": "Expiră, coboară coatele", "pose": "stickBackLow", "move": 3.5, "hl": ["armL", "armR"] }
       ]
     },
     {

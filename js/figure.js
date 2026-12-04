@@ -232,27 +232,28 @@
   // bastonul în lateral (vedere din spate, în picioare): brațul care urcă rămâne ÎNTINS, iar mâna lui descrie un arc de cerc în jurul umărului;
   // brațul de jos e „pompa": cotul stă fix lângă corp (pivot), iar antebrațul se rotește în jurul lui și împinge bastonul în sus.
   // Lungimea bastonului dintre mâini rămâne constantă. theta = unghiul brațului care urcă față de verticala în sus (+ spre exterior).
-  const STK_SR = [345, 339], STK_EL = [272, 272], STK_D = 172, STK_E0 = [240, 271];
+  const STK_SR = [345, 339], STK_EL = [255, 269], STK_D = 201, STK_E0 = [225, 276]; // cot de jos: pivot sub umăr (braț vertical), antebrațul se îndoaie cel mult 90°
   const stkStage = (theta, right, idx) => {
     const t = rad(theta), H = [STK_SR[0] + 134 * Math.sin(t), STK_SR[1] + 134 * Math.cos(t)];
     const ER = [STK_SR[0] + (H[0] - STK_SR[0]) * 70 / 134, STK_SR[1] + (H[1] - STK_SR[1]) * 70 / 134];
     // cotul de jos: pornește de pe linia brațului întins și ajunge, în primele etape, la pivotul de lângă corp, unde rămâne
     const f = Math.min(1, idx / 3), EL = [STK_E0[0] + (STK_EL[0] - STK_E0[0]) * f, STK_E0[1] + (STK_EL[1] - STK_E0[1]) * f];
     let P;
-    if (idx === 0) P = [227, 208]; // brațul întins în jos; mâna de pe capătul bastonului
+    if (idx === 0) P = [198, 217.5]; // brațul întins în jos; mâna de pe capătul bastonului
     else {
       const dx = H[0] - EL[0], dy = H[1] - EL[1], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
       const a = (64 * 64 - STK_D * STK_D + d * d) / (2 * d), h = Math.sqrt(Math.max(0, 64 * 64 - a * a));
       const c = [EL[0] + a * ux, EL[1] + a * uy];
       const p1 = [c[0] + h * uy, c[1] - h * ux], p2 = [c[0] - h * uy, c[1] + h * ux];
       P = p1[1] < p2[1] ? p1 : p2;
+      if (P[1] > EL[1]) P = [EL[0] + 64, EL[1]]; // antebrațul nu urcă niciodată peste orizontală (flexie cel mult 90°)
     }
     const mir = (q) => [600 - q[0], q[1]];
     return right
       ? bk({ view: 'backTall', stick: 1, polar: 1, aR: H, kR: ER, aL: P, kL: EL })
       : bk({ view: 'backTall', stick: 1, polar: 1, aL: mir(H), kL: mir(ER), aR: mir(P), kR: mir(EL) });
   };
-  const STK_TH = [156.3, 135, 112, 90, 68, 45, 22, 0, -6.4];
+  const STK_TH = [156.3, 135, 112, 90, 68, 45, 22, 0, -11.1];
 
   const POSES = {
     /* ===== Faza 1 ===== */

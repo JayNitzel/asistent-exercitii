@@ -52,7 +52,7 @@ window.PROGRAMS.push({
       "title": "Spatele la perete",
       "sheet": "În ortostatism, cu spatele la perete și călcâiele la 25-30 de cm de acesta, se menține contactul lombei cu peretele și se apropie treptat călcâiele de perete.",
       "plain": "În picioare, cu spatele la perete și călcâiele la 25-30 cm de el. Ține zona lombară lipită de perete și apropie treptat călcâiele de perete.",
-      "intro": "Stai în picioare cu spatele la perete, cu călcâiele la douăzeci și cinci, treizeci de centimetri de el. Ține zona lombară lipită de perete și apropie treptat călcâiele de perete.",
+      "intro": "Stai în picioare cu spatele la perete. Călcâiele sunt la distanță de douăzeci și cinci sau treizeci de centimetri. Ține zona lombară lipită de perete și apropie treptat călcâiele de perete.",
       "view": "standing",
       "start": "wallA",
       "steps": [

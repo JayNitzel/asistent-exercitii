@@ -213,7 +213,7 @@ window.PROGRAMS.push({
       "title": "Ridicarea piciorului întins, culcat pe spate",
       "sheet": "Reformulat după sursă (titlul spune culcat pe spate, descrierea de pe pagină vorbește despre sprijin pe coate; aici am ales varianta culcat pe spate): piciorul afectat e întins, celălalt genunchi e îndoit cu talpa pe podea. Încordezi coapsa și ridici piciorul vreo 15-20 cm. Ții 5 secunde, apoi cobori și relaxezi. Fără să încordezi gâtul sau umerii. 3 serii de 10 repetări, 4-5 zile pe săptămână. Aici redus la 2 serii de 10 repetări, ca programul să fie mai scurt (sursa: 3 serii de 10).",
       "plain": "Culcat pe spate, un picior întins și celălalt genunchi îndoit, cu talpa pe podea. Încordează coapsa și ridică piciorul întins cam 15-20 cm. Ține 5 secunde, apoi coboară. 2 serii de 10 repetări pe piciorul ales.",
-      "intro": "Întinde-te pe spate, cu un picior întins și celălalt genunchi îndoit, cu talpa pe podea. Încordează coapsa și ridică piciorul întins cam cincisprezece, douăzeci de centimetri. Ține cinci secunde, apoi coboară și relaxează. Două serii de zece repetări.",
+      "intro": "Întinde-te pe spate, cu un picior întins și celălalt genunchi îndoit, cu talpa pe podea. Încordează coapsa și ridică piciorul întins cam cincisprezece sau douăzeci de centimetri. Ține cinci secunde, apoi coboară și relaxează. Două serii de zece repetări.",
       "view": "supine",
       "start": "slrRestR",
       "reps": 10,
@@ -226,7 +226,7 @@ window.PROGRAMS.push({
       "variants": [
         [
           {
-            "cue": "Încordează coapsa și ridică piciorul drept întins, la cincisprezece, douăzeci de centimetri. Ține cinci secunde.",
+            "cue": "Încordează coapsa și ridică piciorul drept întins, la cincisprezece sau douăzeci de centimetri. Ține cinci secunde.",
             "label": "Piciorul drept ridicat",
             "pose": "slrR",
             "move": 3,
@@ -245,7 +245,7 @@ window.PROGRAMS.push({
         ],
         [
           {
-            "cue": "Încordează coapsa și ridică piciorul stâng întins, la cincisprezece, douăzeci de centimetri. Ține cinci secunde.",
+            "cue": "Încordează coapsa și ridică piciorul stâng întins, la cincisprezece sau douăzeci de centimetri. Ține cinci secunde.",
             "label": "Piciorul stâng ridicat",
             "pose": "slrL",
             "move": 3,

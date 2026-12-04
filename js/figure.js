@@ -232,19 +232,25 @@
   // bastonul în lateral (vedere din spate, în picioare): brațul care urcă rămâne ÎNTINS, iar mâna lui descrie un arc de cerc în jurul umărului;
   // brațul de jos e „pompa": cotul stă fix lângă corp (pivot), iar antebrațul se rotește în jurul lui și împinge bastonul în sus.
   // Lungimea bastonului dintre mâini rămâne constantă. theta = unghiul brațului care urcă față de verticala în sus (+ spre exterior).
-  const STK_SR = [345, 339], STK_EL = [272, 272], STK_D = 172;
-  const stkStage = (theta, right) => {
+  const STK_SR = [345, 339], STK_EL = [272, 272], STK_D = 172, STK_E0 = [240, 271];
+  const stkStage = (theta, right, idx) => {
     const t = rad(theta), H = [STK_SR[0] + 134 * Math.sin(t), STK_SR[1] + 134 * Math.cos(t)];
     const ER = [STK_SR[0] + (H[0] - STK_SR[0]) * 70 / 134, STK_SR[1] + (H[1] - STK_SR[1]) * 70 / 134];
-    const dx = H[0] - STK_EL[0], dy = H[1] - STK_EL[1], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
-    const a = (64 * 64 - STK_D * STK_D + d * d) / (2 * d), h = Math.sqrt(Math.max(0, 64 * 64 - a * a));
-    const c = [STK_EL[0] + a * ux, STK_EL[1] + a * uy];
-    const p1 = [c[0] + h * uy, c[1] - h * ux], p2 = [c[0] - h * uy, c[1] + h * ux];
-    const P = p1[1] < p2[1] ? p1 : p2; // mâna de jos: soluția mai jos pe ecran, în fața pivotului
+    // cotul de jos: pornește de pe linia brațului întins și ajunge, în primele etape, la pivotul de lângă corp, unde rămâne
+    const f = Math.min(1, idx / 3), EL = [STK_E0[0] + (STK_EL[0] - STK_E0[0]) * f, STK_E0[1] + (STK_EL[1] - STK_E0[1]) * f];
+    let P;
+    if (idx === 0) P = [227, 208]; // brațul întins în jos; mâna de pe capătul bastonului
+    else {
+      const dx = H[0] - EL[0], dy = H[1] - EL[1], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
+      const a = (64 * 64 - STK_D * STK_D + d * d) / (2 * d), h = Math.sqrt(Math.max(0, 64 * 64 - a * a));
+      const c = [EL[0] + a * ux, EL[1] + a * uy];
+      const p1 = [c[0] + h * uy, c[1] - h * ux], p2 = [c[0] - h * uy, c[1] + h * ux];
+      P = p1[1] < p2[1] ? p1 : p2;
+    }
     const mir = (q) => [600 - q[0], q[1]];
     return right
-      ? bk({ view: 'backTall', stick: 1, polar: 1, aR: H, kR: ER, aL: P, kL: STK_EL })
-      : bk({ view: 'backTall', stick: 1, polar: 1, aL: mir(H), kL: mir(ER), aR: mir(P), kR: mir(STK_EL) });
+      ? bk({ view: 'backTall', stick: 1, polar: 1, aR: H, kR: ER, aL: P, kL: EL })
+      : bk({ view: 'backTall', stick: 1, polar: 1, aL: mir(H), kL: mir(ER), aR: mir(P), kR: mir(EL) });
   };
   const STK_TH = [156.3, 135, 112, 90, 68, 45, 22, 0, -6.4];
 
@@ -372,9 +378,9 @@
     stickDown: standing({ view: 'standingTall', stick: 1, armL: arm([336, 214], -1), armR: arm([332, 214], -1) }),
     stickUp: standing({ view: 'standingTall', stick: 1, armL: arm([306, 480], -1), armR: arm([302, 480], -1) }),
     stkLow: bk({ stick: 1, aL: [210, 215], aR: [390, 215] }),
-    stkLowT: stkStage(STK_TH[0], true),
-    stkRT: stkStage(STK_TH[8], true), stkRT1: stkStage(STK_TH[1], true), stkRT2: stkStage(STK_TH[2], true), stkRT3: stkStage(STK_TH[3], true), stkRT4: stkStage(STK_TH[4], true), stkRT5: stkStage(STK_TH[5], true), stkRT6: stkStage(STK_TH[6], true), stkRT7: stkStage(STK_TH[7], true),
-    stkLT: stkStage(STK_TH[8], false), stkLT1: stkStage(STK_TH[1], false), stkLT2: stkStage(STK_TH[2], false), stkLT3: stkStage(STK_TH[3], false), stkLT4: stkStage(STK_TH[4], false), stkLT5: stkStage(STK_TH[5], false), stkLT6: stkStage(STK_TH[6], false), stkLT7: stkStage(STK_TH[7], false),
+    stkLowT: stkStage(STK_TH[0], true, 0),
+    stkRT: stkStage(STK_TH[8], true, 8), stkRT1: stkStage(STK_TH[1], true, 1), stkRT2: stkStage(STK_TH[2], true, 2), stkRT3: stkStage(STK_TH[3], true, 3), stkRT4: stkStage(STK_TH[4], true, 4), stkRT5: stkStage(STK_TH[5], true, 5), stkRT6: stkStage(STK_TH[6], true, 6), stkRT7: stkStage(STK_TH[7], true, 7),
+    stkLT: stkStage(STK_TH[8], false, 8), stkLT1: stkStage(STK_TH[1], false, 1), stkLT2: stkStage(STK_TH[2], false, 2), stkLT3: stkStage(STK_TH[3], false, 3), stkLT4: stkStage(STK_TH[4], false, 4), stkLT5: stkStage(STK_TH[5], false, 5), stkLT6: stkStage(STK_TH[6], false, 6), stkLT7: stkStage(STK_TH[7], false, 7),
     stkR: bk({ stick: 1, aL: [314, 248], aR: [470, 338] }),
     stkL: bk({ stick: 1, aL: [130, 338], aR: [286, 248] }),
     stickBackLow: standing({ view: 'standing2', stick: 1, armL: arm([276, 212], -1), armR: arm([272, 212], -1) }),
@@ -1233,7 +1239,8 @@
       const eR = arm(b.armR, b.handR, shR, p.aR, p.sR, hl.has('armR'), p.kR);
       if (p.stick > 0.5) {
         const vx = eR[0] - eL[0], vy = eR[1] - eL[1], vl = Math.hypot(vx, vy) || 1;
-        setLine(b.stick, [eL[0] - (vx / vl) * 28, eL[1] - (vy / vl) * 28], [eR[0] + (vx / vl) * 28, eR[1] + (vy / vl) * 28]);
+        setLine(b.stick, eL, eR); // bastonul se termină sub palme (palma acoperă capătul ca un dop)
+        b.stick.parentNode.insertBefore(b.stick, b.handL); // deasupra brațelor, sub mâini
         b.stick.style.display = '';
       } else b.stick.style.display = 'none';
     },

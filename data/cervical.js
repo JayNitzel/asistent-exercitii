@@ -44,9 +44,9 @@ window.PROGRAMS.push({
       "view": "backSeat",
       "start": "bsUp",
       "steps": [
-        { "cue": "Înclină capul spre stânga. Ține trei secunde.", "label": "Capul spre stânga", "pose": "bsTiltL", "move": 2.5, "hold": 3, "hl": ["head"] },
+        { "cue": "Înclină capul spre stânga, fără să ridici umerii. Ține trei secunde.", "label": "Capul spre stânga, umerii jos", "pose": "bsTiltL", "move": 2.5, "hold": 3, "hl": ["head"] },
         { "cue": "Revino la mijloc.", "label": "Revino la mijloc", "pose": "bsUp", "move": 2.5, "hl": ["head"] },
-        { "cue": "Înclină capul spre dreapta. Ține trei secunde.", "label": "Capul spre dreapta", "pose": "bsTiltR", "move": 2.5, "hold": 3, "hl": ["head"] },
+        { "cue": "Înclină capul spre dreapta, fără să ridici umerii. Ține trei secunde.", "label": "Capul spre dreapta, umerii jos", "pose": "bsTiltR", "move": 2.5, "hold": 3, "hl": ["head"] },
         { "cue": "Revino la mijloc.", "label": "Revino la mijloc", "pose": "bsUp", "move": 2.5, "hl": ["head"] }
       ]
     },

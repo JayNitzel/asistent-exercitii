@@ -304,7 +304,7 @@
     tuckRel3: seated({ headDx: -2, neckAng: 1, armL: TK_LIFT[0], armR: TK_REST.armR }),
     seatedUpT: seated({ view: 'seatedTall' }),
     seatedArmsUp: seated({ view: 'seatedTall', armL: arm([306, 376], 1), armR: arm([298, 376], 1) }),
-    seatedAnkles: seated({ view: 'seatedTall', torso: -8, armL: arm([404, 16], -1), armR: arm([398, 14], -1) }),
+    seatedAnkles: seated({ view: 'seatedTall', torso: -8, rEase: 6, armL: arm([404, 16], -1), armR: arm([398, 14], -1) }),
     armsFwd: seated({ view: 'seatedWide', armL: arm([440, 242], 1), armR: arm([436, 246], 1) }),
     armsBack: seated({ view: 'seatedWide', armL: arm([166, 236], 1), armR: arm([162, 240], 1) }),
     hookT: supine(Object.assign({ view: 'supineTall' }, hookLegs, neckArms)),
@@ -529,7 +529,7 @@
    * nu pe linie dreaptă. Altfel un braț care urcă din jos spre sus ar trece prin umăr și s-ar îndoi nenatural.
    * Când cele două poziții sunt opuse (~180°), arcul trece prin „înainte" (fwd) sau, la egalitate, prin sus. */
   const shoulderOf = (p) => [p.hip[0] + L.torso * Math.cos(rad(p.torso)), p.hip[1] + L.torso * Math.sin(rad(p.torso))];
-  function polarMix(rootA, tA, rootB, tB, rootR, k, fwd) {
+  function polarMix(rootA, tA, rootB, tB, rootR, k, fwd, rk) {
     const va = [tA[0] - rootA[0], tA[1] - rootA[1]], vb = [tB[0] - rootB[0], tB[1] - rootB[1]];
     const ra = Math.hypot(va[0], va[1]), rb = Math.hypot(vb[0], vb[1]);
     if (ra < 8 || rb < 8) return [tA[0] + (tB[0] - tA[0]) * k, tA[1] + (tB[1] - tA[1]) * k];
@@ -543,7 +543,8 @@
       const score = (dd) => { const m = aa + dd / 2; return Math.cos(m - fa) + 0.01 * Math.sin(m); };
       d = score(dPos) >= score(dNeg) ? dPos : dNeg;
     }
-    const ang = aa + d * k, rad_ = ra + (rb - ra) * k;
+    // rk (opțional): progresul separat al razei; cu rk < k brațul rămâne întins mai mult și se îndoaie abia spre final
+    const ang = aa + d * k, rad_ = ra + (rb - ra) * (rk === undefined ? k : rk);
     return [rootR[0] + rad_ * Math.cos(ang), rootR[1] + rad_ * Math.sin(ang)];
   }
   // un braț cu cot dat explicit (k) se amestecă liniar; dacă doar una dintre poze are k, celălalt cot se calculează prin IK
@@ -560,7 +561,7 @@
     const r = lerpPose(a, b, k);
     const shA = shoulderOf(a), shB = shoulderOf(b), shR = shoulderOf(r);
     ['armL', 'armR'].forEach((key) => {
-      if (!a[key].k && !b[key].k) r[key].t = polarMix(shA, a[key].t, shB, b[key].t, shR, k, a.fwd);
+      if (!a[key].k && !b[key].k) r[key].t = polarMix(shA, a[key].t, shB, b[key].t, shR, k, a.fwd, b.rEase ? Math.pow(k, b.rEase) : undefined);
       r[key].s = k < 0.5 ? a[key].s : b[key].s; // cotul nu trece prin „întins" la schimbarea părții
     });
     ['legL', 'legR'].forEach((key) => {

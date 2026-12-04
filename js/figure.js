@@ -388,8 +388,10 @@
     stickBackUp: standing({ view: 'standing2', stick: 1, armL: arm([190, 262], -1), armR: arm([186, 266], -1) }),
     // bastonul rămâne jos pe spate (sub umeri); doar coatele urcă, în spate, până la nivelul umerilor
     stickBackRaise: standing({ view: 'standing2', stick: 1, armL: arm([272, 290], -1, [231, 338]), armR: arm([268, 294], -1, [228, 341]) }),
-    stickFwd: standing({ stick: 1, armL: arm([436, 338], -1), armR: arm([432, 342], -1) }),
-    stickPull: standing({ stick: 1, armL: arm([324, 300], -1), armR: arm([320, 304], -1) }),
+    // bastonul tras spre piept (nu spre burtă), ca la exercițiul cu bara la piept: brațele și coatele rămân la orizontală, la nivelul umerilor;
+    // coatele sunt îndreptate în lateral, deci din lateral brațul se vede scurtat
+    stickFwd: standing({ stick: 1, armL: arm([436, 338], -1, [371, 338]), armR: arm([432, 342], -1, [369, 340]) }),
+    stickPull: standing({ stick: 1, armL: arm([340, 336], -1, [294, 338]), armR: arm([336, 340], -1, [290, 341]) }),
 
     /* ===== Coloana cervicală (fișă) ===== */
     bsTrapR: bkSeat({ tilt: 28, aR: [324, 292], sR: -1, aL: [250, 110], sL: -1 }),

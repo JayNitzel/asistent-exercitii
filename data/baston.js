@@ -79,7 +79,7 @@ window.PROGRAMS.push({
       "id": "b5",
       "title": "Bastonul tras spre piept",
       "sheet": "Se întinde bastonul înainte, cu brațele perfect întinse și se trage bastonul spre piept. Se trage aer în piept în timp ce se trage bastonul, se dă tot aerul afară când se revine.",
-      "plain": "În picioare, întinde bastonul înainte, cu brațele perfect întinse. Inspiră și trage bastonul spre piept. Expiră și întinde din nou brațele înainte.",
+      "plain": "În picioare, întinde bastonul înainte, cu brațele perfect întinse, la orizontală. Inspiră și trage bastonul spre piept (nu spre burtă), cu brațele și coatele tot la orizontală, la nivelul umerilor, ca la exercițiul cu bara la piept; mișcarea e de „pompare”. Expiră și întinde din nou brațele înainte.",
       "intro": "Stai în picioare. Întinde bastonul înainte, cu brațele perfect întinse. Trage aer în piept și trage bastonul spre piept. Dă tot aerul afară când revii.",
       "view": "standing",
       "start": "stickFwd",

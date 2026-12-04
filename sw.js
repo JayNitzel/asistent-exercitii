@@ -1,5 +1,5 @@
 /* Service worker: aplicația funcționează și fără internet după prima deschidere. */
-const CACHE = 'asistent-ex-v12';
+const CACHE = 'asistent-ex-v13';
 const CORE = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/figure.js', 'js/voice.js', 'js/app.js', 'data/faza1.js', 'data/faza2.js', 'data/faza3.js', 'data/cervical.js', 'data/baston.js',

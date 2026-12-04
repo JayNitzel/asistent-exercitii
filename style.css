@@ -71,6 +71,11 @@ details.card summary { font-size: 18px; font-weight: 600; cursor: pointer; }
 .stage { background: #111c29; border-radius: 18px; padding: 8px; min-height: 26vh;
   display: flex; align-items: center; justify-content: center; }
 .stage svg { display: block; width: 100%; height: auto; max-height: 36vh; }
+.stages { display: flex; flex-direction: column; gap: 8px; }
+.stages.dual .stage svg { max-height: 17vh; }
+.stages.dual .stage { padding: 4px; }
+.stages.dual ~ .info .plain { display: none; }
+.stages.dual .stage { min-height: 0; }
 .info { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; gap: 4px; min-height: 0; }
 .info h2 { margin: 0; font-size: 16px; font-weight: 600; color: var(--mute); }
@@ -96,8 +101,9 @@ details.card summary { font-size: 18px; font-weight: 600; cursor: pointer; }
   #player { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: auto 1fr auto;
     column-gap: 14px; row-gap: 8px; min-height: 100dvh; }
   .topbar { grid-column: 1 / -1; }
-  .stage { grid-column: 1; grid-row: 2 / 4; align-self: center; }
+  .stages { grid-column: 1; grid-row: 2 / 4; align-self: center; }
   .stage svg { max-height: 62vh; }
+  .stages.dual .stage svg { max-height: 30vh; }
   .info { grid-column: 2; grid-row: 2; }
   .controls { grid-column: 2; grid-row: 3; }
   .plain { display: none; }

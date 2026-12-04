@@ -114,7 +114,19 @@
   const setRep = (r, N) => { $('repLabel').textContent = r ? `Repetarea ${r} din ${N}` : ' '; };
   const setBar = (f) => { $('bar').style.width = Math.round(Math.min(1, Math.max(0, f)) * 100) + '%'; };
   const setPauseBtn = (paused) => { $('btnPause').textContent = paused ? '▶ Continuă' : '⏸ Pauză'; };
+  // exerciții cu două vederi (ex. lateral + de sus): a doua figură repetă aceeași mișcare, cu pozele ei (ex.poses2)
+  let Figure2 = null;
+  const useMirror = (ex) => {
+    const dual = !!(ex.view2 && ex.poses2);
+    if (dual) {
+      if (!Figure2) { Figure2 = Object.create(Figure); Figure2.mirror = null; Figure2.init($('fig2'), () => Clock.now()); }
+      Figure.mirror = { fig: Figure2, map: ex.poses2 };
+    } else Figure.mirror = null;
+    $('stage2').hidden = !dual;
+    $('stages').classList.toggle('dual', dual);
+  };
   const showExercise = (ex, i) => {
+    useMirror(ex);
     $('exCount').textContent = `Exercițiul ${i + 1} din ${prog.exercises.length}`;
     $('exTitle').textContent = ex.title;
     $('plain').textContent = ex.plain;
@@ -482,6 +494,7 @@
   async function runRest(nextIdx) {
     const next = prog.exercises[nextIdx];
     const T = settings.rest;
+    useMirror(next);
     Figure.set(next.start);
     $('exCount').textContent = `Urmează: exercițiul ${nextIdx + 1} din ${prog.exercises.length}`;
     $('exTitle').textContent = next.title;
@@ -583,7 +596,7 @@
 
   /* ---------- pornire ---------- */
   Figure.init($('fig'), () => Clock.now());
-  (function frame() { Figure.update(); requestAnimationFrame(frame); })();
+  (function frame() { Figure.update(); if (Figure2) Figure2.update(); requestAnimationFrame(frame); })();
   Voice.onVoices = fillVoices;
   Voice.init();
   fillVoices();

@@ -78,21 +78,21 @@ window.PROGRAMS.push({
       "id": "spr4",
       "title": "Cotul spre genunchiul opus",
       "sheet": "Aplecați corpul înainte, atingeți cu cotul genunchiul opus, expirând în același timp; deplasați cotul înapoi și inspirați încet; apoi schimbați brațele și repetați aceeași operație. Repetați aceste mișcări de 10 ori cu ambele brațe. (Original: „Flexione el cuerpo hacia delante, tocar con el codo la rodilla opuesta, espirando al mismo tiempo, desplace el codo hacia atrás e inspire lentamente, luego cambie de brazos y repita la misma operación. 10 veces con ambos brazos repita estos movimientos.”)",
-      "plain": "Așezat, o mână la ceafă. Apleacă-te înainte și atinge cu cotul genunchiul opus, expirând. Du cotul înapoi și inspiră încet. Apoi schimbă brațele. 10 repetări pentru fiecare braț. Vederea e din lateral: rotirea trunchiului nu se vede.",
-      "intro": "Stai pe scaun, cu o mână la ceafă. Apleacă-te înainte și atinge cu cotul genunchiul opus, expirând. Du cotul înapoi și inspiră încet. Apoi schimbă brațele. Zece repetări cu fiecare braț.",
+      "plain": "Așezat, cu ambele mâini la ceafă. Apleacă-te înainte și atinge cu cotul genunchiul opus, expirând. Du cotul înapoi și inspiră încet. Apoi schimbă brațele. 10 repetări pentru fiecare braț. Vederea e din lateral: rotirea trunchiului nu se vede.",
+      "intro": "Stai pe scaun, cu ambele mâini la ceafă. Apleacă-te înainte și atinge cu cotul genunchiul opus, expirând. Du cotul înapoi și inspiră încet. Apoi schimbă brațele. Zece repetări cu fiecare braț.",
       "view": "seated",
-      "start": "rOneNape",
+      "start": "rTwRest",
       "reps": 10,
       "sets": 1,
       "sides": ["Cotul drept spre genunchiul stâng.", "Cotul stâng spre genunchiul drept."],
       "variants": [
         [
-          { "cue": "Apleacă-te înainte, cotul spre genunchiul opus, expirând.", "label": "Expiră, cotul spre genunchi", "pose": "rTwistA", "move": 4, "hl": ["armL", "back"] },
-          { "cue": "Du cotul înapoi și inspiră încet.", "label": "Inspiră, cotul înapoi", "pose": "rOneNape", "move": 3.5, "hl": ["armL"] }
+          { "cue": "Apleacă-te înainte, cotul spre genunchiul opus, expirând.", "label": "Expiră, cotul spre genunchi", "pose": "rTwA", "move": 4, "hl": ["armL", "back"] },
+          { "cue": "Du cotul înapoi și inspiră încet.", "label": "Inspiră, cotul înapoi", "pose": "rTwRest", "move": 3.5, "hl": ["armL"] }
         ],
         [
-          { "cue": "Apleacă-te înainte, cotul spre genunchiul opus, expirând.", "label": "Expiră, cotul spre genunchi", "pose": "rTwistB", "move": 4, "hl": ["armR", "back"] },
-          { "cue": "Du cotul înapoi și inspiră încet.", "label": "Inspiră, cotul înapoi", "pose": "rOneNape2", "move": 3.5, "hl": ["armR"] }
+          { "cue": "Apleacă-te înainte, cotul spre genunchiul opus, expirând.", "label": "Expiră, cotul spre genunchi", "pose": "rTwB", "move": 4, "hl": ["armR", "back"] },
+          { "cue": "Du cotul înapoi și inspiră încet.", "label": "Inspiră, cotul înapoi", "pose": "rTwRest", "move": 3.5, "hl": ["armR"] }
         ]
       ]
     },

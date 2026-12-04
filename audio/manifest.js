@@ -614,7 +614,7 @@ window.AUDIO_MANIFEST = {
  "Adu cotul înainte și expiră.": "audio/c_1762056ab162.mp3",
  "Mâna dreaptă la ceafă.": "audio/c_c5edafdf3ad9.mp3",
  "Mâna stângă la ceafă.": "audio/c_37acf1cfb040.mp3",
- "Exercițiul patru. Cotul spre genunchiul opus. Stai pe scaun, cu o mână la ceafă. Apleacă-te înainte și atinge cu cotul genunchiul opus, expirând. Du cotul înapoi și inspiră încet. Apoi schimbă brațele. Zece repetări cu fiecare braț.": "audio/c_45b5ea5dc89d.mp3",
+ "Exercițiul patru. Cotul spre genunchiul opus. Stai pe scaun, cu ambele mâini la ceafă. Apleacă-te înainte și atinge cu cotul genunchiul opus, expirând. Du cotul înapoi și inspiră încet. Apoi schimbă brațele. Zece repetări cu fiecare braț.": "audio/c_214901d99095.mp3",
  "Apleacă-te înainte, cotul spre genunchiul opus, expirând.": "audio/c_526ce29d2cbe.mp3",
  "Du cotul înapoi și inspiră încet.": "audio/c_b3b482765adf.mp3",
  "Cotul drept spre genunchiul stâng.": "audio/c_69c638606ec8.mp3",

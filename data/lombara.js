@@ -51,23 +51,23 @@ window.PROGRAMS.push({
       "id": "lb2",
       "title": "Stretching pentru mușchii fesieri",
       "sheet": "Rolul acestui exercițiu este de a relaxa musculatura fesierilor și de a reduce durerile lombare. Din poziția așezat, se prinde glezna dreaptă cu mâna stângă și se așază peste genunchiul stâng, cu palma dreaptă peste genunchiul drept. Din această poziție, se va efectua o aplecare a trunchiului înainte, păstrând coloana lombară dreaptă. Se păstrează poziția de tensiune maximă pentru 5 secunde. (2 serii x 5 repetări pe partea dreaptă, 2 serii x 5 repetări pe partea stângă; 5 secunde / repetare)",
-      "plain": "Așezat, prinde glezna unui picior și așaz-o peste genunchiul opus. Apleacă trunchiul înainte, cu coloana lombară dreaptă, până simți întinderea în fese. Ține 5 secunde. Apoi cealaltă parte. Vederea e din lateral: poziția celor două părți arată la fel.",
+      "plain": "Așezat, prinde glezna unui picior și așaz-o peste genunchiul opus. Apleacă trunchiul înainte, cu coloana lombară dreaptă, până simți întinderea în fese. Ține 5 secunde. Apoi cealaltă parte. Vederea e din față: stânga ecranului este dreapta ta.",
       "intro": "Stai pe scaun. Prinde glezna dreaptă cu mâna stângă și așaz-o peste genunchiul stâng, cu palma dreaptă pe genunchiul drept. Apleacă trunchiul înainte, cu coloana lombară dreaptă. Ține cinci secunde. Două serii de cinci repetări pe fiecare parte.",
-      "view": "seated",
-      "start": "seatedUp",
+      "view": "frontSeat",
+      "start": "frUp",
       "reps": 5,
       "sets": 2,
       "sides": ["Partea dreaptă.", "Partea stângă."],
       "variants": [
         [
-          { "cue": "Glezna dreaptă peste genunchiul stâng, cu mâna stângă. Palma dreaptă pe genunchiul drept.", "label": "Glezna peste genunchiul opus", "pose": "crossA", "move": 3.5, "hl": ["legL"] },
-          { "cue": "Apleacă trunchiul înainte, cu coloana lombară dreaptă. Ține cinci secunde.", "label": "Apleacă-te, spatele drept", "pose": "crossBend", "move": 3.5, "hold": 5, "hl": ["legL", "back"] },
-          { "cue": "Revino drept.", "label": "Revino drept", "pose": "seatedUp", "move": 3, "hl": [] }
+          { "cue": "Glezna dreaptă peste genunchiul stâng, cu mâna stângă. Palma dreaptă pe genunchiul drept.", "label": "Glezna peste genunchiul opus", "pose": "frCrossA", "move": 3.5, "hl": ["legL"] },
+          { "cue": "Apleacă trunchiul înainte, cu coloana lombară dreaptă. Ține cinci secunde.", "label": "Apleacă-te, spatele drept", "pose": "frCrossBend", "move": 3.5, "hold": 5, "hl": ["legL", "back"] },
+          { "cue": "Revino drept.", "label": "Revino drept", "pose": "frUp", "move": 3, "hl": [] }
         ],
         [
-          { "cue": "Glezna stângă peste genunchiul drept, cu mâna dreaptă. Palma stângă pe genunchiul stâng.", "label": "Glezna peste genunchiul opus", "pose": "crossB", "move": 3.5, "hl": ["legR"] },
-          { "cue": "Apleacă trunchiul înainte, cu coloana lombară dreaptă. Ține cinci secunde.", "label": "Apleacă-te, spatele drept", "pose": "crossBendB", "move": 3.5, "hold": 5, "hl": ["legR", "back"] },
-          { "cue": "Revino drept.", "label": "Revino drept", "pose": "seatedUp", "move": 3, "hl": [] }
+          { "cue": "Glezna stângă peste genunchiul drept, cu mâna dreaptă. Palma stângă pe genunchiul stâng.", "label": "Glezna peste genunchiul opus", "pose": "frCrossB", "move": 3.5, "hl": ["legR"] },
+          { "cue": "Apleacă trunchiul înainte, cu coloana lombară dreaptă. Ține cinci secunde.", "label": "Apleacă-te, spatele drept", "pose": "frCrossBendB", "move": 3.5, "hold": 5, "hl": ["legR", "back"] },
+          { "cue": "Revino drept.", "label": "Revino drept", "pose": "frUp", "move": 3, "hl": [] }
         ]
       ]
     },

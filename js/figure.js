@@ -314,15 +314,15 @@
     })),
 
     /* ===== Exerciții cu bastonul ===== */
-    stickDown: standing({ view: 'standingTall', stick: 1, armL: arm([336, 214], 1), armR: arm([332, 214], 1) }),
-    stickUp: standing({ view: 'standingTall', stick: 1, armL: arm([306, 480], 1), armR: arm([302, 480], 1) }),
+    stickDown: standing({ view: 'standingTall', stick: 1, armL: arm([336, 214], -1), armR: arm([332, 214], -1) }),
+    stickUp: standing({ view: 'standingTall', stick: 1, armL: arm([306, 480], -1), armR: arm([302, 480], -1) }),
     stkLow: bk({ stick: 1, aL: [210, 215], aR: [390, 215] }),
     stkR: bk({ stick: 1, aL: [314, 248], aR: [470, 338] }),
     stkL: bk({ stick: 1, aL: [130, 338], aR: [286, 248] }),
-    stickBackLow: standing({ view: 'standing2', stick: 1, armL: arm([276, 212], 1), armR: arm([272, 212], 1) }),
-    stickBackUp: standing({ view: 'standing2', stick: 1, armL: arm([190, 262], 1), armR: arm([186, 266], 1) }),
+    stickBackLow: standing({ view: 'standing2', stick: 1, armL: arm([276, 212], -1), armR: arm([272, 212], -1) }),
+    stickBackUp: standing({ view: 'standing2', stick: 1, armL: arm([190, 262], -1), armR: arm([186, 266], -1) }),
     stickBackRaise: standing({ view: 'standing2', stick: 1, armL: arm([272, 318], -1), armR: arm([268, 322], -1) }),
-    stickFwd: standing({ stick: 1, armL: arm([436, 338], 1), armR: arm([432, 342], 1) }),
+    stickFwd: standing({ stick: 1, armL: arm([436, 338], -1), armR: arm([432, 342], -1) }),
     stickPull: standing({ stick: 1, armL: arm([324, 300], -1), armR: arm([320, 304], -1) }),
 
     /* ===== Coloana cervicală (fișă) ===== */

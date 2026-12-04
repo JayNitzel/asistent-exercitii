@@ -82,7 +82,7 @@ window.PROGRAMS.push({
     },
     {
       "id": "c5",
-      "title": "Bărbia trasă înapoi",
+      "title": "Bărbia împinsă înapoi",
       "sheet": "Din șezut pe scaun, se aduce capul înainte, fără a mișca umerii, apoi apăsând ușor pe bărbie, se trage înapoi și se menține poziția 5 secunde.",
       "plain": "Așezat pe scaun, adu capul înainte fără să miști umerii, apoi apasă ușor cu degetul pe bărbie și împinge capul înapoi. Ține 5 secunde.",
       "intro": "Stai pe scaun. Adu capul înainte, fără să miști umerii. Apoi apasă ușor pe bărbie și împinge capul înapoi. Ține cinci secunde.",

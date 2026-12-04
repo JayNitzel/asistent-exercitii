@@ -38,15 +38,15 @@ window.PROGRAMS.push({
       "id": "b2",
       "title": "Bastonul în lateral, dreapta și stânga",
       "sheet": "Se prinde bastonul de capetele lui și se duce înspre dreapta, ridicând brațul drept (cu cotul întins); apoi facem pe partea stângă. Se trage aer în piept când se ridică bastonul, se dă tot aerul afară când se revine în poziția inițială.",
-      "plain": "În picioare, ține bastonul de capete. Inspiră și du bastonul spre dreapta, ridicând brațul drept cu cotul întins; expiră și revino. Apoi la fel spre stânga. Bastonul se ține de capete, pornește de la orizontală și ajunge vertical; brațul de jos e îndoit în L, pe lângă corp, iar cel de sus întins. Vederea e din spate: stânga ta este stânga ecranului.",
+      "plain": "În picioare, ține bastonul de capete. Inspiră și du bastonul spre dreapta, ridicând brațul drept cu cotul întins; expiră și revino. Apoi la fel spre stânga. Bastonul se ține de capete, pornește de la orizontală și ajunge vertical; brațul de sus rămâne întins, iar mâna lui descrie un arc de cerc; brațul de jos, cu cotul pe lângă corp, împinge bastonul în sus ca o pompă, cu pivotul în cot. Vederea e din spate: stânga ta este stânga ecranului.",
       "intro": "Stai în picioare și ține bastonul de capete. Trage aer în piept și du bastonul spre dreapta, ridicând brațul drept cu cotul întins. Dă aerul afară și revino. Apoi fă la fel spre stânga.",
       "view": "backTall",
       "start": "stkLowT",
       "steps": [
-        { "cue": "Inspiră și ridică brațul drept, ducând bastonul spre dreapta.", "label": "Inspiră, bastonul spre dreapta", "pose": "stkRT", "via": ["stkRT1", "stkRT2", "stkRT3"], "move": 3.5, "hl": ["armR"] },
-        { "cue": "Expiră și revino.", "label": "Expiră, revino", "pose": "stkLowT", "via": ["stkRT3", "stkRT2", "stkRT1"], "move": 3, "hl": ["armR"] },
-        { "cue": "Inspiră și ridică brațul stâng, ducând bastonul spre stânga.", "label": "Inspiră, bastonul spre stânga", "pose": "stkLT", "via": ["stkLT1", "stkLT2", "stkLT3"], "move": 3.5, "hl": ["armL"] },
-        { "cue": "Expiră și revino.", "label": "Expiră, revino", "pose": "stkLowT", "via": ["stkLT3", "stkLT2", "stkLT1"], "move": 3, "hl": ["armL"] }
+        { "cue": "Inspiră și ridică brațul drept, ducând bastonul spre dreapta.", "label": "Inspiră, bastonul spre dreapta", "pose": "stkRT", "via": ["stkRT1", "stkRT2", "stkRT3", "stkRT4", "stkRT5", "stkRT6", "stkRT7"], "move": 3.5, "hl": ["armR"] },
+        { "cue": "Expiră și revino.", "label": "Expiră, revino", "pose": "stkLowT", "via": ["stkRT7", "stkRT6", "stkRT5", "stkRT4", "stkRT3", "stkRT2", "stkRT1"], "move": 3, "hl": ["armR"] },
+        { "cue": "Inspiră și ridică brațul stâng, ducând bastonul spre stânga.", "label": "Inspiră, bastonul spre stânga", "pose": "stkLT", "via": ["stkLT1", "stkLT2", "stkLT3", "stkLT4", "stkLT5", "stkLT6", "stkLT7"], "move": 3.5, "hl": ["armL"] },
+        { "cue": "Expiră și revino.", "label": "Expiră, revino", "pose": "stkLowT", "via": ["stkLT7", "stkLT6", "stkLT5", "stkLT4", "stkLT3", "stkLT2", "stkLT1"], "move": 3, "hl": ["armL"] }
       ]
     },
     {

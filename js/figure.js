@@ -229,23 +229,24 @@
   // picior cu genunchiul calculat prin IK (din șoldul pozei „așezat pe podea”) și dat explicit, ca să se poată amesteca liniar cu alte poze cu genunchi dat
   const legK = (t) => { const r = ik([300, 17], t, L.thigh, L.shin, 1); return legS(r.end, 1, r.mid); };
 
-  // bastonul în lateral (vedere din spate, în picioare): bastonul se rotește de la orizontală la verticală; brațul de sus rămâne întins,
-  // cel de jos în formă de L pe lângă corp. Poziții (mână, cot) pentru unghiurile 0, 22.5, 45, 67.5, 90 grade, partea dreaptă; stânga = oglindit
-  const STK = [
-    { R: { t: [390, 215], k: [368, 274] }, L: { t: [210, 215], k: [232, 275] } },
-    { R: { t: [393, 291], k: [414, 351] }, L: { t: [227, 222], k: [239, 271] } },
-    { R: { t: [382, 397], k: [415, 342] }, L: { t: [255, 269], k: [198, 298] } },
-    { R: { t: [354, 424], k: [401, 381] }, L: { t: [285, 257], k: [224, 276] } },
-    { R: { t: [326, 472], k: [335, 408] }, L: { t: [326, 292], k: [266, 270] } }
-  ];
-  const stkMir = (a) => ({ t: [600 - a.t[0], a.t[1]], k: [600 - a.k[0], a.k[1]] });
-  const stkPose = (i, right) => {
-    const A = STK[i], top = right ? A.R : stkMir(A.L), bot = right ? A.L : stkMir(A.R);
-    // dreapta: mâna dreaptă (aR) sus; stânga: mâna stângă (aL) sus (oglindit)
+  // bastonul în lateral (vedere din spate, în picioare): brațul care urcă rămâne ÎNTINS, iar mâna lui descrie un arc de cerc în jurul umărului;
+  // brațul de jos e „pompa": cotul stă fix lângă corp (pivot), iar antebrațul se rotește în jurul lui și împinge bastonul în sus.
+  // Lungimea bastonului dintre mâini rămâne constantă. theta = unghiul brațului care urcă față de verticala în sus (+ spre exterior).
+  const STK_SR = [345, 339], STK_EL = [272, 272], STK_D = 172;
+  const stkStage = (theta, right) => {
+    const t = rad(theta), H = [STK_SR[0] + 134 * Math.sin(t), STK_SR[1] + 134 * Math.cos(t)];
+    const ER = [STK_SR[0] + (H[0] - STK_SR[0]) * 70 / 134, STK_SR[1] + (H[1] - STK_SR[1]) * 70 / 134];
+    const dx = H[0] - STK_EL[0], dy = H[1] - STK_EL[1], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
+    const a = (64 * 64 - STK_D * STK_D + d * d) / (2 * d), h = Math.sqrt(Math.max(0, 64 * 64 - a * a));
+    const c = [STK_EL[0] + a * ux, STK_EL[1] + a * uy];
+    const p1 = [c[0] + h * uy, c[1] - h * ux], p2 = [c[0] - h * uy, c[1] + h * ux];
+    const P = p1[1] < p2[1] ? p1 : p2; // mâna de jos: soluția mai jos pe ecran, în fața pivotului
+    const mir = (q) => [600 - q[0], q[1]];
     return right
-      ? bk({ view: 'backTall', stick: 1, polar: 1, aR: A.R.t, kR: A.R.k, aL: A.L.t, kL: A.L.k })
-      : bk({ view: 'backTall', stick: 1, polar: 1, aL: stkMir(A.R).t, kL: stkMir(A.R).k, aR: stkMir(A.L).t, kR: stkMir(A.L).k });
+      ? bk({ view: 'backTall', stick: 1, polar: 1, aR: H, kR: ER, aL: P, kL: STK_EL })
+      : bk({ view: 'backTall', stick: 1, polar: 1, aL: mir(H), kL: mir(ER), aR: mir(P), kR: mir(STK_EL) });
   };
+  const STK_TH = [156.3, 135, 112, 90, 68, 45, 22, 0, -6.4];
 
   const POSES = {
     /* ===== Faza 1 ===== */
@@ -371,9 +372,9 @@
     stickDown: standing({ view: 'standingTall', stick: 1, armL: arm([336, 214], -1), armR: arm([332, 214], -1) }),
     stickUp: standing({ view: 'standingTall', stick: 1, armL: arm([306, 480], -1), armR: arm([302, 480], -1) }),
     stkLow: bk({ stick: 1, aL: [210, 215], aR: [390, 215] }),
-    stkLowT: stkPose(0, true),
-    stkRT: stkPose(4, true), stkRT1: stkPose(1, true), stkRT2: stkPose(2, true), stkRT3: stkPose(3, true),
-    stkLT: stkPose(4, false), stkLT1: stkPose(1, false), stkLT2: stkPose(2, false), stkLT3: stkPose(3, false),
+    stkLowT: stkStage(STK_TH[0], true),
+    stkRT: stkStage(STK_TH[8], true), stkRT1: stkStage(STK_TH[1], true), stkRT2: stkStage(STK_TH[2], true), stkRT3: stkStage(STK_TH[3], true), stkRT4: stkStage(STK_TH[4], true), stkRT5: stkStage(STK_TH[5], true), stkRT6: stkStage(STK_TH[6], true), stkRT7: stkStage(STK_TH[7], true),
+    stkLT: stkStage(STK_TH[8], false), stkLT1: stkStage(STK_TH[1], false), stkLT2: stkStage(STK_TH[2], false), stkLT3: stkStage(STK_TH[3], false), stkLT4: stkStage(STK_TH[4], false), stkLT5: stkStage(STK_TH[5], false), stkLT6: stkStage(STK_TH[6], false), stkLT7: stkStage(STK_TH[7], false),
     stkR: bk({ stick: 1, aL: [314, 248], aR: [470, 338] }),
     stkL: bk({ stick: 1, aL: [130, 338], aR: [286, 248] }),
     stickBackLow: standing({ view: 'standing2', stick: 1, armL: arm([276, 212], -1), armR: arm([272, 212], -1) }),

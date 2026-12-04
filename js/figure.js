@@ -205,6 +205,26 @@
   const TK_REST = { armL: arm([304, 108], -1, [302, 172]), armR: arm([298, 108], -1, [299, 172]) };
   const TK_LIFT = [arm([366, 176], -1, [302, 172]), arm([340, 225], -1, [304, 172]), arm([338.5, 255.5], -1, [349.5, 192.5])];
 
+  // urcarea brațului drept deasupra capului, vedere din spate: pe lângă corp (cotul în afară), apoi brațul se întinde în sus
+  const RU = [
+    { t: [348, 237], k: [385, 185] },
+    { t: [376, 291], k: [414, 240] },
+    { t: [352, 374], k: [360, 310] }
+  ];
+  const bkMir = (a) => ({ t: [600 - a.t[0], a.t[1]], k: [600 - a.k[0], a.k[1]] });
+  const bkWaistL = ik([255, 242], [270, 150], L.uarm, L.farm, -1); // brațul stâng la talie
+  const bkUpR = (r) => bkSeat({ view: 'backSeatTall', aR: r.t, kR: r.k, aL: bkWaistL.end, kL: bkWaistL.mid, polar: 1 });
+  const bkUpL = (r) => { const m = bkMir(r); return bkSeat({ view: 'backSeatTall', aL: m.t, kL: m.k, aR: 600 - bkWaistL.end[0] === 0 ? [0, 0] : [600 - bkWaistL.end[0], bkWaistL.end[1]], kR: [600 - bkWaistL.mid[0], bkWaistL.mid[1]], polar: 1 }); };
+
+  // etapă din arcul brațului la „stretching pentru marele dorsal": phi = unghiul brațului față de verticala în jos, lean = înclinarea; dir = +1 dreapta / -1 stânga
+  const bsStrArc = (phi, lean, dir) => {
+    const f = rad(phi), Sx = 45, Sy = 130;
+    return bkLean(lean, (T) => {
+      const H = T(dir * (Sx + 134 * Math.sin(f)), Sy - 134 * Math.cos(f)), E = T(dir * (Sx + 70 * Math.sin(f)), Sy - 70 * Math.cos(f));
+      return dir > 0 ? { aR: H, kR: E, aL: T(-60, 70), sL: -1, polar: 1 } : { aL: H, kL: E, aR: T(60, 70), sR: 1, polar: 1 };
+    }, 'backSeatTall');
+  };
+
   const POSES = {
     /* ===== Faza 1 ===== */
     flat: supine({}),
@@ -317,7 +337,7 @@
     // brațele jos, cotul pe partea de flexie (înainte): la ridicarea trunchiului antebrațul nu se îndoaie înapoi
     seatedUpT: seated({ view: 'seatedTall', armL: arm([304, 108], -1), armR: arm([298, 108], -1) }),
     seatedArmsUp: seated({ view: 'seatedTall', armL: arm([306, 376], 1), armR: arm([298, 376], 1) }),
-    seatedAnkles: seated({ view: 'seatedTall', torso: -8, rEase: 6, armL: arm([404, 16], -1), armR: arm([398, 14], -1) }),
+    seatedAnkles: seated({ view: 'seatedTall', torso: -8, rEase: 3.5, armL: arm([404, 16], -1), armR: arm([398, 14], -1) }),
     armsFwd: seated({ view: 'seatedWide', armL: arm([440, 242], 1), armR: arm([436, 246], 1) }),
     armsBack: seated({ view: 'seatedWide', armL: arm([166, 236], 1), armR: arm([162, 240], 1) }),
     hookT: supine(Object.assign({ view: 'supineTall' }, hookLegs, neckArms)),
@@ -348,6 +368,18 @@
     scFlexA: seated({ neckAng: -45, armL: arm(chin(-45, [2, -2]), -1) }),
     scExtA: seated({ neckAng: 25, armL: arm(chin(25, [3, -2]), -1) }),
     scFlexB: seated({ neckAng: -45, armR: arm(chin(-45, [2, -2]), -1) }),
+    scLiftA1: seated({ neckAng: -12, armL: TK_LIFT[0], armR: TK_REST.armR }),
+    scLiftA2: seated({ neckAng: -26, armL: TK_LIFT[1], armR: TK_REST.armR }),
+    scLiftA3: seated({ neckAng: -38, armL: TK_LIFT[2], armR: TK_REST.armR }),
+    scRelA1: seated({ neckAng: 16, armL: TK_LIFT[2], armR: TK_REST.armR }),
+    scRelA2: seated({ neckAng: 10, armL: TK_LIFT[1], armR: TK_REST.armR }),
+    scRelA3: seated({ neckAng: 4, armL: TK_LIFT[0], armR: TK_REST.armR }),
+    scLiftB1: seated({ neckAng: -12, armR: TK_LIFT[0], armL: TK_REST.armL }),
+    scLiftB2: seated({ neckAng: -26, armR: TK_LIFT[1], armL: TK_REST.armL }),
+    scLiftB3: seated({ neckAng: -38, armR: TK_LIFT[2], armL: TK_REST.armL }),
+    scRelB1: seated({ neckAng: 16, armR: TK_LIFT[2], armL: TK_REST.armL }),
+    scRelB2: seated({ neckAng: 10, armR: TK_LIFT[1], armL: TK_REST.armL }),
+    scRelB3: seated({ neckAng: 4, armR: TK_LIFT[0], armL: TK_REST.armL }),
     scExtB: seated({ neckAng: 25, armR: arm(chin(25, [3, -2]), -1) }),
 
     /* ===== Coloana lombară (fișă) ===== */
@@ -370,13 +402,16 @@
 
     /* ===== Coloana toracală (fișă) ===== */
     nUpright: seated({ view: 'seatedWide', armL: arm(nape(90), -1), armR: arm([nape(90)[0] + 3, nape(90)[1] + 3], -1) }),
-    nFwd: seated({ view: 'seatedWide', torso: 72, armL: arm(nape(72), -1), armR: arm([nape(72)[0] + 3, nape(72)[1] + 3], -1) }),
-    nExt: seated({ view: 'seatedWide', torso: 108, armL: arm(nape(108), 1), armR: arm([nape(108)[0] + 3, nape(108)[1] + 3], 1) }),
+    nFwd: seated({ view: 'seatedWide', torso: 72, armL: napeK(72, -1), armR: napeK(72, -1, 3) }),
+    nExt: seated({ view: 'seatedWide', torso: 108, armL: napeK(108, 1), armR: napeK(108, 1, 3) }),
     scapOut: standing({ arch: -8, armL: arm([450, 339], 1), armR: arm([446, 343], 1) }),
     scapIn: standing({ arch: 6, armL: arm([428, 339], 1), armR: arm([424, 343], 1) }),
-    bsLatStrR: bkLean(-20, (T) => ({ aR: T(52, 134 + 130 - 6), sR: 1, aL: T(-60, 70), sL: -1 }), 'backSeatTall'),
-    bsLatStrL: bkLean(20, (T) => ({ aL: T(-52, 134 + 130 - 6), sL: -1, aR: T(60, 70), sR: 1 }), 'backSeatTall'),
-    bsLatStrC: bkLean(0, (T) => ({ aR: T(52, 70), sR: 1, aL: T(-60, 70), sL: -1 }), 'backSeatTall'),
+    bsLatStrR: bkLean(-20, (T) => ({ aR: T(52, 134 + 130 - 6), sR: 1, aL: T(-60, 70), sL: -1, polar: 1 }), 'backSeatTall'),
+    bsLatStrL: bkLean(20, (T) => ({ aL: T(-52, 134 + 130 - 6), sL: -1, aR: T(60, 70), sR: 1, polar: 1 }), 'backSeatTall'),
+    bsLatStrC: bkLean(0, (T) => ({ aR: T(52, 70), sR: 1, aL: T(-60, 70), sL: -1, polar: 1 }), 'backSeatTall'),
+    // brațul pornește de lângă corp și face un arc (ca litera C) spre cap, în timp ce trunchiul se înclină cu el; brațul rămâne întins
+    bsStrR1: bsStrArc(55, -5, 1), bsStrR2: bsStrArc(105, -11, 1), bsStrR3: bsStrArc(150, -16, 1),
+    bsStrL1: bsStrArc(55, 5, -1), bsStrL2: bsStrArc(105, 11, -1), bsStrL3: bsStrArc(150, 16, -1),
     lieClosedL: lieP(1, 0), lieOpenL: lieP(1, 1),
     lieClosedR: lieP(-1, 0), lieOpenR: lieP(-1, 1),
     rollUp: supine(Object.assign({ view: 'supineTall', roll: 1 }, hookLegs, { armL: arm([192, 150], 1), armR: arm([196, 148], 1) })),
@@ -418,23 +453,26 @@
     bsLeanHands0: bkLean(0, (T) => ({ aL: T(-17, 158), sL: 1, aR: T(17, 158), sR: -1 })),
 
     /* ===== Spondilită: respirator ===== */
-    rElbBack: seated({ armL: armRaw(nape(90), 1), armR: armRaw([nape(90)[0] + 3, nape(90)[1] + 3], 1) }),
-    rBendElb: seated({ torso: 40, armL: armRaw(nape(40), 1), armR: armRaw([nape(40)[0] + 3, nape(40)[1] + 3], 1) }),
-    rOneNape: seated({ armL: armRaw(nape(90), 1), armR: armRaw([310, 168], 1) }),
-    rOneNapeFwd: seated({ torso: 86, armL: armRaw(nape(86), -1), armR: armRaw([310, 168], 1) }),
-    rOneNape2: seated({ armR: armRaw(nape(90), 1), armL: armRaw([310, 168], 1) }),
-    rOneNapeFwd2: seated({ torso: 86, armR: armRaw(nape(86), -1), armL: armRaw([310, 168], 1) }),
+    rElbBack: seated({ armL: napeK(90, 1), armR: napeK(90, 1, 3) }),
+    rElbFwd: seated({ armL: napeK(90, -1), armR: napeK(90, -1, 3) }),
+    rBendElb: seated({ torso: 40, armL: napeK(40, 1), armR: napeK(40, 1, 3) }),
+    rOneNape: seated({ armL: napeK(90, 1), armR: armRaw([310, 168], 1) }),
+    rOneNapeFwd: seated({ torso: 86, armL: napeK(86, -1), armR: armRaw([310, 168], 1) }),
+    rOneNape2: seated({ armR: napeK(90, 1, 3), armL: armRaw([310, 168], 1) }),
+    rOneNapeFwd2: seated({ torso: 86, armR: napeK(86, -1, 3), armL: armRaw([310, 168], 1) }),
     rTwRest: seated({ armL: napeK(90, 1), armR: napeK(90, 1, 3) }),
     rTwA: seated({ torso: 38, armL: napeK(38, -1), armR: napeK(38, 1, 3) }),
     rTwB: seated({ torso: 38, armR: napeK(38, -1, 3), armL: napeK(38, 1) }),
     rTwistA: seated({ torso: 38, armL: armRaw(nape(38), 1), armR: armRaw([380, 190], 1) }),
     rTwistB: seated({ torso: 38, armR: armRaw(nape(38), 1), armL: armRaw([380, 190], 1) }),
     bsOutT: bkSeat({ view: 'backSeatTall', aL: [121, 242], aR: [479, 242] }),
-    bsDownT: bkSeat({ view: 'backSeatTall' }),
-    bsArmUpR: bkSeat({ view: 'backSeatTall', aR: [352, 376], sR: 1, aL: [270, 150], sL: -1 }),
-    bsArmDownR: bkSeat({ view: 'backSeatTall', aR: [360, 130], sR: 1, aL: [270, 150], sL: -1 }),
-    bsArmUpL: bkSeat({ view: 'backSeatTall', aL: [248, 376], sL: -1, aR: [330, 150], sR: 1 }),
-    bsArmDownL: bkSeat({ view: 'backSeatTall', aL: [240, 130], sL: -1, aR: [330, 150], sR: 1 }),
+    bsDownT: bkSeat({ view: 'backSeatTall', polar: 1 }),
+    bsArmUpR: bkSeat({ view: 'backSeatTall', aR: [352, 376], sR: 1, aL: [270, 150], sL: -1, polar: 1 }),
+    bsArmDownR: bkSeat({ view: 'backSeatTall', aR: [360, 130], sR: 1, aL: [270, 150], sL: -1, polar: 1 }),
+    bsArmUpL: bkSeat({ view: 'backSeatTall', aL: [248, 376], sL: -1, aR: [330, 150], sR: 1, polar: 1 }),
+    bsArmDownL: bkSeat({ view: 'backSeatTall', aL: [240, 130], sL: -1, aR: [330, 150], sR: 1, polar: 1 }),
+    bsUpR1: bkUpR(RU[0]), bsUpR2: bkUpR(RU[1]), bsUpR3: bkUpR(RU[2]),
+    bsUpL1: bkUpL(RU[0]), bsUpL2: bkUpL(RU[1]), bsUpL3: bkUpL(RU[2]),
     bsFloorR: bkLean(26, (T) => { const sR = T(45, 130); return { aR: [sR[0] + 14, sR[1] - 134], sR: 1, aL: T(-50, 60), sL: -1 }; }, 'backSeatTall'),
     bsFloorL: bkLean(-26, (T) => { const sL = T(-45, 130); return { aL: [sL[0] - 14, sL[1] - 134], sL: -1, aR: T(50, 60), sR: 1 }; }, 'backSeatTall')
   };

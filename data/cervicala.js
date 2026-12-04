@@ -96,14 +96,14 @@ window.PROGRAMS.push({
       "sides": ["Partea dreaptă.", "Partea stângă."],
       "variants": [
         [
-          { "cue": "Mâna dreaptă pe bărbie. Coboară bărbia spre clavicula stângă, inspirând.", "label": "Bărbia spre clavicula stângă", "pose": "scFlexA", "move": 3.5, "hl": ["head", "armL"] },
+          { "cue": "Mâna dreaptă pe bărbie. Coboară bărbia spre clavicula stângă, inspirând.", "label": "Bărbia spre clavicula stângă", "pose": "scFlexA", "via": ["scLiftA1", "scLiftA2", "scLiftA3"], "move": 3.5, "hl": ["head", "armL"] },
           { "cue": "Ridică încet capul în diagonală, împingând bărbia cu palma. Ține cinci secunde, expirând.", "label": "Capul în diagonală", "pose": "scExtA", "move": 3.5, "hold": 5, "hl": ["head", "armL"] },
-          { "cue": "Revino.", "label": "Revino", "pose": "seatedUp", "move": 2.5, "hl": [] }
+          { "cue": "Revino.", "label": "Revino", "pose": "seatedUp", "via": ["scRelA1", "scRelA2", "scRelA3"], "move": 2.5, "hl": [] }
         ],
         [
-          { "cue": "Mâna stângă pe bărbie. Coboară bărbia spre clavicula dreaptă, inspirând.", "label": "Bărbia spre clavicula dreaptă", "pose": "scFlexB", "move": 3.5, "hl": ["head", "armR"] },
+          { "cue": "Mâna stângă pe bărbie. Coboară bărbia spre clavicula dreaptă, inspirând.", "label": "Bărbia spre clavicula dreaptă", "pose": "scFlexB", "via": ["scLiftB1", "scLiftB2", "scLiftB3"], "move": 3.5, "hl": ["head", "armR"] },
           { "cue": "Ridică încet capul în diagonală, împingând bărbia cu palma. Ține cinci secunde, expirând.", "label": "Capul în diagonală", "pose": "scExtB", "move": 3.5, "hold": 5, "hl": ["head", "armR"] },
-          { "cue": "Revino.", "label": "Revino", "pose": "seatedUp", "move": 2.5, "hl": [] }
+          { "cue": "Revino.", "label": "Revino", "pose": "seatedUp", "via": ["scRelB1", "scRelB2", "scRelB3"], "move": 2.5, "hl": [] }
         ]
       ]
     },

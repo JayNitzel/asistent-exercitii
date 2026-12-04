@@ -64,12 +64,12 @@ window.PROGRAMS.push({
       "sides": ["Partea dreaptă.", "Partea stângă."],
       "variants": [
         [
-          { "cue": "Ridică brațul drept deasupra capului și înclină trunchiul spre stânga, inspirând. Ține cinci secunde, expirând.", "label": "Brațul drept sus, înclină spre stânga", "pose": "bsLatStrR", "move": 3.5, "hold": 5, "hl": ["armR", "back"] },
-          { "cue": "Revino.", "label": "Revino", "pose": "bsLatStrC", "move": 3, "hl": [] }
+          { "cue": "Ridică brațul drept deasupra capului și înclină trunchiul spre stânga, inspirând. Ține cinci secunde, expirând.", "label": "Brațul drept sus, înclină spre stânga", "pose": "bsLatStrR", "via": ["bsStrR1", "bsStrR2", "bsStrR3"], "move": 3.5, "hold": 5, "hl": ["armR", "back"] },
+          { "cue": "Revino.", "label": "Revino", "pose": "bsLatStrC", "via": ["bsStrR3", "bsStrR2", "bsStrR1"], "move": 3, "hl": [] }
         ],
         [
-          { "cue": "Ridică brațul stâng deasupra capului și înclină trunchiul spre dreapta, inspirând. Ține cinci secunde, expirând.", "label": "Brațul stâng sus, înclină spre dreapta", "pose": "bsLatStrL", "move": 3.5, "hold": 5, "hl": ["armL", "back"] },
-          { "cue": "Revino.", "label": "Revino", "pose": "bsLatStrC", "move": 3, "hl": [] }
+          { "cue": "Ridică brațul stâng deasupra capului și înclină trunchiul spre dreapta, inspirând. Ține cinci secunde, expirând.", "label": "Brațul stâng sus, înclină spre dreapta", "pose": "bsLatStrL", "via": ["bsStrL1", "bsStrL2", "bsStrL3"], "move": 3.5, "hold": 5, "hl": ["armL", "back"] },
+          { "cue": "Revino.", "label": "Revino", "pose": "bsLatStrC", "via": ["bsStrL3", "bsStrL2", "bsStrL1"], "move": 3, "hl": [] }
         ]
       ]
     },

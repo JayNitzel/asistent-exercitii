@@ -31,11 +31,11 @@ window.PROGRAMS.push({
       "plain": "Așezat, cu mâinile la ceafă. Inspiră pe nas, cu gura închisă, ducând încet coatele înapoi. Apoi adu coatele înainte, expirând încet pe gură. 10 repetări.",
       "intro": "Stai pe scaun, cu mâinile la ceafă. Inspiră pe nas, cu gura închisă, ducând încet coatele înapoi. Apoi adu coatele înainte, expirând încet pe gură. Zece repetări.",
       "view": "seated",
-      "start": "pressNape",
+      "start": "rElbFwd",
       "reps": 10,
       "steps": [
         { "cue": "Inspiră pe nas, cu gura închisă, ducând încet coatele înapoi.", "label": "Inspiră, coatele înapoi", "pose": "rElbBack", "move": 3.5, "hl": ["armL", "armR"] },
-        { "cue": "Adu coatele înainte, expirând încet pe gură.", "label": "Expiră, coatele înainte", "pose": "pressNape", "move": 3.5, "hl": ["armL", "armR"] }
+        { "cue": "Adu coatele înainte, expirând încet pe gură.", "label": "Expiră, coatele înainte", "pose": "rElbFwd", "move": 3.5, "hl": ["armL", "armR"] }
       ]
     },
     {
@@ -123,12 +123,12 @@ window.PROGRAMS.push({
       "sides": ["Brațul drept sus.", "Brațul stâng sus."],
       "variants": [
         [
-          { "cue": "Mâna stângă la talie, brațul drept întins deasupra capului. Inspiră profund.", "label": "Brațul drept sus, inspiră", "pose": "bsArmUpR", "move": 3, "hl": ["armR"] },
-          { "cue": "Coboară mâna lent și expiră.", "label": "Coboară mâna, expiră", "pose": "bsArmDownR", "move": 4, "hl": ["armR"] }
+          { "cue": "Mâna stângă la talie, brațul drept întins deasupra capului. Inspiră profund.", "label": "Brațul drept sus, inspiră", "pose": "bsArmUpR", "via": ["bsUpR1", "bsUpR2", "bsUpR3"], "move": 3, "hl": ["armR"] },
+          { "cue": "Coboară mâna lent și expiră.", "label": "Coboară mâna, expiră", "pose": "bsArmDownR", "via": ["bsUpR3", "bsUpR2", "bsUpR1"], "move": 4, "hl": ["armR"] }
         ],
         [
-          { "cue": "Mâna dreaptă la talie, brațul stâng întins deasupra capului. Inspiră profund.", "label": "Brațul stâng sus, inspiră", "pose": "bsArmUpL", "move": 3, "hl": ["armL"] },
-          { "cue": "Coboară mâna lent și expiră.", "label": "Coboară mâna, expiră", "pose": "bsArmDownL", "move": 4, "hl": ["armL"] }
+          { "cue": "Mâna dreaptă la talie, brațul stâng întins deasupra capului. Inspiră profund.", "label": "Brațul stâng sus, inspiră", "pose": "bsArmUpL", "via": ["bsUpL1", "bsUpL2", "bsUpL3"], "move": 3, "hl": ["armL"] },
+          { "cue": "Coboară mâna lent și expiră.", "label": "Coboară mâna, expiră", "pose": "bsArmDownL", "via": ["bsUpL3", "bsUpL2", "bsUpL1"], "move": 4, "hl": ["armL"] }
         ]
       ]
     },

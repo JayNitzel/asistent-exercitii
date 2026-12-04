@@ -115,10 +115,10 @@ window.PROGRAMS.push({
       "id": "go11",
       "title": "Adducția șoldului, culcat pe o parte",
       "sheet": "Reformulat după sursă: culcat pe partea piciorului afectat, cu ambele picioare întinse. Îndoaie piciorul de sus și așază-l peste cel de jos. Ridică piciorul afectat (cel de jos) cam 15-20 cm. Ține 5 secunde, coboară încet și relaxează 2 secunde. O mână pe podea în fața abdomenului, ca să nu aluneci înainte. 3 serii de 20 de repetări, 4-5 zile pe săptămână. Aici redus la 2 serii de 10 repetări, ca programul să fie mai scurt (sursa: 3 serii de 20).",
-      "plain": "Culcat pe partea piciorului ales (acesta rămâne jos). Îndoaie piciorul de sus și așază-l peste cel de jos, cu o mână pe podea în fața abdomenului. Ridică piciorul de jos cam 15-20 cm. Ține 5 secunde, coboară și relaxează 2 secunde. 2 serii de 10 repetări.",
+      "plain": "Culcat pe partea piciorului ales (acesta rămâne jos). Îndoaie piciorul de sus și așază-l peste cel de jos, cu o mână pe podea în fața abdomenului. Ridică piciorul de jos cam 15-20 cm. Ține 5 secunde, coboară și relaxează 2 secunde. 2 serii de 10 repetări. Vederea e de sus.",
       "intro": "Întinde-te pe partea piciorului ales, care rămâne jos. Îndoaie piciorul de sus și așază-l peste cel de jos, cu o mână pe podea în fața abdomenului. Ridică piciorul de jos cam cincisprezece sau douăzeci de centimetri. Ține cinci secunde, apoi coboară și relaxează două secunde. Două serii de zece repetări.",
-      "view": "supineTall",
-      "start": "lsAdd0",
+      "view": "lyTop",
+      "start": "tlAddRestM",
       "reps": 10,
       "sets": 2,
       "legSides": true,
@@ -129,9 +129,17 @@ window.PROGRAMS.push({
       "variants": [
         [
           {
+            "cue": "",
+            "label": "Culcat pe partea dreaptă",
+            "pose": "tlAddRestM",
+            "move": 0.01,
+            "quiet": true,
+            "hl": []
+          },
+          {
             "cue": "Ridică piciorul de jos, întins, cam cincisprezece sau douăzeci de centimetri. Ține cinci secunde.",
             "label": "Piciorul de jos ridicat",
-            "pose": "lsAdd1",
+            "pose": "tlAddLiftM",
             "move": 3,
             "hold": 5,
             "hl": [
@@ -141,7 +149,7 @@ window.PROGRAMS.push({
           {
             "cue": "Coboară încet și relaxează.",
             "label": "Coboară și relaxează",
-            "pose": "lsAdd0",
+            "pose": "tlAddRestM",
             "move": 2.5,
             "pause": 2,
             "hl": []
@@ -149,9 +157,17 @@ window.PROGRAMS.push({
         ],
         [
           {
+            "cue": "",
+            "label": "Culcat pe partea stângă",
+            "pose": "tlAddRest",
+            "move": 0.01,
+            "quiet": true,
+            "hl": []
+          },
+          {
             "cue": "Ridică piciorul de jos, întins, cam cincisprezece sau douăzeci de centimetri. Ține cinci secunde.",
             "label": "Piciorul de jos ridicat",
-            "pose": "lsAdd1",
+            "pose": "tlAddLift",
             "move": 3,
             "hold": 5,
             "hl": [
@@ -161,7 +177,7 @@ window.PROGRAMS.push({
           {
             "cue": "Coboară încet și relaxează.",
             "label": "Coboară și relaxează",
-            "pose": "lsAdd0",
+            "pose": "tlAddRest",
             "move": 2.5,
             "pause": 2,
             "hl": []

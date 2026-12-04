@@ -9,7 +9,11 @@ window.PROGRAMS.push({
   "group": "Exerciții pentru genunchi (din surse online)",
   "subtitle": "5 exerciții de bază + o variantă ușoară (sursa: reumadiagnostic.ro)",
   "note": "Program din surse online, nu de la terapeutul tău: confirmă-l cu medicul. Mișcări lente și controlate.",
-  "defaults": { "reps": 10, "rest": 10, "perDay": 1 },
+  "defaults": {
+    "reps": 10,
+    "rest": 10,
+    "perDay": 1
+  },
   "tips": [
     "Frecvența din sursă: 3-5 zile pe săptămână, 15-20 de minute pe ședință. Înainte, 2-4 minute de încălzire; la final, 1-2 minute de mers ușor și respirații profunde.",
     "Un disconfort ușor (până la 3 pe o scară de la 0 la 10) este acceptabil. Durerea ascuțită înseamnă oprire. Dacă genunchiul e clar mai rău a doua zi, fă mai puține repetări sau varianta mai ușoară.",
@@ -44,15 +48,50 @@ window.PROGRAMS.push({
       "reps": 10,
       "sets": 2,
       "legSides": true,
-      "sides": ["Piciorul drept.", "Piciorul stâng."],
+      "sides": [
+        "Piciorul drept.",
+        "Piciorul stâng."
+      ],
       "variants": [
         [
-          { "cue": "Apasă genunchiul drept în podea și încordează coapsa. Ține cinci secunde.", "label": "Apasă genunchiul, încordează coapsa", "pose": "qsetOn", "move": 2, "hold": 5, "hl": ["legR"] },
-          { "cue": "Relaxează cinci secunde.", "label": "Relaxează", "pose": "qsetOff", "move": 2, "pause": 5, "hl": [] }
+          {
+            "cue": "Apasă genunchiul drept în podea și încordează coapsa. Ține cinci secunde.",
+            "label": "Apasă genunchiul, încordează coapsa",
+            "pose": "qsetOn",
+            "move": 2,
+            "hold": 5,
+            "hl": [
+              "legR"
+            ]
+          },
+          {
+            "cue": "Relaxează cinci secunde.",
+            "label": "Relaxează",
+            "pose": "qsetOff",
+            "move": 2,
+            "pause": 5,
+            "hl": []
+          }
         ],
         [
-          { "cue": "Apasă genunchiul stâng în podea și încordează coapsa. Ține cinci secunde.", "label": "Apasă genunchiul, încordează coapsa", "pose": "qsetOn", "move": 2, "hold": 5, "hl": ["legL"] },
-          { "cue": "Relaxează cinci secunde.", "label": "Relaxează", "pose": "qsetOff", "move": 2, "pause": 5, "hl": [] }
+          {
+            "cue": "Apasă genunchiul stâng în podea și încordează coapsa. Ține cinci secunde.",
+            "label": "Apasă genunchiul, încordează coapsa",
+            "pose": "qsetOn",
+            "move": 2,
+            "hold": 5,
+            "hl": [
+              "legL"
+            ]
+          },
+          {
+            "cue": "Relaxează cinci secunde.",
+            "label": "Relaxează",
+            "pose": "qsetOff",
+            "move": 2,
+            "pause": 5,
+            "hl": []
+          }
         ]
       ]
     },
@@ -68,15 +107,50 @@ window.PROGRAMS.push({
       "sets": 2,
       "setRest": 45,
       "legSides": true,
-      "sides": ["Piciorul drept.", "Piciorul stâng."],
+      "sides": [
+        "Piciorul drept.",
+        "Piciorul stâng."
+      ],
       "variants": [
         [
-          { "cue": "Încordează coapsa și ridică piciorul drept întins, până la înălțimea genunchiului îndoit.", "label": "Piciorul drept ridicat", "pose": "slrKR", "move": 3, "hl": ["legR"] },
-          { "cue": "Coboară încet, fără să lași călcâiul să cadă.", "label": "Coboară încet", "pose": "slrRestR", "move": 3, "hl": ["legR"] }
+          {
+            "cue": "Încordează coapsa și ridică piciorul drept întins, până la înălțimea genunchiului îndoit.",
+            "label": "Piciorul drept ridicat",
+            "pose": "slrKR",
+            "move": 3,
+            "hl": [
+              "legR"
+            ]
+          },
+          {
+            "cue": "Coboară încet, fără să lași călcâiul să cadă.",
+            "label": "Coboară încet",
+            "pose": "slrRestR",
+            "move": 3,
+            "hl": [
+              "legR"
+            ]
+          }
         ],
         [
-          { "cue": "Încordează coapsa și ridică piciorul stâng întins, până la înălțimea genunchiului îndoit.", "label": "Piciorul stâng ridicat", "pose": "slrKL", "move": 3, "hl": ["legL"] },
-          { "cue": "Coboară încet, fără să lași călcâiul să cadă.", "label": "Coboară încet", "pose": "slrRestL", "move": 3, "hl": ["legL"] }
+          {
+            "cue": "Încordează coapsa și ridică piciorul stâng întins, până la înălțimea genunchiului îndoit.",
+            "label": "Piciorul stâng ridicat",
+            "pose": "slrKL",
+            "move": 3,
+            "hl": [
+              "legL"
+            ]
+          },
+          {
+            "cue": "Coboară încet, fără să lași călcâiul să cadă.",
+            "label": "Coboară încet",
+            "pose": "slrRestL",
+            "move": 3,
+            "hl": [
+              "legL"
+            ]
+          }
         ]
       ]
     },
@@ -91,8 +165,26 @@ window.PROGRAMS.push({
       "reps": 8,
       "sets": 2,
       "steps": [
-        { "cue": "Apleacă ușor trunchiul înainte, împinge în călcâie și ridică-te.", "label": "Împinge în călcâie, ridică-te", "pose": "stsStand", "move": 3.5, "hl": ["legL", "legR"] },
-        { "cue": "Coboară încet, ca și cum ai atinge scaunul.", "label": "Coboară încet pe scaun", "pose": "stsSit", "move": 3.5, "hl": ["legL", "legR"] }
+        {
+          "cue": "Apleacă ușor trunchiul înainte, împinge în călcâie și ridică-te.",
+          "label": "Împinge în călcâie, ridică-te",
+          "pose": "stsStand",
+          "move": 3.5,
+          "hl": [
+            "legL",
+            "legR"
+          ]
+        },
+        {
+          "cue": "Coboară încet, ca și cum ai atinge scaunul.",
+          "label": "Coboară încet pe scaun",
+          "pose": "stsSit",
+          "move": 3.5,
+          "hl": [
+            "legL",
+            "legR"
+          ]
+        }
       ]
     },
     {
@@ -106,17 +198,72 @@ window.PROGRAMS.push({
       "reps": 8,
       "sets": 2,
       "legSides": true,
-      "sides": ["Piciorul drept pe treaptă.", "Piciorul stâng pe treaptă."],
+      "sides": [
+        "Piciorul drept pe treaptă.",
+        "Piciorul stâng pe treaptă."
+      ],
       "variants": [
         [
-          { "cue": "Pune piciorul drept pe treaptă și împinge în călcâi.", "label": "Piciorul drept pe treaptă", "pose": "suMidR", "move": 2.5, "hl": ["legL"] },
-          { "cue": "Urcă și cu celălalt picior.", "label": "Urcă pe treaptă", "pose": "suTop", "move": 2, "hl": ["legL", "legR"] },
-          { "cue": "Coboară controlat, începând cu celălalt picior.", "label": "Coboară controlat", "pose": "suStart", "move": 3, "hl": ["legL", "legR"] }
+          {
+            "cue": "Pune piciorul drept pe treaptă și împinge în călcâi.",
+            "label": "Piciorul drept pe treaptă",
+            "pose": "suMidR",
+            "move": 2.5,
+            "hl": [
+              "legL"
+            ]
+          },
+          {
+            "cue": "Urcă și cu celălalt picior.",
+            "label": "Urcă pe treaptă",
+            "pose": "suTop",
+            "move": 2,
+            "hl": [
+              "legL",
+              "legR"
+            ]
+          },
+          {
+            "cue": "Coboară controlat, începând cu celălalt picior.",
+            "label": "Coboară controlat",
+            "pose": "suStart",
+            "move": 3,
+            "hl": [
+              "legL",
+              "legR"
+            ]
+          }
         ],
         [
-          { "cue": "Pune piciorul stâng pe treaptă și împinge în călcâi.", "label": "Piciorul stâng pe treaptă", "pose": "suMidL", "move": 2.5, "hl": ["legR"] },
-          { "cue": "Urcă și cu celălalt picior.", "label": "Urcă pe treaptă", "pose": "suTop", "move": 2, "hl": ["legL", "legR"] },
-          { "cue": "Coboară controlat, începând cu celălalt picior.", "label": "Coboară controlat", "pose": "suStart", "move": 3, "hl": ["legL", "legR"] }
+          {
+            "cue": "Pune piciorul stâng pe treaptă și împinge în călcâi.",
+            "label": "Piciorul stâng pe treaptă",
+            "pose": "suMidL",
+            "move": 2.5,
+            "hl": [
+              "legR"
+            ]
+          },
+          {
+            "cue": "Urcă și cu celălalt picior.",
+            "label": "Urcă pe treaptă",
+            "pose": "suTop",
+            "move": 2,
+            "hl": [
+              "legL",
+              "legR"
+            ]
+          },
+          {
+            "cue": "Coboară controlat, începând cu celălalt picior.",
+            "label": "Coboară controlat",
+            "pose": "suStart",
+            "move": 3,
+            "hl": [
+              "legL",
+              "legR"
+            ]
+          }
         ]
       ]
     },
@@ -124,22 +271,73 @@ window.PROGRAMS.push({
       "id": "gr5",
       "title": "Ridicări laterale ale piciorului, culcat pe o parte",
       "sheet": "Reformulat după sursă (abducția șoldului, varianta A): culcat pe o parte, cu piciorul de jos ușor îndoit și cel de sus întins. Ține bazinul stabil, fără să te rostogolești înapoi. Ridică piciorul de sus 20-30 cm, cu vârful ușor spre înainte, apoi coboară încet. 2 serii de 10 repetări pe fiecare parte. Mai greu: bandă elastică deasupra genunchilor.",
-      "plain": "Culcat pe o parte, piciorul de jos ușor îndoit, cel de sus întins. Ține bazinul stabil. Ridică piciorul de sus 20-30 cm, cu vârful ușor înainte, apoi coboară încet. 2 serii de 10 repetări pe fiecare parte. Vederea e din fața sau din spatele persoanei.",
+      "plain": "Culcat pe o parte, piciorul de jos ușor îndoit, cel de sus întins. Ține bazinul stabil. Ridică piciorul de sus 20-30 cm, cu vârful ușor înainte, apoi coboară încet. 2 serii de 10 repetări pe fiecare parte. Vederea e de sus.",
       "intro": "Întinde-te pe o parte, cu piciorul de jos ușor îndoit și cel de sus întins. Ține bazinul stabil, fără să te rostogolești înapoi. Ridică piciorul de sus cam douăzeci sau treizeci de centimetri, cu vârful ușor spre înainte, apoi coboară încet. Două serii de zece repetări pe fiecare parte.",
-      "view": "supineTall",
-      "start": "lsRest",
+      "view": "lyTop",
+      "start": "tlRest",
       "reps": 10,
       "sets": 2,
       "legSides": true,
-      "sides": ["Culcat pe partea stângă, piciorul drept sus.", "Culcat pe partea dreaptă, piciorul stâng sus."],
+      "sides": [
+        "Culcat pe partea stângă, piciorul drept sus.",
+        "Culcat pe partea dreaptă, piciorul stâng sus."
+      ],
       "variants": [
         [
-          { "cue": "Ține bazinul stabil. Ridică piciorul de sus, întins, cu vârful ușor spre înainte.", "label": "Ridică piciorul de sus", "pose": "lsAbd", "move": 2.5, "hl": ["legL"] },
-          { "cue": "Coboară încet.", "label": "Coboară încet", "pose": "lsRest", "move": 2.5, "hl": ["legL"] }
+          {
+            "cue": "",
+            "label": "Culcat pe partea stângă",
+            "pose": "tlRest",
+            "move": 0.01,
+            "quiet": true,
+            "hl": []
+          },
+          {
+            "cue": "Ține bazinul stabil. Ridică piciorul de sus, întins, cu vârful ușor spre înainte.",
+            "label": "Ridică piciorul de sus",
+            "pose": "tlAbd",
+            "move": 2.5,
+            "hl": [
+              "legL"
+            ]
+          },
+          {
+            "cue": "Coboară încet.",
+            "label": "Coboară încet",
+            "pose": "tlRest",
+            "move": 2.5,
+            "hl": [
+              "legL"
+            ]
+          }
         ],
         [
-          { "cue": "Ține bazinul stabil. Ridică piciorul de sus, întins, cu vârful ușor spre înainte.", "label": "Ridică piciorul de sus", "pose": "lsAbd", "move": 2.5, "hl": ["legL"] },
-          { "cue": "Coboară încet.", "label": "Coboară încet", "pose": "lsRest", "move": 2.5, "hl": ["legL"] }
+          {
+            "cue": "",
+            "label": "Culcat pe partea dreaptă",
+            "pose": "tlRestM",
+            "move": 0.01,
+            "quiet": true,
+            "hl": []
+          },
+          {
+            "cue": "Ține bazinul stabil. Ridică piciorul de sus, întins, cu vârful ușor spre înainte.",
+            "label": "Ridică piciorul de sus",
+            "pose": "tlAbdM",
+            "move": 2.5,
+            "hl": [
+              "legL"
+            ]
+          },
+          {
+            "cue": "Coboară încet.",
+            "label": "Coboară încet",
+            "pose": "tlRestM",
+            "move": 2.5,
+            "hl": [
+              "legL"
+            ]
+          }
         ]
       ]
     },
@@ -147,22 +345,73 @@ window.PROGRAMS.push({
       "id": "gr6",
       "title": "Scoica (clamshell), varianta mai ușoară",
       "sheet": "Reformulat după sursă (abducția șoldului, varianta B, mai ușoară): culcat pe o parte, cu genunchii îndoiți și călcâiele lipite. Deschide genunchiul de sus fără să rotești bazinul, apoi închide-l controlat, cu călcâiele mereu lipite. 2 serii de 12 repetări pe fiecare parte. Mai greu: bandă elastică deasupra genunchilor.",
-      "plain": "Culcat pe o parte, genunchii îndoiți, călcâiele lipite. Deschide genunchiul de sus fără să rotești bazinul, apoi închide-l încet, cu călcâiele mereu lipite. 2 serii de 12 repetări pe fiecare parte. Vederea e din fața sau din spatele persoanei.",
+      "plain": "Culcat pe o parte, genunchii îndoiți, călcâiele lipite. Deschide genunchiul de sus fără să rotești bazinul, apoi închide-l încet, cu călcâiele mereu lipite. 2 serii de 12 repetări pe fiecare parte. Vederea e de sus.",
       "intro": "Întinde-te pe o parte, cu genunchii îndoiți și călcâiele lipite. Deschide genunchiul de sus, fără să rotești bazinul, apoi închide-l încet, cu călcâiele mereu lipite. Două serii de douăsprezece repetări pe fiecare parte.",
-      "view": "supineTall",
-      "start": "lsClamC",
+      "view": "lyTop",
+      "start": "tlClamC",
       "reps": 12,
       "sets": 2,
       "legSides": true,
-      "sides": ["Culcat pe partea stângă, genunchiul drept sus.", "Culcat pe partea dreaptă, genunchiul stâng sus."],
+      "sides": [
+        "Culcat pe partea stângă, genunchiul drept sus.",
+        "Culcat pe partea dreaptă, genunchiul stâng sus."
+      ],
       "variants": [
         [
-          { "cue": "Deschide genunchiul de sus, fără să rotești bazinul.", "label": "Deschide genunchiul", "pose": "lsClamO", "move": 2.5, "hl": ["legL"] },
-          { "cue": "Închide încet, cu călcâiele lipite.", "label": "Închide încet", "pose": "lsClamC", "move": 2.5, "hl": ["legL"] }
+          {
+            "cue": "",
+            "label": "Culcat pe partea stângă",
+            "pose": "tlClamC",
+            "move": 0.01,
+            "quiet": true,
+            "hl": []
+          },
+          {
+            "cue": "Deschide genunchiul de sus, fără să rotești bazinul.",
+            "label": "Deschide genunchiul",
+            "pose": "tlClamO",
+            "move": 2.5,
+            "hl": [
+              "legL"
+            ]
+          },
+          {
+            "cue": "Închide încet, cu călcâiele lipite.",
+            "label": "Închide încet",
+            "pose": "tlClamC",
+            "move": 2.5,
+            "hl": [
+              "legL"
+            ]
+          }
         ],
         [
-          { "cue": "Deschide genunchiul de sus, fără să rotești bazinul.", "label": "Deschide genunchiul", "pose": "lsClamO", "move": 2.5, "hl": ["legL"] },
-          { "cue": "Închide încet, cu călcâiele lipite.", "label": "Închide încet", "pose": "lsClamC", "move": 2.5, "hl": ["legL"] }
+          {
+            "cue": "",
+            "label": "Culcat pe partea dreaptă",
+            "pose": "tlClamCM",
+            "move": 0.01,
+            "quiet": true,
+            "hl": []
+          },
+          {
+            "cue": "Deschide genunchiul de sus, fără să rotești bazinul.",
+            "label": "Deschide genunchiul",
+            "pose": "tlClamOM",
+            "move": 2.5,
+            "hl": [
+              "legL"
+            ]
+          },
+          {
+            "cue": "Închide încet, cu călcâiele lipite.",
+            "label": "Închide încet",
+            "pose": "tlClamCM",
+            "move": 2.5,
+            "hl": [
+              "legL"
+            ]
+          }
         ]
       ]
     }

@@ -268,10 +268,10 @@ window.PROGRAMS.push({
       "id": "go10",
       "title": "Abducția șoldului, culcat pe o parte",
       "sheet": "Reformulat după sursă: culcat pe o parte, cu piciorul afectat deasupra, iar cel de jos îndoit, ca sprijin. Întinde piciorul de sus și ridică-l la aproximativ 45 de grade. Ține 5 secunde, apoi coboară încet și relaxează 2 secunde. Nu răsuci piciorul ca să urci mai sus. 3 serii de 20 de repetări, 4-5 zile pe săptămână. Aici redus la 2 serii de 10 repetări, ca programul să fie mai scurt (sursa: 3 serii de 20).",
-      "plain": "Culcat pe o parte, piciorul ales deasupra, iar cel de jos îndoit. Ridică piciorul de sus, întins, la aproximativ 45 de grade, fără să răsucești piciorul. Ține 5 secunde, coboară încet și relaxează 2 secunde. 2 serii de 10 repetări. Vederea e din fața sau din spatele persoanei.",
+      "plain": "Culcat pe o parte, piciorul ales deasupra, iar cel de jos îndoit. Ridică piciorul de sus, întins, la aproximativ 45 de grade, fără să răsucești piciorul. Ține 5 secunde, coboară încet și relaxează 2 secunde. 2 serii de 10 repetări. Vederea e de sus.",
       "intro": "Întinde-te pe o parte, cu piciorul ales deasupra, iar piciorul de jos îndoit. Ridică piciorul de sus, întins, la aproximativ patruzeci și cinci de grade. Ține cinci secunde, apoi coboară încet și relaxează două secunde. Două serii de zece repetări.",
-      "view": "supineTall",
-      "start": "lsRest",
+      "view": "lyTop",
+      "start": "tlRest",
       "reps": 10,
       "sets": 2,
       "legSides": true,
@@ -282,9 +282,17 @@ window.PROGRAMS.push({
       "variants": [
         [
           {
+            "cue": "",
+            "label": "Culcat pe partea stângă",
+            "pose": "tlRest",
+            "move": 0.01,
+            "quiet": true,
+            "hl": []
+          },
+          {
             "cue": "Ridică piciorul de sus, întins, la patruzeci și cinci de grade. Ține cinci secunde.",
             "label": "Piciorul de sus ridicat",
-            "pose": "lsAbd",
+            "pose": "tlAbd",
             "move": 3,
             "hold": 5,
             "hl": [
@@ -294,7 +302,7 @@ window.PROGRAMS.push({
           {
             "cue": "Coboară încet și relaxează.",
             "label": "Coboară și relaxează",
-            "pose": "lsRest",
+            "pose": "tlRest",
             "move": 2.5,
             "pause": 2,
             "hl": []
@@ -302,9 +310,17 @@ window.PROGRAMS.push({
         ],
         [
           {
+            "cue": "",
+            "label": "Culcat pe partea dreaptă",
+            "pose": "tlRestM",
+            "move": 0.01,
+            "quiet": true,
+            "hl": []
+          },
+          {
             "cue": "Ridică piciorul de sus, întins, la patruzeci și cinci de grade. Ține cinci secunde.",
             "label": "Piciorul de sus ridicat",
-            "pose": "lsAbd",
+            "pose": "tlAbdM",
             "move": 3,
             "hold": 5,
             "hl": [
@@ -314,7 +330,7 @@ window.PROGRAMS.push({
           {
             "cue": "Coboară încet și relaxează.",
             "label": "Coboară și relaxează",
-            "pose": "lsRest",
+            "pose": "tlRestM",
             "move": 2.5,
             "pause": 2,
             "hl": []

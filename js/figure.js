@@ -60,7 +60,7 @@
   /* ---------- poze laterale ---------- */
   const SIDE_BASE = {
     pillow: 0, roll: 0, wall: 0, wallGlow: 0, footRot: 90, neckAng: 0, headDx: 0, stick: 0, faceSign: 1,
-    flipLR: 0, fwd: 1, wallF: 0, step: 0, band: 0, kglow: 0, glow: 0, chair: 0, chairBack: 0
+    flipLR: 0, fwd: 1, wallF: 0, step: 0, band: 0, kglow: 0, glow: 0, chair: 0, chairBack: 0, rEase: 0
   };
   const mkSide = (defs) => (o) => Object.assign({}, SIDE_BASE, defs, o);
 

@@ -14,16 +14,37 @@
 
 <main id="home" class="screen">
   <header class="hero">
-    <h1>Asistent exerciții</h1>
-    <p id="progSubtitle">Recuperare medicală · exerciții ghidate</p>
+    <div class="hero-row">
+      <div>
+        <h1>Asistent exerciții</h1>
+        <p>Recuperare medicală · exerciții ghidate</p>
+      </div>
+      <button id="btnSettings" class="icon" aria-label="Setări" title="Setări">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
   </header>
 
   <div id="phases"></div>
 
-  <details id="settings" class="card">
-    <summary>Setări</summary>
+  <p class="note">Oprește-te dacă apare durere ascuțită și anunță terapeutul. Aplicația reproduce fișa primită; forma exactă a mișcărilor se confirmă cu terapeutul.</p>
+</main>
+
+<main id="progScreen" class="screen" hidden>
+  <div class="subbar">
+    <button class="icon back" aria-label="Înapoi la listă" title="Înapoi">←</button>
+    <div class="sub-title">Program</div>
+  </div>
+  <div id="progBody"></div>
+</main>
+
+<main id="settingsScreen" class="screen" hidden>
+  <div class="subbar">
+    <button class="icon back" aria-label="Înapoi la listă" title="Înapoi">←</button>
+    <div class="sub-title">Setări</div>
+  </div>
+  <div class="card">
     <div class="set-grid">
-      <div id="repSettings" class="set-grid"></div>
       <label>Genunchiul afectat (programele pentru genunchi)
         <select id="setKnee">
           <option value="both">Ambii genunchi (pe rând)</option>
@@ -45,9 +66,8 @@
     </div>
     <p id="voiceWarn" class="warn" hidden></p>
     <pre id="voiceDiag" class="diag" hidden></pre>
-  </details>
-
-  <p class="note">Oprește-te dacă apare durere ascuțită și anunță terapeutul. Aplicația reproduce fișa primită; forma exactă a mișcărilor se confirmă cu terapeutul.</p>
+  </div>
+  <p class="note">Numărul de repetări (la programele la care se poate alege) se schimbă în pagina programului.</p>
 </main>
 
 <main id="player" class="screen" hidden>
@@ -89,7 +109,7 @@
     <div class="big-emoji">🎉</div>
     <h2 id="doneTitle">Bravo!</h2>
     <p id="doneText" class="mute"></p>
-    <button id="btnHome" class="btn primary big">Înapoi la listă</button>
+    <button id="btnHome" class="btn primary big">Înapoi la program</button>
   </div>
 </main>
 

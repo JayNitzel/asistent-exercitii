@@ -99,10 +99,12 @@
   const signal = (type) => { run.sig = new Sig(type); Voice.cancel(); if (introSkip) introSkip(); };
 
   /* ---------- UI ---------- */
+  let curScreen = 'home', homeScroll = 0, viewIdx = 0;
   const show = (id) => {
-    ['home', 'player', 'done'].forEach((s) => { $(s).hidden = s !== id; });
+    ['home', 'progScreen', 'settingsScreen', 'player', 'done'].forEach((x) => { $(x).hidden = x !== id; });
     inPlayer = id === 'player';
-    window.scrollTo(0, 0);
+    curScreen = id;
+    window.scrollTo(0, id === 'home' ? homeScroll : 0);
   };
   const setCue = (t) => { $('cue').textContent = t || ''; };
   const setTimer = (n, of) => {
@@ -133,79 +135,133 @@
   };
   const fmtMin = (s) => { const m = Math.round(s / 60); return m < 1 ? '< 1 min' : '≈ ' + m + ' min'; };
 
-  function renderHome() {
+  const progTotal = (p) => p.exercises.reduce((a, e) => a + estSec(e, p), 0) + (p.exercises.length - 1) * settings.rest;
+  const hasLegSides = (p) => p.exercises.some((e) => e.legSides);
+
+  // indexul: grupe pliabile, câte un rând pe program
+  function renderIndex() {
     const box = $('phases');
-    const openIdx = Array.from(box.querySelectorAll('details.exs')).map((d) => d.open);
+    const closed = store.get('grpClosed', {});
     box.innerHTML = '';
-    let lastGroup = null;
+    const groups = [];
     PROGRAMS.forEach((p, pi) => {
-      if (p.group && p.group !== lastGroup) {
-        const h = document.createElement('h3');
-        h.className = 'group';
-        h.textContent = p.group;
-        box.appendChild(h);
-        lastGroup = p.group;
-      }
-      const total = p.exercises.reduce((a, e) => a + estSec(e, p), 0) + (p.exercises.length - 1) * settings.rest;
-      const sec = document.createElement('section');
-      sec.className = 'card';
-      sec.innerHTML =
-        '<h2></h2><p class="mute sub1"></p><p class="mute note1"></p>' +
-        '<p class="today">Azi: <b></b> din <span></span> sesiuni făcute</p>' +
-        '<button class="btn primary big">▶ Începe tot programul</button>' +
-        '<details class="exs"><summary></summary><ol class="exlist"></ol></details>';
-      sec.querySelector('h2').textContent = p.title;
-      sec.querySelector('.sub1').textContent = p.subtitle || '';
-      sec.querySelector('.sub1').hidden = !p.subtitle;
-      sec.querySelector('.note1').textContent = `${p.note} Durată totală: ${fmtMin(total)}.`;
-      sec.querySelector('.today b').textContent = store.get(todayKey(p), 0);
-      sec.querySelector('.today span').textContent = p.defaults.perDay;
-      sec.querySelector('.btn.primary').addEventListener('click', () => start(pi, 0, false));
-      const det = sec.querySelector('details.exs');
-      det.querySelector('summary').textContent = `Exercițiile (${p.exercises.length})`;
-      if (openIdx[pi]) det.open = true;
-      if (p.tips && p.tips.length) { // sfaturi și precauții (ex. din sursele web)
-        const tp = document.createElement('details');
-        tp.className = 'tips';
-        tp.innerHTML = '<summary>Sfaturi și precauții</summary><ul></ul>';
-        p.tips.forEach((t) => { const li = document.createElement('li'); li.textContent = t; tp.querySelector('ul').appendChild(li); });
-        sec.appendChild(tp);
-      }
-      const ol = det.querySelector('ol');
-      p.exercises.forEach((ex, i) => {
-        const li = document.createElement('li');
-        li.innerHTML =
-          `<div class="head"><div class="num">${i + 1}</div><div><h3></h3><div class="meta"></div></div></div>` +
-          `<p></p><details><summary>Textul din fișă</summary><span></span></details>` +
-          `<button class="btn small">▶ Doar acest exercițiu</button>`;
-        li.querySelector('h3').textContent = ex.title;
-        li.querySelector('.meta').textContent = metaText(ex, p);
-        li.querySelector('p').textContent = ex.plain;
-        li.querySelector('details span').textContent = ex.sheet;
-        li.querySelector('button').addEventListener('click', () => start(pi, i, true));
-        ol.appendChild(li);
+      const g = p.group || 'Programe';
+      let G = groups.find((x) => x.name === g);
+      if (!G) { G = { name: g, items: [] }; groups.push(G); }
+      G.items.push(pi);
+    });
+    groups.forEach((G) => {
+      const det = document.createElement('details');
+      det.className = 'grp';
+      det.open = !closed[G.name];
+      det.innerHTML = '<summary><span></span><span class="cnt"></span></summary><div class="plist"></div>';
+      det.querySelector('summary span').textContent = G.name;
+      det.querySelector('.cnt').textContent = G.items.length + (G.items.length === 1 ? ' program' : ' programe');
+      det.addEventListener('toggle', () => { const c = store.get('grpClosed', {}); if (det.open) delete c[G.name]; else c[G.name] = 1; store.set('grpClosed', c); });
+      const list = det.querySelector('.plist');
+      G.items.forEach((pi) => {
+        const p = PROGRAMS[pi];
+        const n = store.get(todayKey(p), 0);
+        const b = document.createElement('button');
+        b.className = 'prow';
+        b.innerHTML = '<div class="pt"><b></b><span></span></div><i class="chip" hidden></i><span class="chev">›</span>';
+        b.querySelector('b').textContent = p.title;
+        b.querySelector('.pt span').textContent = `${p.exercises.length} exerciții · ${fmtMin(progTotal(p))}`;
+        if (n > 0) {
+          const c = b.querySelector('.chip');
+          c.hidden = false;
+          c.className = 'chip' + (n >= p.defaults.perDay ? ' ok' : '');
+          c.textContent = n >= p.defaults.perDay ? 'Azi ✓' : `Azi ${n}/${p.defaults.perDay}`;
+        }
+        b.addEventListener('click', () => go({ s: 'prog', pi }));
+        list.appendChild(b);
       });
-      box.appendChild(sec);
+      box.appendChild(det);
     });
   }
 
+  // pagina unui program: durată, opțiuni, pornire, sfaturi, lista exercițiilor
+  function renderProg() {
+    const pi = viewIdx, p = PROGRAMS[pi];
+    const body = $('progBody');
+    body.innerHTML = '';
+    $('progScreen').querySelector('.sub-title').textContent = p.group || 'Program';
+    const h = document.createElement('h1'); h.textContent = p.title; body.appendChild(h);
+    if (p.subtitle) { const sp = document.createElement('p'); sp.className = 'mute'; sp.textContent = p.subtitle; body.appendChild(sp); }
+    const card = document.createElement('section');
+    card.className = 'card';
+    card.innerHTML = '<p class="mute note1"></p><div class="opts"></div>' +
+      '<p class="today">Azi: <b></b> din <span></span> sesiuni făcute</p>' +
+      '<button class="btn primary big">▶ Începe tot programul</button>';
+    card.querySelector('.note1').textContent = `${p.note} Durată totală: ${fmtMin(progTotal(p))}.`;
+    const opts = card.querySelector('.opts');
+    const addOpt = (label, values, cur, onch) => {
+      const lab = document.createElement('label'); lab.className = 'opt'; lab.append(label);
+      const sel = document.createElement('select');
+      values.forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); });
+      sel.value = cur; sel.onchange = () => onch(sel.value);
+      lab.appendChild(sel); opts.appendChild(lab);
+    };
+    if (p.repsRange) {
+      const vals = [];
+      for (let n = p.repsRange[0]; n <= p.repsRange[1]; n++) vals.push([String(n), String(n)]);
+      addOpt('Repetări', vals, String(settings.repsBy[p.id] || p.defaults.reps),
+        (v) => { settings.repsBy[p.id] = +v; saveSettings(); renderHome(); });
+    }
+    if (hasLegSides(p)) {
+      addOpt('Genunchiul afectat', [['both', 'Ambii genunchi (pe rând)'], ['right', 'Doar piciorul drept'], ['left', 'Doar piciorul stâng']],
+        settings.knee || 'both', (v) => { settings.knee = v; $('setKnee').value = v; saveSettings(); renderHome(); });
+    }
+    card.querySelector('.today b').textContent = store.get(todayKey(p), 0);
+    card.querySelector('.today span').textContent = p.defaults.perDay;
+    card.querySelector('.btn.primary').addEventListener('click', () => start(pi, 0, false));
+    if (p.tips && p.tips.length) { // sfaturi și precauții (ex. din sursele web)
+      const tp = document.createElement('details');
+      tp.className = 'tips';
+      tp.innerHTML = '<summary>Sfaturi și precauții</summary><ul></ul>';
+      p.tips.forEach((t) => { const li = document.createElement('li'); li.textContent = t; tp.querySelector('ul').appendChild(li); });
+      card.appendChild(tp);
+    }
+    body.appendChild(card);
+    const h3 = document.createElement('h3'); h3.className = 'sec'; h3.textContent = `Exercițiile (${p.exercises.length})`; body.appendChild(h3);
+    const ol = document.createElement('ol'); ol.className = 'exlist';
+    p.exercises.forEach((ex, i) => {
+      const li = document.createElement('li');
+      li.innerHTML =
+        `<div class="head"><div class="num">${i + 1}</div><div><h3></h3><div class="meta"></div></div></div>` +
+        `<p></p><details><summary>Textul din fișă</summary><span></span></details>` +
+        `<button class="btn small">▶ Doar acest exercițiu</button>`;
+      li.querySelector('h3').textContent = ex.title;
+      li.querySelector('.meta').textContent = metaText(ex, p);
+      li.querySelector('p').textContent = ex.plain;
+      li.querySelector('details span').textContent = ex.sheet;
+      li.querySelector('button').addEventListener('click', () => start(pi, i, true));
+      ol.appendChild(li);
+    });
+    body.appendChild(ol);
+  }
+
+  function renderHome() { renderIndex(); if (curScreen === 'progScreen') renderProg(); }
+
+  /* ---------- navigare (butonul „înapoi” al telefonului merge între ecrane) ---------- */
+  function route(st) {
+    st = st || { s: 'home' };
+    if (st.s === 'prog' || st.s === 'player') { viewIdx = Math.min(PROGRAMS.length - 1, Math.max(0, st.pi || 0)); renderProg(); show('progScreen'); }
+    else if (st.s === 'settings') show('settingsScreen');
+    else { renderIndex(); show('home'); }
+  }
+  function go(st) {
+    if (curScreen === 'home') homeScroll = window.scrollY;
+    history.pushState(st, '');
+    route(st);
+  }
+  window.addEventListener('popstate', (e) => {
+    if (inPlayer) { signal('stop'); return; } // „înapoi” în timpul exercițiilor = oprește (goHome arată pagina programului)
+    route(e.state);
+  });
+
   /* ---------- setări ---------- */
   function initSettings() {
-    // câte o alegere de repetări pentru fiecare program
-    const box = $('repSettings');
-    box.innerHTML = '';
-    PROGRAMS.forEach((p) => {
-      if (!p.repsRange) return; // repetările sunt fixate de fișă
-      const lab = document.createElement('label');
-      lab.append(`Repetări – ${p.title}`);
-      const sel = document.createElement('select');
-      const [lo, hi] = p.repsRange || [p.defaults.reps, p.defaults.reps];
-      for (let n = lo; n <= hi; n++) { const o = document.createElement('option'); o.value = o.textContent = String(n); sel.appendChild(o); }
-      sel.value = String(settings.repsBy[p.id] || p.defaults.reps);
-      sel.onchange = () => { settings.repsBy[p.id] = +sel.value; saveSettings(); renderHome(); };
-      lab.appendChild(sel);
-      box.appendChild(lab);
-    });
     $('setKnee').value = settings.knee || 'both';
     $('setKnee').onchange = (e) => { settings.knee = e.target.value; saveSettings(); renderHome(); };
     $('setRest').value = settings.rest;
@@ -443,6 +499,8 @@
 
   async function start(progIdx, from, only) {
     setProg(progIdx);
+    viewIdx = progIdx;
+    history.pushState({ s: 'player', pi: progIdx }, '');
     Voice.unlock();
     applyVoice();
     run = { sig: null };
@@ -480,8 +538,9 @@
   function goHome() {
     Voice.cancel();
     unwake();
-    renderHome();
-    show('home');
+    renderProg();
+    show('progScreen');
+    if (history.state && history.state.s === 'player') history.back();
   }
 
   /* ---------- evenimente ---------- */
@@ -495,6 +554,8 @@
     if (!Voice.enabled) Voice.cancel();
   });
   $('btnHome').addEventListener('click', goHome);
+  $('btnSettings').addEventListener('click', () => go({ s: 'settings' }));
+  document.querySelectorAll('.icon.back').forEach((b) => b.addEventListener('click', () => history.back()));
 
   /* ---------- ecran complet ---------- */
   const fsEl = document.documentElement;
@@ -528,8 +589,8 @@
   fillVoices();
   initSettings();
   applyVoice();
-  renderHome();
-  show('home');
+  history.replaceState(history.state || { s: 'home' }, '');
+  route(history.state);
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('sw.js').catch(() => { /* ignorat */ });

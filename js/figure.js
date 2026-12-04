@@ -49,6 +49,7 @@
     backSeat: '190 -48 220 318',
     backSeatWide: '100 -48 400 318',
     backSeatTall: '120 -150 360 420',
+    backTall: '90 -270 420 540',
     frontSeat: '190 -48 220 318',
     lyTop: '60 20 480 200'
   };
@@ -228,6 +229,24 @@
   // picior cu genunchiul calculat prin IK (din șoldul pozei „așezat pe podea”) și dat explicit, ca să se poată amesteca liniar cu alte poze cu genunchi dat
   const legK = (t) => { const r = ik([300, 17], t, L.thigh, L.shin, 1); return legS(r.end, 1, r.mid); };
 
+  // bastonul în lateral (vedere din spate, în picioare): bastonul se rotește de la orizontală la verticală; brațul de sus rămâne întins,
+  // cel de jos în formă de L pe lângă corp. Poziții (mână, cot) pentru unghiurile 0, 22.5, 45, 67.5, 90 grade, partea dreaptă; stânga = oglindit
+  const STK = [
+    { R: { t: [390, 215], k: [368, 274] }, L: { t: [210, 215], k: [232, 275] } },
+    { R: { t: [393, 291], k: [414, 351] }, L: { t: [227, 222], k: [239, 271] } },
+    { R: { t: [382, 397], k: [415, 342] }, L: { t: [255, 269], k: [198, 298] } },
+    { R: { t: [354, 424], k: [401, 381] }, L: { t: [285, 257], k: [224, 276] } },
+    { R: { t: [326, 472], k: [335, 408] }, L: { t: [326, 292], k: [266, 270] } }
+  ];
+  const stkMir = (a) => ({ t: [600 - a.t[0], a.t[1]], k: [600 - a.k[0], a.k[1]] });
+  const stkPose = (i, right) => {
+    const A = STK[i], top = right ? A.R : stkMir(A.L), bot = right ? A.L : stkMir(A.R);
+    // dreapta: mâna dreaptă (aR) sus; stânga: mâna stângă (aL) sus (oglindit)
+    return right
+      ? bk({ view: 'backTall', stick: 1, polar: 1, aR: A.R.t, kR: A.R.k, aL: A.L.t, kL: A.L.k })
+      : bk({ view: 'backTall', stick: 1, polar: 1, aL: stkMir(A.R).t, kL: stkMir(A.R).k, aR: stkMir(A.L).t, kR: stkMir(A.L).k });
+  };
+
   const POSES = {
     /* ===== Faza 1 ===== */
     flat: supine({}),
@@ -352,6 +371,9 @@
     stickDown: standing({ view: 'standingTall', stick: 1, armL: arm([336, 214], -1), armR: arm([332, 214], -1) }),
     stickUp: standing({ view: 'standingTall', stick: 1, armL: arm([306, 480], -1), armR: arm([302, 480], -1) }),
     stkLow: bk({ stick: 1, aL: [210, 215], aR: [390, 215] }),
+    stkLowT: stkPose(0, true),
+    stkRT: stkPose(4, true), stkRT1: stkPose(1, true), stkRT2: stkPose(2, true), stkRT3: stkPose(3, true),
+    stkLT: stkPose(4, false), stkLT1: stkPose(1, false), stkLT2: stkPose(2, false), stkLT3: stkPose(3, false),
     stkR: bk({ stick: 1, aL: [314, 248], aR: [470, 338] }),
     stkL: bk({ stick: 1, aL: [130, 338], aR: [286, 248] }),
     stickBackLow: standing({ view: 'standing2', stick: 1, armL: arm([276, 212], -1), armR: arm([272, 212], -1) }),
@@ -794,7 +816,7 @@
         L: mk('circle', { r: 7.5 }, armL.segs[0].parentNode),
         R: mk('circle', { r: 6.5 }, armR.segs[0].parentNode)
       };
-      this.stickDot = mk('circle', { r: 6, fill: '#c58b4e', stroke: '#6b4423', 'stroke-width': 1.5 }, side);
+      this.stickDot = mk('circle', { r: 6, fill: '#37d4c4', stroke: '#1c8d82', 'stroke-width': 1.5 }, side);
       this.bandLine = mk('line', { stroke: '#ffd27a', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-dasharray': '1 0' }, side);
       this.kneeGlow = mk('line', { stroke: AMBER, 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0 }, side);
 
@@ -877,7 +899,7 @@
         head: mk('circle', { r: L.head }, b),
         armL: [line(13), line(11)], armR: [line(13), line(11)],
         handL: mk('circle', { r: 7 }, b), handR: mk('circle', { r: 7 }, b),
-        stick: mk('line', { 'stroke-width': 7, 'stroke-linecap': 'round', stroke: '#c58b4e' }, b)
+        stick: mk('line', { 'stroke-width': 7, 'stroke-linecap': 'round', stroke: '#37d4c4' }, b)
       };
     },
 

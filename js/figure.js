@@ -906,8 +906,10 @@
       t.head.setAttribute('stroke', hl.has('head') ? AMBER : 'none');
       t.head.setAttribute('stroke-width', '4');
       const a = rad(p.tw + p.hd);
-      t.nose.setAttribute('cx', X(C[0] + 25 * Math.sin(a))); t.nose.setAttribute('cy', Y(C[1] + 4 + 25 * Math.cos(a)));
-      t.nose.setAttribute('fill', '#dbe5ee');
+      // nasul = direcția în care privește capul; mare și colorat, ca rotirea capului să se vadă bine peste umeri și brațe
+      t.nose.setAttribute('cx', X(C[0] + 26 * Math.sin(a))); t.nose.setAttribute('cy', Y(C[1] + 4 + 26 * Math.cos(a)));
+      t.nose.setAttribute('r', '7.5'); t.nose.setAttribute('fill', '#37d4c4');
+      t.nose.setAttribute('stroke', '#0d1520'); t.nose.setAttribute('stroke-width', '2');
     },
 
     drawBack(p) {

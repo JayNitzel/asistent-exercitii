@@ -90,8 +90,8 @@ window.PROGRAMS.push({
       "start": "seatedUp",
       "steps": [
         { "cue": "Adu capul înainte, fără să miști umerii.", "label": "Capul înainte, umerii fixi", "pose": "tuckFwd", "move": 2.5, "hl": ["head"] },
-        { "cue": "Apasă ușor pe bărbie și trage capul înapoi. Ține cinci secunde.", "label": "Trage capul înapoi", "pose": "tuckBack", "move": 3, "hold": 5, "hl": ["head", "armL"] },
-        { "cue": "Relaxează.", "label": "Relaxează", "pose": "seatedUp", "move": 2.5, "hl": [] }
+        { "cue": "Apasă ușor pe bărbie și trage capul înapoi. Ține cinci secunde.", "label": "Trage capul înapoi", "pose": "tuckBack", "via": ["tuckLift1", "tuckLift2", "tuckLift3"], "move": 3, "hold": 5, "hl": ["head", "armL"] },
+        { "cue": "Relaxează.", "label": "Relaxează", "pose": "seatedUp", "via": ["tuckRel1", "tuckRel2", "tuckRel3"], "move": 2.5, "hl": [] }
       ]
     },
     {

@@ -190,6 +190,9 @@
   const mirA = (a) => ({ t: [600 - a.t[0], a.t[1]], k: [600 - a.k[0], a.k[1]] });
   const bsLatMid = (r, l) => bkSeat({ aR: r.t, kR: r.k, aL: l.t, kL: l.k, polar: 1 });
 
+  const TK_REST = { armL: arm([304, 108], -1, [302, 172]), armR: arm([298, 108], -1, [299, 172]) };
+  const TK_LIFT = [arm([366, 176], -1, [302, 172]), arm([340, 225], -1, [304, 172]), arm([338.5, 255.5], -1, [349.5, 192.5])];
+
   const POSES = {
     /* ===== Faza 1 ===== */
     flat: supine({}),
@@ -290,8 +293,15 @@
     bsLatV1: bsLatMid(RA.v1, mirA(RA.v3)),
     bsLatV2: bsLatMid(RA.v2, mirA(RA.v2)),
     bsLatV3: bsLatMid(RA.v3, mirA(RA.v1)),
-    tuckFwd: seated({ headDx: 24, neckAng: -6, armL: arm([344, 262], -1) }),
-    tuckBack: seated({ headDx: -8, neckAng: 4, armL: arm([314, 262], -1) }),
+    // bărbia trasă înapoi: mâna urcă la bărbie cu cotul sub umăr (antebrațul urcă), capul se mișcă odată cu ea
+    tuckFwd: seated({ headDx: 24, neckAng: -6, armL: TK_REST.armL, armR: TK_REST.armR }),
+    tuckBack: seated({ headDx: -8, neckAng: 4, armL: arm([314, 262], -1), armR: TK_REST.armR }),
+    tuckLift1: seated({ headDx: 16, neckAng: -3.5, armL: TK_LIFT[0], armR: TK_REST.armR }),
+    tuckLift2: seated({ headDx: 8, neckAng: -1, armL: TK_LIFT[1], armR: TK_REST.armR }),
+    tuckLift3: seated({ headDx: 0, neckAng: 1.5, armL: TK_LIFT[2], armR: TK_REST.armR }),
+    tuckRel1: seated({ headDx: -6, neckAng: 3, armL: TK_LIFT[2], armR: TK_REST.armR }),
+    tuckRel2: seated({ headDx: -4, neckAng: 2, armL: TK_LIFT[1], armR: TK_REST.armR }),
+    tuckRel3: seated({ headDx: -2, neckAng: 1, armL: TK_LIFT[0], armR: TK_REST.armR }),
     seatedUpT: seated({ view: 'seatedTall' }),
     seatedArmsUp: seated({ view: 'seatedTall', armL: arm([306, 376], 1), armR: arm([298, 376], 1) }),
     seatedAnkles: seated({ view: 'seatedTall', torso: -8, armL: arm([404, 16], -1), armR: arm([398, 14], -1) }),

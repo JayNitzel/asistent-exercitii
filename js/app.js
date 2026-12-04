@@ -591,6 +591,16 @@
   applyVoice();
   history.replaceState(history.state || { s: 'home' }, '');
   route(history.state);
+  // legătură directă (pentru verificări): ?prog=<id>[&ex=<număr>] deschide programul sau pornește doar acel exercițiu
+  if (qs.has('prog')) {
+    const pi = PROGRAMS.findIndex((p) => p.id === qs.get('prog'));
+    if (pi >= 0) {
+      history.replaceState({ s: 'prog', pi }, '');
+      route({ s: 'prog', pi });
+      const en = parseInt(qs.get('ex'), 10);
+      if (en >= 1 && en <= PROGRAMS[pi].exercises.length) start(pi, en - 1, true);
+    }
+  }
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('sw.js').catch(() => { /* ignorat */ });

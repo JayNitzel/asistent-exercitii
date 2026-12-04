@@ -77,7 +77,7 @@ window.PROGRAMS.push({
         { "cue": "Palmele pe frunte. Apasă cu fruntea în palmă. Ține cinci secunde.", "label": "Fruntea în palme", "pose": "pressFore", "via": ["pressLift1", "pressLift2", "pressLift3"], "move": 2.5, "hold": 5, "hl": ["armL", "armR", "head"] },
         { "cue": "Palmele la ceafă. Apasă cu ceafa în palmă. Ține cinci secunde.", "label": "Ceafa în palme", "pose": "pressNape", "move": 2.5, "hold": 5, "hl": ["armL", "armR", "head"] },
         { "cue": "Palma stângă pe partea stângă a capului. Apasă cu capul în palmă. Ține cinci secunde.", "label": "Capul spre stânga, în palmă", "pose": "bsLatL", "move": 3, "hold": 5, "hl": ["armL", "head"] },
-        { "cue": "Palma dreaptă pe partea dreaptă a capului. Apasă cu capul în palmă. Ține cinci secunde.", "label": "Capul spre dreapta, în palmă", "pose": "bsLatR", "move": 3, "hold": 5, "hl": ["armR", "head"] }
+        { "cue": "Palma dreaptă pe partea dreaptă a capului. Apasă cu capul în palmă. Ține cinci secunde.", "label": "Capul spre dreapta, în palmă", "pose": "bsLatR", "via": ["bsLatV1", "bsLatV2", "bsLatV3"], "move": 3, "hold": 5, "hl": ["armR", "head"] }
       ]
     },
     {

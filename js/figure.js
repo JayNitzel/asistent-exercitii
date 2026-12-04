@@ -181,6 +181,15 @@
   const SHS = [300, 242]; // umărul în poziția așezat
   const seatedArmAt = (a, d) => [SHS[0] + 134 * Math.cos(rad(a)) + (d || 0), SHS[1] + 134 * Math.sin(rad(a)) + (d || 0)];
 
+  // brațul drept (umăr [345,242]) în etapele urcării spre cap: t = mâna, k = cotul; brațul stâng = oglindit față de x = 300
+  const RA = {
+    v1: { t: [342.6, 234], k: [374.6, 178.6] },
+    v2: { t: [365.5, 263], k: [410.8, 218] },
+    v3: { t: [350.7, 288], k: [410.8, 266] }
+  };
+  const mirA = (a) => ({ t: [600 - a.t[0], a.t[1]], k: [600 - a.k[0], a.k[1]] });
+  const bsLatMid = (r, l) => bkSeat({ aR: r.t, kR: r.k, aL: l.t, kL: l.k, polar: 1 });
+
   const POSES = {
     /* ===== Faza 1 ===== */
     flat: supine({}),
@@ -275,8 +284,12 @@
     pressLift2: seated({ armL: arm([340, 225], -1, [304, 172]), armR: arm([335, 227], -1, [301, 172]) }),
     pressLift3: seated({ armL: arm([338.5, 255.5], -1, [349.5, 192.5]), armR: arm([334, 258], -1, [345, 195]) }),
     pressNape: seated({ armL: arm([281, 279], -1), armR: arm([284, 283], -1) }),
-    bsLatL: bkSeat({ aL: [277, 272], sL: 1 }),
-    bsLatR: bkSeat({ aR: [323, 272], sR: -1 }),
+    bsLatL: bkSeat({ aL: [277, 272], sL: 1, polar: 1 }),
+    bsLatR: bkSeat({ aR: [323, 272], sR: -1, polar: 1 }),
+    // urcarea mâinii spre lateralul capului (vedere din spate): cotul rămâne în afară, antebrațul urcă; celălalt braț coboară invers
+    bsLatV1: bsLatMid(RA.v1, mirA(RA.v3)),
+    bsLatV2: bsLatMid(RA.v2, mirA(RA.v2)),
+    bsLatV3: bsLatMid(RA.v3, mirA(RA.v1)),
     tuckFwd: seated({ headDx: 24, neckAng: -6, armL: arm([344, 262], -1) }),
     tuckBack: seated({ headDx: -8, neckAng: 4, armL: arm([314, 262], -1) }),
     seatedUpT: seated({ view: 'seatedTall' }),
@@ -558,8 +571,21 @@
     r.aR = polarMix(A.R, a.aR, B.R, b.aR, R.R, k, 1);
     return r;
   }
+  // vederea din spate: pozele marcate „polar" pot da cotul explicit (kL / kR). Dacă doar una dintre două poze are cot dat,
+  // celălalt se calculează prin IK, apoi totul se amestecă liniar (poziții de cot și de mână), ca antebrațul să nu se plieze nenatural
+  function blendBack(a, b, k) {
+    const norm = (p) => {
+      const q = Object.assign({}, p), T = bkT(p.hy, p.lean);
+      [['aL', 'sL', 'kL', T(-45, 130)], ['aR', 'sR', 'kR', T(45, 130)]].forEach(([t, sk, kk, sh]) => {
+        if (!q[kk]) { const r = ik(sh, q[t], L.uarm, L.farm, q[sk]); q[kk] = r.mid; q[t] = r.end; }
+      });
+      return q;
+    };
+    return lerpPose(norm(a), norm(b), k);
+  }
   const blend = (a, b, k) => {
     const fa = family(a.view), fb = family(b.view);
+    if (fa === 'back' && fb === 'back' && a.polar && b.polar) return blendBack(a, b, k);
     if (fa === 'side' && fb === 'side') return blendSide(a, b, k);
     if (fa === 'topSeat' && fb === 'topSeat') return blendTopSeat(a, b, k);
     return lerpPose(a, b, k);
@@ -906,8 +932,8 @@
       b.head.setAttribute('stroke', hl.has('head') ? AMBER : 'none');
       b.head.setAttribute('stroke-width', '4');
 
-      const arm = (segs, hand, root, tgt, s, active) => {
-        const q = ik(root, tgt, L.uarm, L.farm, s);
+      const arm = (segs, hand, root, tgt, s, active, kk) => {
+        const q = kk ? { mid: kk, end: tgt } : ik(root, tgt, L.uarm, L.farm, s);
         setLine(segs[0], root, q.mid);
         setLine(segs[1], q.mid, q.end);
         const c = active ? AMBER : '#dbe5ee';
@@ -915,8 +941,8 @@
         hand.setAttribute('cx', X(q.end[0])); hand.setAttribute('cy', Y(q.end[1])); hand.setAttribute('fill', c);
         return q.end;
       };
-      const eL = arm(b.armL, b.handL, shL, p.aL, p.sL, hl.has('armL'));
-      const eR = arm(b.armR, b.handR, shR, p.aR, p.sR, hl.has('armR'));
+      const eL = arm(b.armL, b.handL, shL, p.aL, p.sL, hl.has('armL'), p.kL);
+      const eR = arm(b.armR, b.handR, shR, p.aR, p.sR, hl.has('armR'), p.kR);
       if (p.stick > 0.5) {
         const vx = eR[0] - eL[0], vy = eR[1] - eL[1], vl = Math.hypot(vx, vy) || 1;
         setLine(b.stick, [eL[0] - (vx / vl) * 28, eL[1] - (vy / vl) * 28], [eR[0] + (vx / vl) * 28, eR[1] + (vy / vl) * 28]);

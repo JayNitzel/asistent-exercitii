@@ -84,13 +84,13 @@ window.PROGRAMS.push({
       "id": "c5",
       "title": "Bărbia trasă înapoi",
       "sheet": "Din șezut pe scaun, se aduce capul înainte, fără a mișca umerii, apoi apăsând ușor pe bărbie, se trage înapoi și se menține poziția 5 secunde.",
-      "plain": "Așezat pe scaun, adu capul înainte fără să miști umerii, apoi apasă ușor cu degetul pe bărbie și trage capul înapoi. Ține 5 secunde.",
-      "intro": "Stai pe scaun. Adu capul înainte, fără să miști umerii. Apoi apasă ușor pe bărbie și trage capul înapoi. Ține cinci secunde.",
+      "plain": "Așezat pe scaun, adu capul înainte fără să miști umerii, apoi apasă ușor cu degetul pe bărbie și împinge capul înapoi. Ține 5 secunde.",
+      "intro": "Stai pe scaun. Adu capul înainte, fără să miști umerii. Apoi apasă ușor pe bărbie și împinge capul înapoi. Ține cinci secunde.",
       "view": "seated",
       "start": "seatedUp",
       "steps": [
         { "cue": "Adu capul înainte, fără să miști umerii.", "label": "Capul înainte, umerii fixi", "pose": "tuckFwd", "move": 2.5, "hl": ["head"] },
-        { "cue": "Apasă ușor pe bărbie și trage capul înapoi. Ține cinci secunde.", "label": "Trage capul înapoi", "pose": "tuckBack", "via": ["tuckLift1", "tuckLift2", "tuckLift3"], "move": 3, "hold": 5, "hl": ["head", "armL"] },
+        { "cue": "Apasă ușor pe bărbie și împinge capul înapoi. Ține cinci secunde.", "label": "Împinge capul înapoi", "pose": "tuckBack", "via": ["tuckLift1", "tuckLift2", "tuckLift3"], "move": 3, "hold": 5, "hl": ["head", "armL"] },
         { "cue": "Relaxează.", "label": "Relaxează", "pose": "seatedUp", "via": ["tuckRel1", "tuckRel2", "tuckRel3"], "move": 2.5, "hl": [] }
       ]
     },

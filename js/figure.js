@@ -269,6 +269,8 @@
     tsTwistR: tsPose(62, 34, 'front'),
     tsStart: tsPose(0, 0, 'front'),
     pressFore: seated({ armL: arm([322, 284], -1), armR: arm([318, 288], -1) }),
+    pressLift: seated({ armL: arm([376, 213], -1), armR: arm([372, 217], -1) }),
+    pressTop: seated({ armL: arm([305, 330], -1), armR: arm([301, 334], -1) }),
     pressNape: seated({ armL: arm([281, 279], -1), armR: arm([284, 283], -1) }),
     bsLatL: bkSeat({ aL: [277, 272], sL: 1 }),
     bsLatR: bkSeat({ aR: [323, 272], sR: -1 }),
@@ -748,22 +750,36 @@
       this.draw();
     },
     setHl(list) { this.hl = new Set(list || []); this.draw(); },
-    tween(name, sec) {
+    // via (opțional): poză intermediară din aceeași familie de vedere; mișcarea trece prin ea (jumătate din durată),
+    // ca mâinile să urce natural (ex. din poală spre frunte) în loc să se plieze pe drumul direct
+    tween(name, sec, via) {
       return new Promise((res) => {
         if (this.anim) this.anim.res();
         const to = POSES[name];
         if (to.view !== this.cur.view) this.svg.setAttribute('viewBox', VIEWS[to.view]);
+        const sameFam = family(to.view) === family(this.cur.view);
         // alt tip de vedere: poza se schimbă direct (nu se pot interpola), dar pasul își păstrează durata
-        if (family(to.view) !== family(this.cur.view)) { this.cur = lerpPose(to, to, 0); this.draw(); }
+        if (!sameFam) { this.cur = lerpPose(to, to, 0); this.draw(); }
         if (!sec) { this.cur = lerpPose(to, to, 0); this.draw(); return res(); }
-        this.anim = { from: this.cur, to, t0: this.now(), dur: sec * 1000, res };
+        const v = sameFam && via && POSES[via] && POSES[via].view === to.view ? POSES[via] : null;
+        this.anim = v
+          ? { from: this.cur, to: v, t0: this.now(), dur: sec * 500, res, queue: [{ to, dur: sec * 500 }] }
+          : { from: this.cur, to, t0: this.now(), dur: sec * 1000, res, queue: [] };
       });
     },
     update() {
       const a = this.anim;
       if (!a) return;
       const k = (this.now() - a.t0) / a.dur;
-      if (k >= 1) { this.cur = lerpPose(a.to, a.to, 0); this.anim = null; this.draw(); a.res(); return; }
+      if (k >= 1) {
+        this.cur = lerpPose(a.to, a.to, 0);
+        if (a.queue && a.queue.length) {
+          const nx = a.queue.shift();
+          this.anim = { from: this.cur, to: nx.to, t0: this.now(), dur: nx.dur, res: a.res, queue: a.queue };
+        } else { this.anim = null; a.res(); }
+        this.draw();
+        return;
+      }
       this.cur = blend(a.from, a.to, ease(Math.max(0, k)));
       this.draw();
     },

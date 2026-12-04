@@ -70,12 +70,12 @@ window.PROGRAMS.push({
       "title": "Apăsări cu palmele",
       "sheet": "Din șezut pe scaun, se împreunează palmele pe frunte și se apasă cu fruntea în palme timp de 5 secunde; se duc apoi palmele la ceafă și se apasă cu ceafa în palme (5 secunde), apoi se duc pe partea laterală a capului și se apasă cu capul în palme timp de 5 secunde pe fiecare parte.",
       "plain": "Așezat pe scaun: palmele pe frunte, apasă cu fruntea în palme 5 secunde; palmele la ceafă, apasă cu ceafa în palme 5 secunde; apoi palma pe lateralul capului, apasă cu capul în palmă 5 secunde, pe fiecare parte. Capul nu se mișcă. Pentru părțile laterale, vederea e din spate: stânga ta este stânga ecranului.",
-      "intro": "Stai pe scaun. Pune palmele pe frunte și apasă cu fruntea în palme, cinci secunde. Apoi palmele la ceafă și apasă cu ceafa în palme, cinci secunde. Apoi palma pe lateralul capului, și apasă cu capul în palmă, cinci secunde pe fiecare parte.",
+      "intro": "Stai pe scaun. Pune palmele pe frunte și apasă cu fruntea în palmă, cinci secunde. Apoi palmele la ceafă și apasă cu ceafa în palmă, cinci secunde. Apoi palma pe lateralul capului, și apasă cu capul în palmă, cinci secunde pe fiecare parte.",
       "view": "seated",
       "start": "seatedUp",
       "steps": [
-        { "cue": "Palmele pe frunte. Apasă cu fruntea în palme. Ține cinci secunde.", "label": "Fruntea în palme", "pose": "pressFore", "move": 2.5, "hold": 5, "hl": ["armL", "armR", "head"] },
-        { "cue": "Palmele la ceafă. Apasă cu ceafa în palme. Ține cinci secunde.", "label": "Ceafa în palme", "pose": "pressNape", "move": 2.5, "hold": 5, "hl": ["armL", "armR", "head"] },
+        { "cue": "Palmele pe frunte. Apasă cu fruntea în palmă. Ține cinci secunde.", "label": "Fruntea în palme", "pose": "pressFore", "via": "pressLift", "move": 2.5, "hold": 5, "hl": ["armL", "armR", "head"] },
+        { "cue": "Palmele la ceafă. Apasă cu ceafa în palmă. Ține cinci secunde.", "label": "Ceafa în palme", "pose": "pressNape", "via": "pressTop", "move": 2.5, "hold": 5, "hl": ["armL", "armR", "head"] },
         { "cue": "Palma stângă pe partea stângă a capului. Apasă cu capul în palmă. Ține cinci secunde.", "label": "Capul spre stânga, în palmă", "pose": "bsLatL", "move": 3, "hold": 5, "hl": ["armL", "head"] },
         { "cue": "Palma dreaptă pe partea dreaptă a capului. Apasă cu capul în palmă. Ține cinci secunde.", "label": "Capul spre dreapta, în palmă", "pose": "bsLatR", "move": 3, "hold": 5, "hl": ["armR", "head"] }
       ]

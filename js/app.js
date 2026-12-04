@@ -336,7 +336,7 @@
     setCue(st.label || st.cue);
     setTimer('', '');
     Figure.setHl(st.hl || []);
-    const mv = Figure.tween(st.pose, st.move || 2);
+    const mv = Figure.tween(st.pose, st.move || 2, st.via);
     const sp = st.quiet ? Promise.resolve() : say(st.cue); // pașii „quiet" nu repetă indicația vocală
     await Promise.all([cancelable(mv), sp]);
     if (st.hold) {
@@ -370,7 +370,7 @@
           if (stopped()) return;
           setCue(st.label || st.cue);
           Figure.setHl(st.hl || []);
-          await Figure.tween(st.pose, Math.min(st.move || 2, 2.2));
+          await Figure.tween(st.pose, Math.min(st.move || 2, 2.2), st.via);
           if (stopped()) return;
           await sleep(st.hold ? 1200 : 250);
         }

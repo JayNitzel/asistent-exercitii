@@ -155,13 +155,13 @@ window.PROGRAMS.push({
       "id": "f3e9",
       "title": "Coloana în sus și în jos",
       "sheet": "Din 4 labe se curbează coloana în jos și în sus.",
-      "plain": "Din patru labe, curbează coloana în sus, ca o pisică, apoi curbează-o în jos. Mișcare lentă, cu respirație calmă.",
-      "intro": "Din patru labe, curbează coloana în sus, ca o pisică, apoi curbează-o în jos. Mișcă-te încet și respiră calm.",
+      "plain": "Din patru labe, curbează coloana în sus, ca o pisică, și ține 3 secunde, apoi curbează-o în jos și ține 3 secunde. Mișcare lentă, cu respirație calmă.",
+      "intro": "Din patru labe, curbează coloana în sus, ca o pisică, și ține trei secunde, apoi curbează-o în jos și ține trei secunde. Mișcă-te încet și respiră calm.",
       "view": "quad",
       "start": "quad",
       "steps": [
-        { "cue": "Curbează coloana în sus.", "label": "Coloana curbată în sus", "pose": "cat", "move": 3, "hl": ["back"] },
-        { "cue": "Curbează coloana în jos.", "label": "Coloana curbată în jos", "pose": "cow", "move": 3, "hl": ["back"] }
+        { "cue": "Curbează coloana în sus. Ține trei secunde.", "label": "Coloana curbată în sus", "pose": "cat", "move": 3, "hold": 3, "hl": ["back"] },
+        { "cue": "Curbează coloana în jos. Ține trei secunde.", "label": "Coloana curbată în jos", "pose": "cow", "move": 3, "hold": 3, "hl": ["back"] }
       ]
     },
     {

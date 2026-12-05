@@ -853,6 +853,14 @@
   });
   Object.assign(POSES, frLevSet);
   Object.assign(POSES, frScSet);
+  // „igiena articulară": bărbia spre piept, apoi capul se rotește în sus spre o parte (săgeata în arc arată drumul)
+  {
+    const U = POSES.frUpW, hy = (o) => Object.assign({}, U, o);
+    POSES.frHyDown = hy({ hd: 6, nd: 10, ht: 0, hn: 0, ar: 0 });
+    POSES.frHyR = hy({ ht: -24, hd: -1, hn: -0.75, nd: -8, ar: -1 });
+    POSES.frHyL = hy({ ht: 24, hd: -1, hn: 0.75, nd: -8, ar: 1 });
+    POSES.frUpW = Object.assign({}, U, { ar: 0 });
+  }
 
   /* Orientarea anatomică a încheieturilor în vederile laterale: cotul se îndoaie cu antebrațul spre „înainte" (față de privirea
    * figurii), genunchiul cu gamba spre „înapoi". Altfel cotul/genunchiul apare îndoit în sens invers (hiperextensie).
@@ -1061,6 +1069,8 @@
         nose: mk('circle', { r: 4.5 }, b),
         armA: [line(13, b), line(11, b)], armB: [line(13, b), line(11, b)],
         handA: mk('circle', { r: 7 }, b), handB: mk('circle', { r: 7 }, b),
+        arc: mk('path', { fill: 'none', stroke: '#37d4c4', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-dasharray': '2 6' }, b),
+        arcHead: mk('path', { fill: '#37d4c4' }, b),
         face: mk('ellipse', { fill: '#bccad6' }, b), nl: mk('line', { 'stroke-linecap': 'round', stroke: '#8396a9' }, b),
         earA: mk('ellipse', { rx: 3.5, ry: 6, fill: '#bccad6' }, b), earB: mk('ellipse', { rx: 3.5, ry: 6, fill: '#bccad6' }, b)
       };
@@ -1323,6 +1333,22 @@
         });
       }
       ['face', 'nl', 'earA', 'earB'].forEach((n) => f.A.g.parentNode.appendChild(f[n]));
+      // săgeată în arc în jurul capului (p.ar: −1 = spre stânga ecranului, +1 = spre dreapta; |ar| = vizibilitatea): arată drumul rotirii
+      const ar = p.ar || 0;
+      f.arc.style.display = f.arcHead.style.display = Math.abs(ar) > 0.02 ? '' : 'none';
+      if (Math.abs(ar) > 0.02) {
+        const c0 = [300, 112 + 130 + 30], r0 = 38, sg = ar < 0 ? -1 : 1;
+        const pt = (a) => [c0[0] + r0 * Math.cos(rad(a)), c0[1] + r0 * Math.sin(rad(a))];
+        // de la bărbie (jos) pe lângă cap spre partea rotirii, până sus-lateral
+        const a0 = -80, a1 = sg < 0 ? -215 : 35, pts = [];
+        for (let i = 0; i <= 24; i++) pts.push(pt(a0 + (a1 - a0) * i / 24));
+        f.arc.setAttribute('d', 'M' + pts.map((q) => X(q[0]) + ',' + Y(q[1])).join(' L'));
+        const e = pts[24], q = pts[22], dx = e[0] - q[0], dy = e[1] - q[1], dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl;
+        const tip = [e[0] + ux * 9, e[1] + uy * 9], l1 = [e[0] - uy * 6, e[1] + ux * 6], l2 = [e[0] + uy * 6, e[1] - ux * 6];
+        f.arcHead.setAttribute('d', `M${X(tip[0])},${Y(tip[1])} L${X(l1[0])},${Y(l1[1])} L${X(l2[0])},${Y(l2[1])} Z`);
+        f.arc.setAttribute('opacity', Math.abs(ar).toFixed(2)); f.arcHead.setAttribute('opacity', Math.abs(ar).toFixed(2));
+      }
+      ['arc', 'arcHead'].forEach((n) => f.A.g.parentNode.appendChild(f[n]));
       const arm = (segs, hand, root, tgt, s, active, elb) => {
         const q = elb ? { mid: elb, end: tgt } : ik(root, tgt, L.uarm, L.farm, s);
         setLine(segs[0], root, q.mid); setLine(segs[1], q.mid, q.end);

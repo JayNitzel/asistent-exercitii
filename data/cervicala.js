@@ -111,17 +111,17 @@ window.PROGRAMS.push({
       "id": "cv5",
       "title": "Igienă articulară cervicală",
       "sheet": "Rolul acestui exercițiu este de accelerare metabolică locală și reducere a senzației de tensiune la nivelul cefei. Din poziția așezat, se va poziționa bărbia spre piept și se va realiza o rotație în sus spre dreapta, respectiv stânga, respectând spațiul de mișcare ce nu produce durere. (1 serie x 10 repetări)",
-      "plain": "Așezat, adu bărbia spre piept, apoi rotește capul în sus, spre dreapta, și la fel spre stânga. Mișcă-te doar cât nu doare. 10 repetări.",
+      "plain": "Așezat, adu bărbia spre piept, apoi rotește capul în sus, spre dreapta, și la fel spre stânga. Mișcă-te doar cât nu doare. 10 repetări. Vederea e din față: stânga ecranului este dreapta ta.",
       "intro": "Stai pe scaun. Adu bărbia spre piept, apoi rotește capul în sus, spre dreapta, și la fel spre stânga. Mișcă-te doar cât nu produce durere. Zece repetări.",
-      "view": "seated",
-      "start": "seatedUp",
+      "view": "frontSeatWide",
+      "start": "frUpW",
       "reps": 10,
       "sets": 1,
       "steps": [
-        { "cue": "Bărbia spre piept.", "label": "Bărbia spre piept", "pose": "neckFlex", "move": 3, "hl": ["head"] },
-        { "cue": "Rotește capul în sus, spre dreapta, fără durere.", "label": "Capul în sus, spre dreapta", "pose": "bsTiltR", "move": 3.5, "hl": ["head"] },
-        { "cue": "Bărbia din nou spre piept.", "label": "Bărbia spre piept", "pose": "neckFlex", "move": 3, "hl": ["head"] },
-        { "cue": "Rotește capul în sus, spre stânga, fără durere.", "label": "Capul în sus, spre stânga", "pose": "bsTiltL", "move": 3.5, "hl": ["head"] }
+        { "cue": "Bărbia spre piept.", "label": "Bărbia spre piept", "pose": "frHyDown", "move": 3, "hl": ["head"] },
+        { "cue": "Rotește capul în sus, spre dreapta, fără durere.", "label": "Capul în sus, spre dreapta", "pose": "frHyR", "move": 3.5, "hl": ["head"] },
+        { "cue": "Bărbia din nou spre piept.", "label": "Bărbia spre piept", "pose": "frHyDown", "move": 3, "hl": ["head"] },
+        { "cue": "Rotește capul în sus, spre stânga, fără durere.", "label": "Capul în sus, spre stânga", "pose": "frHyL", "move": 3.5, "hl": ["head"] }
       ]
     }
   ]

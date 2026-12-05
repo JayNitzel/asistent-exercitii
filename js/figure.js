@@ -1335,7 +1335,13 @@
       const fr = rad(p.footRot);
 
       const drawLeg = (obj, spec, side, active) => {
-        const r = solve(hip, spec, L.thigh, L.shin);
+        let r = solve(hip, spec, L.thigh, L.shin);
+        // genunchiul nu coboară sub podea (ex. șezut pe călcâie: genunchiul de pe podea se desena pe jumătate sub ea): se ridică la grosimea coapsei
+        if (!spec.k && r.mid[1] < 9 && Math.abs(hip[1] - 12.5) < L.thigh) {
+          const dy = hip[1] - 12.5, kx = hip[0] + (r.mid[0] >= hip[0] ? 1 : -1) * Math.sqrt(L.thigh * L.thigh - dy * dy);
+          const knee = [kx, 12.5], ex = r.end[0] - kx, ey = r.end[1] - 12.5, el = Math.hypot(ex, ey) || 1;
+          r = { mid: knee, end: [kx + (ex / el) * L.shin, 12.5 + (ey / el) * L.shin] };
+        }
         const sx = r.end[0] - r.mid[0], sy = r.end[1] - r.mid[1], sl = Math.hypot(sx, sy) || 1;
         const ux = sx / sl, uy = sy / sl;
         const fx = ux * Math.cos(fr) - uy * Math.sin(fr), fy = ux * Math.sin(fr) + uy * Math.cos(fr);

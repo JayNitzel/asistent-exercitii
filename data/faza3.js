@@ -123,14 +123,14 @@ window.PROGRAMS.push({
       "id": "f3e7",
       "title": "Un braț întins în față",
       "sheet": "Din 4 labe se ridică câte un braț întins în față.",
-      "plain": "Din patru labe, ridică un braț întins în față, apoi coboară-l. La fel cu celălalt braț.",
-      "intro": "Din patru labe, ridică un braț întins în față, apoi coboară-l. Apoi fă la fel cu celălalt braț.",
+      "plain": "Din patru labe, ridică un braț întins în față și ține 5 secunde, apoi coboară-l. La fel cu celălalt braț.",
+      "intro": "Din patru labe, ridică un braț întins în față și ține cinci secunde, apoi coboară-l. Apoi fă la fel cu celălalt braț.",
       "view": "quad",
       "start": "quad",
       "steps": [
-        { "cue": "Ridică brațul stâng întins în față.", "label": "Brațul stâng în față", "pose": "bdArmL", "move": 3, "hl": ["armL"] },
+        { "cue": "Ridică brațul stâng întins în față. Ține cinci secunde.", "label": "Brațul stâng în față", "pose": "bdArmL", "move": 3, "hold": 5, "hl": ["armL"] },
         { "cue": "Coboară.", "label": "Coboară", "pose": "quad", "move": 3, "hl": ["armL"] },
-        { "cue": "Ridică brațul drept întins în față.", "label": "Brațul drept în față", "pose": "bdArmR", "move": 3, "hl": ["armR"] },
+        { "cue": "Ridică brațul drept întins în față. Ține cinci secunde.", "label": "Brațul drept în față", "pose": "bdArmR", "move": 3, "hold": 5, "hl": ["armR"] },
         { "cue": "Coboară.", "label": "Coboară", "pose": "quad", "move": 3, "hl": ["armR"] }
       ]
     },

@@ -373,13 +373,18 @@
       // „... ține zece secunde. Și! 1, 2, 3 ..." – un semnal scurt înainte de numărătoare
       await say(GO);
       const long = st.hold > 15; // ținerile lungi: se rostește doar din 5 în 5 secunde, cifrele apar pe ecran în fiecare secundă
-      for (let k = 1; k <= st.hold; k++) {
-        await gate();
-        setTimer(k, st.hold);
-        if (!long) Voice.speak(W[k]);
-        else if (k % 5 === 0 && NUM5[k]) Voice.speak(NUM5[k]);
-        await sleep(1000);
-      }
+      // st.cycle: în timpul numărătorii figura continuă mișcarea ciclic prin pozele din listă (ex. pedalatul de la „Bicicleta în aer")
+      let cycling = !!st.cycle;
+      if (st.cycle) (async () => { for (let i = 0; cycling; i++) await Figure.tween(st.cycle[i % st.cycle.length], st.cycleSec || 1.5); })().catch(() => {});
+      try {
+        for (let k = 1; k <= st.hold; k++) {
+          await gate();
+          setTimer(k, st.hold);
+          if (!long) Voice.speak(W[k]);
+          else if (k % 5 === 0 && NUM5[k]) Voice.speak(NUM5[k]);
+          await sleep(1000);
+        }
+      } finally { cycling = false; }
       setTimer('', '');
     }
     if (st.pause) { // pauză cu numărătoare inversă pe ecran, fără voce (ex. „relaxează 30 de secunde")
@@ -402,6 +407,7 @@
           Figure.setHl(st.hl || []);
           await Figure.tween(st.pose, Math.min(st.move || 2, 2.2), st.via);
           if (stopped()) return;
+          if (st.cycle) for (const c of st.cycle.concat(st.cycle)) { if (stopped()) return; await Figure.tween(c, Math.min(st.cycleSec || 1.5, 1.2)); }
           await sleep(st.hold ? 1200 : 250);
         }
       }

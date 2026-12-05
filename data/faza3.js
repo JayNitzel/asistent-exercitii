@@ -70,10 +70,7 @@ window.PROGRAMS.push({
       "view": "supineTall",
       "start": "flatTall",
       "steps": [
-        { "cue": "Ridică picioarele și pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeA", "move": 1.5, "hl": [] },
-        { "cue": "Pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeB", "move": 1.5, "hl": [], "quiet": true },
-        { "cue": "Pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeA", "move": 1.5, "hl": [], "quiet": true },
-        { "cue": "Pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeB", "move": 1.5, "hl": [], "quiet": true },
+        { "cue": "Ridică picioarele și pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeA", "move": 1.5, "hold": 6, "cycle": ["bikeB", "bikeA"], "cycleSec": 1.5, "hl": [] },
         { "cue": "Coboară picioarele.", "label": "Coboară picioarele", "pose": "flatTall", "move": 2, "hl": [] }
       ]
     },

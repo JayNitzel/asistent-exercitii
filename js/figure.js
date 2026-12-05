@@ -51,6 +51,7 @@
     backSeatTall: '120 -150 360 420',
     backTall: '90 -270 420 540',
     frontSeat: '190 -48 220 318',
+    frontSeatWide: '120 -100 360 370',
     lyTop: '60 20 480 200'
   };
   const family = (v) => {
@@ -756,6 +757,43 @@
     view: 'frontSeat', lean: 0, hy: 112, top: 'B',
     kA: [268, 88], aA: [266, 14], kB: [332, 88], aB: [334, 14], hA: [272, 112], hB: [328, 112]
   }, o);
+  // exercițiul „ridicătorul omoplatului", din față (ecranul = oglindă: stânga ecranului = dreapta persoanei). Brațul care ține capul
+  // urcă în arc (cot dat explicit, ca să nu sară), apoi capul se rotește și coboară; cealaltă palmă stă sub șezut.
+  const frLevSet = (() => {
+    const SA = [254, 242], SB = [346, 242], N = 6, HEAD = L.head;
+    const ang = (c, q) => Math.atan2(q[1] - c[1], q[0] - c[0]);
+    const unw = (a0, a1) => { let d = a1 - a0; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return a0 + d; };
+    const mir = (q) => [600 - q[0], q[1]];
+    const seatB = [336, 100], seatA = [264, 100];
+    const rest = ik(SB, seatB, L.uarm, L.farm, 1);
+    const sideHand = (tilt, dn) => [300 + 30 * Math.sin(rad(tilt)) + HEAD + 6, 112 + 130 + 30 * Math.cos(rad(tilt)) - dn - 2];
+    const end1 = ik(SB, sideHand(0, 0), L.uarm, L.farm, -1);
+    const te0 = ang(SB, rest.mid), te1 = unw(te0, ang(SB, end1.mid));
+    const tf0 = ang(rest.mid, rest.end), tf1 = unw(tf0, ang(end1.mid, end1.end));
+    const chain = (u) => {
+      const te = te0 + (te1 - te0) * u, tf = tf0 + (tf1 - tf0) * u;
+      const e = [SB[0] + L.uarm * Math.cos(te), SB[1] + L.uarm * Math.sin(te)];
+      return { k: e, t: [e[0] + L.farm * Math.cos(tf), e[1] + L.farm * Math.sin(tf)] };
+    };
+    const seatArm = ik(SA, seatA, L.uarm, L.farm, -1);
+    // poza pentru partea R (capul spre dreapta persoanei = stânga ecranului); L = oglindită
+    const poseR = (arm, head) => ({ view: 'frontSeatWide', hA: seatA, eA: seatArm.mid, hB: arm.t, eB: arm.k, sB: -1, ht: head.ht, hd: head.hd, hn: head.hn, nd: head.nd });
+    const mirror = (o) => Object.assign({}, o, { hA: mir(o.hB), eA: mir(o.eB), hB: mir(o.hA), eB: mir(o.eA), sA: 1, sB: -1, ht: -o.ht, hn: -o.hn });
+    const out = {};
+    const nHead = (u) => ({ ht: 0, hd: 0, hn: -0.55 * Math.max(0, (u - 0.45) / 0.55), nd: 0 });
+    for (let j = 0; j <= N; j++) {
+      const u = j / N, o = poseR(chain(u), nHead(u));
+      out['frLevRc' + j] = fr(o); out['frLevLc' + j] = fr(mirror(o));
+    }
+    const h2 = { ht: -18, hd: 8, hn: -0.55, nd: 6 };
+    const e2 = ik(SB, sideHand(h2.ht, h2.hd), L.uarm, L.farm, -1);
+    const o2 = poseR({ t: e2.end, k: e2.mid }, h2);
+    out.frLevR2 = fr(o2); out.frLevL2 = fr(mirror(o2));
+    const rb = ik(SA, seatA, L.uarm, L.farm, -1), rb2 = ik(SB, seatB, L.uarm, L.farm, 1);
+    out.frUpW = fr({ view: 'frontSeatWide', hA: seatA, eA: rb.mid, hB: seatB, eB: rb2.mid, ht: 0, hd: 0, hn: 0, nd: 0 });
+    out.frLevR1 = out.frLevRc6; out.frLevL1 = out.frLevLc6;
+    return out;
+  })();
   const frCrossA = { kA: [232, 100], aA: [326, 112], kB: [332, 88], aB: [334, 14], hA: [232, 100], hB: [326, 112], top: 'A' };
   const frCrossB = { kB: [368, 100], aB: [274, 112], kA: [268, 88], aA: [266, 14], hB: [368, 100], hA: [274, 112], top: 'B' };
   Object.assign(POSES, {
@@ -777,6 +815,7 @@
     frCrossB: fr(Object.assign({ lean: 10 }, frCrossB)),
     frCrossBendB: fr(Object.assign({ lean: 42 }, frCrossB))
   });
+  Object.assign(POSES, frLevSet);
 
   /* Orientarea anatomică a încheieturilor în vederile laterale: cotul se îndoaie cu antebrațul spre „înainte" (față de privirea
    * figurii), genunchiul cu gamba spre „înapoi". Altfel cotul/genunchiul apare îndoit în sens invers (hiperextensie).
@@ -984,7 +1023,9 @@
         head: mk('circle', { r: L.head }, b),
         nose: mk('circle', { r: 4.5 }, b),
         armA: [line(13, b), line(11, b)], armB: [line(13, b), line(11, b)],
-        handA: mk('circle', { r: 7 }, b), handB: mk('circle', { r: 7 }, b)
+        handA: mk('circle', { r: 7 }, b), handB: mk('circle', { r: 7 }, b),
+        face: mk('ellipse', { fill: '#bccad6' }, b), nl: mk('line', { 'stroke-linecap': 'round', stroke: '#8396a9' }, b),
+        earA: mk('ellipse', { rx: 3.5, ry: 6, fill: '#bccad6' }, b), earB: mk('ellipse', { rx: 3.5, ry: 6, fill: '#bccad6' }, b)
       };
     },
 
@@ -1051,7 +1092,7 @@
       this.topG.style.display = fam === 'top' ? '' : 'none';
       this.tsG.style.display = fam === 'topSeat' ? '' : 'none';
       this.backG.style.display = fam === 'back' ? '' : 'none';
-      if (this.viewTag) this.viewTag.style.display = fam === 'back' ? 'block' : 'none';
+      if (this.viewTag) this.viewTag.style.display = fam === 'back' || fam === 'front' ? 'block' : 'none';
       this.frontG.style.display = fam === 'front' ? '' : 'none';
       this.lyTopG.style.display = fam === 'lyTop' ? '' : 'none';
       this.lieG.style.display = fam === 'lie' ? '' : 'none';
@@ -1211,25 +1252,50 @@
       const tcol = hl.has('back') ? AMBER : '#aebdca';
       f.torso.setAttribute('d', `M278,${Y(p.hy)} L${X(shA[0])},${Y(shA[1])} L${X(shB[0])},${Y(shB[1])} L322,${Y(p.hy)} Z`);
       f.torso.setAttribute('fill', tcol); f.torso.setAttribute('stroke', tcol);
-      const hc = [300, shy + 30 - 14 * sn];
+      // capul (opțional): ht = înclinare spre dreapta ecranului (grade), hd = cât coboară capul, hn = rotirea nasului (−1…1, spre stânga ecranului negativ), nd = nasul mai jos (bărbia în jos)
+      const ht = rad(p.ht || 0);
+      const hc = [300 + 30 * Math.sin(ht), shy + 30 * Math.cos(ht) - 14 * sn - (p.hd || 0)];
       setLine(f.neck, [300, shy], hc);
       f.neck.setAttribute('stroke', hl.has('head') ? AMBER : '#aebdca');
       f.head.setAttribute('r', (L.head * (1 + 0.3 * sn)).toFixed(1));
       f.head.setAttribute('cx', X(hc[0])); f.head.setAttribute('cy', Y(hc[1]));
       f.head.setAttribute('fill', '#cfd9e2');
       f.head.setAttribute('stroke', hl.has('head') ? AMBER : 'none'); f.head.setAttribute('stroke-width', '4');
-      f.nose.setAttribute('cx', X(300)); f.nose.setAttribute('cy', Y(hc[1] - 5)); f.nose.setAttribute('fill', '#dbe5ee');
+      f.nose.setAttribute('cx', X(hc[0] + (p.hn || 0) * L.head * 0.85)); f.nose.setAttribute('cy', Y(hc[1] - 5 - (p.nd || 0))); f.nose.setAttribute('fill', '#dbe5ee');
       f.nose.setAttribute('stroke', '#7d8fa1'); f.nose.setAttribute('stroke-width', '1.5');
-      const arm = (segs, hand, root, tgt, s, active) => {
-        const q = ik(root, tgt, L.uarm, L.farm, s);
+      // stil de față (încercare): 'dot' = nas rotund, 'oval' = oval al feței, 'line' = linia nasului, 'ear' = urechi + linia nasului
+      const st = this.faceStyle || 'oval', R = L.head, hn = p.hn || 0, nd = p.nd || 0, th = Math.asin(Math.max(-1, Math.min(1, hn))) ;
+      f.nose.style.display = st === 'dot' ? '' : 'none';
+      f.face.style.display = st === 'oval' ? '' : 'none';
+      f.nl.style.display = st === 'line' || st === 'ear' ? '' : 'none';
+      f.earA.style.display = f.earB.style.display = st === 'ear' ? '' : 'none';
+      if (st === 'oval') {
+        f.face.setAttribute('cx', X(hc[0] + hn * R * 0.55)); f.face.setAttribute('cy', Y(hc[1] - 2 - nd * 0.35));
+        f.face.setAttribute('rx', (R * 0.64 * (1 - 0.3 * Math.abs(hn))).toFixed(1)); f.face.setAttribute('ry', (R * 0.8).toFixed(1));
+      }
+      if (st === 'line' || st === 'ear') {
+        const x = hc[0] + hn * R * 0.8, y0 = hc[1] + 1 - nd, y1 = hc[1] - 8 - nd;
+        f.nl.setAttribute('x1', X(x)); f.nl.setAttribute('x2', X(x + hn * 2)); f.nl.setAttribute('y1', Y(y0)); f.nl.setAttribute('y2', Y(y1));
+        f.nl.setAttribute('stroke-width', st === 'line' ? '3.2' : '2.6');
+      }
+      if (st === 'ear') {
+        [[f.earA, th + Math.PI / 2], [f.earB, th - Math.PI / 2]].forEach(([e, ang]) => {
+          const vis = Math.cos(ang) > 0.08 || true, x = hc[0] + R * Math.sin(ang);
+          e.style.display = Math.cos(ang) > 0.05 ? '' : 'none';
+          e.setAttribute('cx', X(x)); e.setAttribute('cy', Y(hc[1] - 1 - nd * 0.3));
+        });
+      }
+      ['face', 'nl', 'earA', 'earB'].forEach((n) => f.A.g.parentNode.appendChild(f[n]));
+      const arm = (segs, hand, root, tgt, s, active, elb) => {
+        const q = elb ? { mid: elb, end: tgt } : ik(root, tgt, L.uarm, L.farm, s);
         setLine(segs[0], root, q.mid); setLine(segs[1], q.mid, q.end);
         const c = active ? AMBER : '#dbe5ee';
         segs.forEach((e) => { e.setAttribute('stroke', c); f.A.g.parentNode.appendChild(e); });
         hand.setAttribute('cx', X(q.end[0])); hand.setAttribute('cy', Y(q.end[1])); hand.setAttribute('fill', c);
         f.A.g.parentNode.appendChild(hand);
       };
-      arm(f.armA, f.handA, shA, p.hA, -1, hl.has('armL'));
-      arm(f.armB, f.handB, shB, p.hB, 1, hl.has('armR'));
+      arm(f.armA, f.handA, shA, p.hA, p.sA || -1, hl.has('armL'), p.eA);
+      arm(f.armB, f.handB, shB, p.hB, p.sB || 1, hl.has('armR'), p.eB);
     },
 
     drawBack(p) {

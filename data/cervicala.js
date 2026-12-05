@@ -63,23 +63,23 @@ window.PROGRAMS.push({
       "id": "cv3",
       "title": "Întindere pentru mușchii ridicători ai omoplatului",
       "sheet": "Rolul acestui exercițiu este de a combate durerea de cap și de ceafă. Din poziția așezat, palma dreaptă se poziționează sub șezut, iar palma stângă se așază în partea laterală stângă a capului. Se începe rotația capului spre dreapta, până la jumătatea cursei disponibile, pe parcursul unei inspirații. Apoi se duce bărbia spre claviculă, continuând mișcarea cu ajutorul tracțiunii realizate de palma stângă. Se păstrează poziția de întindere pentru 5 secunde, dând aerul afară. (1 serie x 5 repetări pe partea dreaptă, 1 serie x 5 repetări pe partea stângă; 5 secunde / repetare)",
-      "plain": "Așezat, o palmă sub șezut, cealaltă pe partea laterală a capului. Rotește capul până la jumătate (inspiră), apoi adu bărbia spre claviculă, ajutat de palmă. Ține 5 secunde și expiră. 5 repetări pe fiecare parte. Vederea e de sus: stânga ta este stânga ecranului.",
+      "plain": "Așezat, o palmă sub șezut, cealaltă pe partea laterală a capului. Rotește capul până la jumătate (inspiră), apoi adu bărbia spre claviculă, ajutat de palmă. Ține 5 secunde și expiră. 5 repetări pe fiecare parte. Vederea e din față: stânga ecranului este dreapta ta.",
       "intro": "Stai pe scaun, cu o palmă sub șezut și cealaltă pe lateralul capului. Rotește capul spre partea palmei de sub șezut, inspirând. Apoi adu bărbia spre claviculă, trăgând ușor cu palma. Ține cinci secunde, expirând. Cinci repetări pe fiecare parte.",
-      "view": "topSeat",
-      "start": "tsFront",
+      "view": "frontSeatWide",
+      "start": "frUpW",
       "reps": 5,
       "sets": 1,
       "sides": ["Partea dreaptă.", "Partea stângă."],
       "variants": [
         [
-          { "cue": "Palma dreaptă sub șezut, palma stângă pe lateralul capului. Rotește capul spre dreapta, inspirând.", "label": "Rotește capul spre dreapta", "pose": "tsLevR1", "move": 3, "hl": ["head"] },
-          { "cue": "Adu bărbia spre claviculă, trăgând ușor cu palma stângă. Ține cinci secunde, expirând.", "label": "Bărbia spre claviculă", "pose": "tsLevR2", "move": 3, "hold": 5, "hl": ["head", "armL"] },
-          { "cue": "Revino.", "label": "Revino", "pose": "tsFront", "move": 2.5, "hl": [] }
+          { "cue": "Palma dreaptă sub șezut, palma stângă pe lateralul capului. Rotește capul spre dreapta, inspirând.", "label": "Rotește capul spre dreapta", "pose": "frLevR1", "via": ["frLevRc1", "frLevRc2", "frLevRc3", "frLevRc4", "frLevRc5"], "move": 4, "hl": ["head", "armL"] },
+          { "cue": "Adu bărbia spre claviculă, trăgând ușor cu palma stângă. Ține cinci secunde, expirând.", "label": "Bărbia spre claviculă", "pose": "frLevR2", "move": 3, "hold": 5, "hl": ["head", "armR"] },
+          { "cue": "Revino.", "label": "Revino", "pose": "frUpW", "via": ["frLevRc5", "frLevRc4", "frLevRc3", "frLevRc2", "frLevRc1"], "move": 3, "hl": [] }
         ],
         [
-          { "cue": "Palma stângă sub șezut, palma dreaptă pe lateralul capului. Rotește capul spre stânga, inspirând.", "label": "Rotește capul spre stânga", "pose": "tsLevL1", "move": 3, "hl": ["head"] },
-          { "cue": "Adu bărbia spre claviculă, trăgând ușor cu palma dreaptă. Ține cinci secunde, expirând.", "label": "Bărbia spre claviculă", "pose": "tsLevL2", "move": 3, "hold": 5, "hl": ["head", "armR"] },
-          { "cue": "Revino.", "label": "Revino", "pose": "tsFront", "move": 2.5, "hl": [] }
+          { "cue": "Palma stângă sub șezut, palma dreaptă pe lateralul capului. Rotește capul spre stânga, inspirând.", "label": "Rotește capul spre stânga", "pose": "frLevL1", "via": ["frLevLc1", "frLevLc2", "frLevLc3", "frLevLc4", "frLevLc5"], "move": 4, "hl": ["head", "armR"] },
+          { "cue": "Adu bărbia spre claviculă, trăgând ușor cu palma dreaptă. Ține cinci secunde, expirând.", "label": "Bărbia spre claviculă", "pose": "frLevL2", "move": 3, "hold": 5, "hl": ["head", "armL"] },
+          { "cue": "Revino.", "label": "Revino", "pose": "frUpW", "via": ["frLevLc5", "frLevLc4", "frLevLc3", "frLevLc2", "frLevLc1"], "move": 3, "hl": [] }
         ]
       ]
     },

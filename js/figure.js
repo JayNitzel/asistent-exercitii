@@ -400,8 +400,6 @@
     stickPull: standing({ stick: 1, armL: arm([340, 336], -1, [294, 338]), armR: arm([336, 340], -1, [290, 341]) }),
 
     /* ===== Coloana cervicală (fișă) ===== */
-    bsTrapR: bkSeat({ tilt: 28, aR: [324, 292], sR: -1, aL: [250, 110], sL: -1 }),
-    bsTrapL: bkSeat({ tilt: -28, aL: [276, 292], sL: 1, aR: [350, 110], sR: 1 }),
     tuckStart: seated({ armL: arm([326, 262], -1) }),
     tsLevR1: tsHands(0, 40, [272, 130], [322, 100]),
     tsLevR2: tsHands(0, 58, [274, 132], [322, 100]),
@@ -610,6 +608,27 @@
     POSES['qaR' + a] = quad({ view: 'quadTall', armR: arm(quadArmAt(a), 1) });
   });
   POSES.quadT = quad({ view: 'quadTall' });
+
+  /* Stretching pentru trapez (din spate): brațul care trage capul coboară în arc, în afara corpului:
+   * cotul coboară de la ~52° (sus, în afară) la ~-78° (jos), iar antebrațul se rotește de la „spre cap" la „în jos" (cot dat explicit). */
+  {
+    const SR = [345, 242], pol = (c, d, r) => [c[0] + r * Math.cos(rad(d)), c[1] + r * Math.sin(rad(d))];
+    const armAt = (te, tf) => { const e = pol(SR, te, L.uarm); return { k: e, t: pol(e, tf, L.farm) }; };
+    const mirP = (a) => ({ k: [600 - a.k[0], a.k[1]], t: [600 - a.t[0], a.t[1]] });
+    const T0 = armAt(52, 184.5), T1 = armAt(-78, 254), N = 6;
+    const rest = { R: [342, 112], L: [258, 112] }, restK = { R: T1.k, L: mirP(T1).k };
+    const mk = (j, side) => {
+      const k = j / N, a = armAt(52 + (-78 - 52) * k, 184.5 + (254 - 184.5) * k), m = mirP(a);
+      const tilt = 28 * (1 - k), lerp = (u, v) => [u[0] + (v[0] - u[0]) * k, u[1] + (v[1] - u[1]) * k];
+      const o = side === 'R'
+        ? { aR: a.t, kR: a.k, sR: -1, aL: lerp([250, 110], rest.L), sL: -1, tilt }
+        : { aL: m.t, kL: m.k, sL: 1, aR: lerp([350, 110], rest.R), sR: 1, tilt: -tilt };
+      return bkSeat(Object.assign({ polar: 1, view: 'backSeatWide' }, o));
+    };
+    POSES.bsTrapR = mk(0, 'R'); POSES.bsTrapL = mk(0, 'L');
+    for (let j = 1; j < N; j++) { POSES['bsTrapR' + j] = mk(j, 'R'); POSES['bsTrapL' + j] = mk(j, 'L'); }
+    POSES.bsUpP = bkSeat({ polar: 1, view: 'backSeatWide', aR: rest.R, kR: restK.R, sR: 1, aL: rest.L, kL: restK.L, sL: -1 });
+  }
 
   function ik(root, target, l1, l2, s) {
     const dx = target[0] - root[0], dy = target[1] - root[1];

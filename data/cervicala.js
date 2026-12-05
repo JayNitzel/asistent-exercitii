@@ -28,19 +28,19 @@ window.PROGRAMS.push({
       "sheet": "Rolul acestui exercițiu este de a combate durerea resimțită la nivelul umerilor și cefei. Din poziția așezat pe scaun, se împinge spre sol cu mâna stângă întinsă pe lângă corp. Capul se înclină spre dreapta, iar cu palma dreaptă se va tracționa ușor capul spre umărul drept. Se păstrează această tensiune pentru 5 secunde, dând aerul afară. (1 serie x 5 repetări pe partea dreaptă, 1 serie x 5 repetări pe partea stângă; 5 secunde / repetare)",
       "plain": "Așezat pe scaun, împinge spre podea cu mâna întinsă pe lângă corp. Înclină capul spre partea opusă și trage-l ușor cu palma. Ține 5 secunde și expiră. 5 repetări pe o parte, apoi 5 pe cealaltă. Vederea e din spate: stânga ta este stânga ecranului.",
       "intro": "Stai pe scaun. Împinge spre podea cu o mână întinsă pe lângă corp. Înclină capul spre partea opusă și trage-l ușor cu palma, spre umăr. Ține cinci secunde, expirând. Cinci repetări pe o parte, apoi cinci pe cealaltă.",
-      "view": "backSeat",
-      "start": "bsUp",
+      "view": "backSeatWide",
+      "start": "bsUpP",
       "reps": 5,
       "sets": 1,
       "sides": ["Partea dreaptă.", "Partea stângă."],
       "variants": [
         [
-          { "cue": "Împinge spre podea cu mâna stângă. Înclină capul spre dreapta și trage-l ușor cu palma dreaptă. Ține cinci secunde, expirând.", "label": "Capul spre dreapta, mâna trage", "pose": "bsTrapR", "move": 3, "hold": 5, "hl": ["head", "armR"] },
-          { "cue": "Revino.", "label": "Revino", "pose": "bsUp", "move": 2.5, "hl": [] }
+          { "cue": "Împinge spre podea cu mâna stângă. Înclină capul spre dreapta și trage-l ușor cu palma dreaptă. Ține cinci secunde, expirând.", "label": "Capul spre dreapta, mâna trage", "pose": "bsTrapR", "via": ["bsTrapR5", "bsTrapR4", "bsTrapR3", "bsTrapR2", "bsTrapR1"], "move": 3, "hold": 5, "hl": ["head", "armR"] },
+          { "cue": "Revino.", "label": "Revino", "pose": "bsUpP", "via": ["bsTrapR1", "bsTrapR2", "bsTrapR3", "bsTrapR4", "bsTrapR5"], "move": 2.5, "hl": [] }
         ],
         [
-          { "cue": "Împinge spre podea cu mâna dreaptă. Înclină capul spre stânga și trage-l ușor cu palma stângă. Ține cinci secunde, expirând.", "label": "Capul spre stânga, mâna trage", "pose": "bsTrapL", "move": 3, "hold": 5, "hl": ["head", "armL"] },
-          { "cue": "Revino.", "label": "Revino", "pose": "bsUp", "move": 2.5, "hl": [] }
+          { "cue": "Împinge spre podea cu mâna dreaptă. Înclină capul spre stânga și trage-l ușor cu palma stângă. Ține cinci secunde, expirând.", "label": "Capul spre stânga, mâna trage", "pose": "bsTrapL", "via": ["bsTrapL5", "bsTrapL4", "bsTrapL3", "bsTrapL2", "bsTrapL1"], "move": 3, "hold": 5, "hl": ["head", "armL"] },
+          { "cue": "Revino.", "label": "Revino", "pose": "bsUpP", "via": ["bsTrapL1", "bsTrapL2", "bsTrapL3", "bsTrapL4", "bsTrapL5"], "move": 2.5, "hl": [] }
         ]
       ]
     },

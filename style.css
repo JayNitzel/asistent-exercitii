@@ -68,7 +68,7 @@ details.card summary { font-size: 18px; font-weight: 600; cursor: pointer; }
 .icon svg { display: block; margin: auto; }
 .icon[hidden] { display: none; }
 .icon { width: 48px; height: 48px; border-radius: 14px; border: 0; background: var(--card2); color: var(--text); font-size: 20px; }
-.stage { background: #111c29; border-radius: 18px; padding: 8px; min-height: 26vh;
+.stage { position: relative; background: #111c29; border-radius: 18px; padding: 8px; min-height: 26vh;
   display: flex; align-items: center; justify-content: center; }
 .stage svg { display: block; width: 100%; height: auto; max-height: 36vh; }
 .stages { display: flex; flex-direction: column; gap: 8px; }
@@ -146,3 +146,6 @@ details.grp .cnt { margin-left: auto; font-weight: 600; text-transform: none; le
 h3.sec { color: var(--mute); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; margin: 22px 4px 10px; }
 #progBody .exlist { margin-top: 0; }
 details.grp .cnt { white-space: nowrap; flex: none; }
+.viewtag { position: absolute; left: 12px; top: 10px; display: none; font-size: 12px; font-weight: 700; color: #9db0c3;
+  background: rgba(13,21,32,.7); border-radius: 8px; padding: 4px 8px; line-height: 1.25; pointer-events: none; }
+.viewtag small { display: block; font-weight: 400; font-size: 11px; color: #7f93a8; }

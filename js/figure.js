@@ -797,6 +797,13 @@
       this.anim = null;
       this.hl = new Set();
       svg.innerHTML = '';
+      // etichetă „vedere din spate" (apare doar la pozele văzute din spate)
+      if (svg.parentNode) {
+        const tag = (this.viewTag = document.createElement('div'));
+        tag.className = 'viewtag';
+        tag.innerHTML = 'Vedere din spate<small>stânga ta = stânga ecranului</small>';
+        svg.parentNode.appendChild(tag);
+      }
       const g = (cls, parent) => mk('g', { class: cls }, parent || svg);
 
       const bg = (this.bg = g('bg'));
@@ -1043,6 +1050,7 @@
       this.topG.style.display = fam === 'top' ? '' : 'none';
       this.tsG.style.display = fam === 'topSeat' ? '' : 'none';
       this.backG.style.display = fam === 'back' ? '' : 'none';
+      if (this.viewTag) this.viewTag.style.display = fam === 'back' ? 'block' : 'none';
       this.frontG.style.display = fam === 'front' ? '' : 'none';
       this.lyTopG.style.display = fam === 'lyTop' ? '' : 'none';
       this.lieG.style.display = fam === 'lie' ? '' : 'none';

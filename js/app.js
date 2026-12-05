@@ -95,7 +95,16 @@
     const poll = () => { if (done) return; if (run.sig) return rej(run.sig); setTimeout(poll, 40); };
     poll();
   });
-  const say = async (text) => { await gate(); return cancelable(Voice.speak(text)); };
+  // dacă Pauza oprește vocea în mijlocul frazei, fraza se reia de la început la „Continuă” (altfel fluxul ar sări mai departe)
+  let pauseCount = 0;
+  const say = async (text) => {
+    for (;;) {
+      await gate();
+      const pc = pauseCount;
+      await cancelable(Voice.speak(text));
+      if (pc === pauseCount) return;
+    }
+  };
   const signal = (type) => { run.sig = new Sig(type); Voice.cancel(); if (introSkip) introSkip(); };
 
   /* ---------- UI ---------- */
@@ -357,7 +366,7 @@
   });
 
   /* ---------- pauză ---------- */
-  function pause() { Clock.pause(); Voice.cancel(); setPauseBtn(true); }
+  function pause() { pauseCount++; Clock.pause(); Voice.cancel(); setPauseBtn(true); }
   function resume() { Clock.resume(); setPauseBtn(false); }
 
   /* ---------- derularea exercițiilor ---------- */

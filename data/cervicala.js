@@ -6,7 +6,7 @@ window.PROGRAMS.push({
   "id": "cervicala",
   "title": "Coloana cervicală",
   "group": "Exerciții pe segmente ale coloanei (fișe)",
-  "subtitle": "Stretching și mobilizări pentru gât și umeri",
+  "subtitle": "Întindere și mobilizări pentru gât și umeri",
   "note": "Repetările, seriile și timpii sunt cele din fișă.",
   "defaults": { "reps": 5, "rest": 10, "perDay": 2 },
   "phrases": {
@@ -24,7 +24,7 @@ window.PROGRAMS.push({
   "exercises": [
     {
       "id": "cv1",
-      "title": "Stretching pentru trapez",
+      "title": "Întindere pentru trapez",
       "sheet": "Rolul acestui exercițiu este de a combate durerea resimțită la nivelul umerilor și cefei. Din poziția așezat pe scaun, se împinge spre sol cu mâna stângă întinsă pe lângă corp. Capul se înclină spre dreapta, iar cu palma dreaptă se va tracționa ușor capul spre umărul drept. Se păstrează această tensiune pentru 5 secunde, dând aerul afară. (1 serie x 5 repetări pe partea dreaptă, 1 serie x 5 repetări pe partea stângă; 5 secunde / repetare)",
       "plain": "Așezat pe scaun, împinge spre podea cu mâna întinsă pe lângă corp. Înclină capul spre partea opusă și trage-l ușor cu palma. Ține 5 secunde și expiră. 5 repetări pe o parte, apoi 5 pe cealaltă. Vederea e din spate: stânga ta este stânga ecranului.",
       "intro": "Stai pe scaun. Împinge spre podea cu o mână întinsă pe lângă corp. Înclină capul spre partea opusă și trage-l ușor cu palma, spre umăr. Ține cinci secunde, expirând. Cinci repetări pe o parte, apoi cinci pe cealaltă.",
@@ -61,7 +61,7 @@ window.PROGRAMS.push({
     },
     {
       "id": "cv3",
-      "title": "Stretching pentru mușchii ridicători ai omoplatului",
+      "title": "Întindere pentru mușchii ridicători ai omoplatului",
       "sheet": "Rolul acestui exercițiu este de a combate durerea de cap și de ceafă. Din poziția așezat, palma dreaptă se poziționează sub șezut, iar palma stângă se așază în partea laterală stângă a capului. Se începe rotația capului spre dreapta, până la jumătatea cursei disponibile, pe parcursul unei inspirații. Apoi se duce bărbia spre claviculă, continuând mișcarea cu ajutorul tracțiunii realizate de palma stângă. Se păstrează poziția de întindere pentru 5 secunde, dând aerul afară. (1 serie x 5 repetări pe partea dreaptă, 1 serie x 5 repetări pe partea stângă; 5 secunde / repetare)",
       "plain": "Așezat, o palmă sub șezut, cealaltă pe partea laterală a capului. Rotește capul până la jumătate (inspiră), apoi adu bărbia spre claviculă, ajutat de palmă. Ține 5 secunde și expiră. 5 repetări pe fiecare parte. Vederea e de sus: stânga ta este stânga ecranului.",
       "intro": "Stai pe scaun, cu o palmă sub șezut și cealaltă pe lateralul capului. Rotește capul spre partea palmei de sub șezut, inspirând. Apoi adu bărbia spre claviculă, trăgând ușor cu palma. Ține cinci secunde, expirând. Cinci repetări pe fiecare parte.",
@@ -85,8 +85,8 @@ window.PROGRAMS.push({
     },
     {
       "id": "cv4",
-      "title": "Stretching pentru mușchii scaleni",
-      "sheet": "Rolul acestui exercițiu este de a combate a posturii de cap și gât anteriorizate, produsă de orele petrecute în fața calculatorului. Din poziția așezat cu spatele drept, se pune mâna dreaptă pe bărbie. Se realizează o coborâre a bărbiei spre clavicula stângă, pe durata unei inspirații, iar apoi se ridică capul în diagonală, împingând bărbia cu ajutorul palmei, în finalul mișcării. Se păstrează poziția de stretching pentru 5 secunde, dând aerul afară. (2 serii x 5 repetări pe partea dreaptă, 2 serii x 5 repetări pe partea stângă; 5 secunde / repetare)",
+      "title": "Întindere pentru mușchii scaleni",
+      "sheet": "Rolul acestui exercițiu este de a combate a posturii de cap și gât anteriorizate, produsă de orele petrecute în fața calculatorului. Din poziția așezat cu spatele drept, se pune mâna dreaptă pe bărbie. Se realizează o coborâre a bărbiei spre clavicula stângă, pe durata unei inspirații, iar apoi se ridică capul în diagonală, împingând bărbia cu ajutorul palmei, în finalul mișcării. Se păstrează poziția de întindere pentru 5 secunde, dând aerul afară. (2 serii x 5 repetări pe partea dreaptă, 2 serii x 5 repetări pe partea stângă; 5 secunde / repetare)",
       "plain": "Așezat cu spatele drept, pune mâna pe bărbie. Coboară bărbia spre claviculă de partea opusă, inspirând, apoi ridică capul în diagonală, împingând bărbia cu palma. Ține 5 secunde și expiră. 2 serii de 5 repetări pe fiecare parte.",
       "intro": "Stai pe scaun, cu spatele drept, cu mâna pe bărbie. Coboară bărbia spre claviculă de partea opusă, inspirând. Apoi ridică capul în diagonală, împingând bărbia cu palma. Ține cinci secunde, expirând. Două serii de cinci repetări pe fiecare parte.",
       "view": "seated",

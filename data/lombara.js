@@ -5,7 +5,7 @@ window.PROGRAMS.push({
   "id": "lombara",
   "title": "Coloana lombară",
   "group": "Exerciții pe segmente ale coloanei (fișe)",
-  "subtitle": "Stretching și mobilizări pentru zona lombară",
+  "subtitle": "Întindere și mobilizări pentru zona lombară",
   "note": "Repetările, seriile și timpii sunt cele din fișă.",
   "defaults": { "reps": 5, "rest": 10, "perDay": 2 },
   "phrases": {
@@ -23,7 +23,7 @@ window.PROGRAMS.push({
   "exercises": [
     {
       "id": "lb1",
-      "title": "Stretching pentru mușchii flexori ai coapsei",
+      "title": "Întindere pentru mușchii flexori ai coapsei",
       "sheet": "Rolul acestui exercițiu este de a reduce durerile lombare. Din menținerea corpului în poziție verticală, se va realiza o fandare spre înainte pe piciorul stâng, cu vârfurile picioarelor paralele. Din această poziție, urmează 3 faze: a. brațul drept se ridică până la 180 de grade și începe procesul de inspirație; b. trunchiul se înclină spre partea stângă, în timp ce începe procesul de expirație; c. se realizează o rotație moderată și se păstrează această poziție 5 secunde, dând aerul afară. (2 serii x 5 repetări pe partea dreaptă, 2 serii x 5 repetări pe partea stângă; 5 secunde / repetare)",
       "plain": "În picioare, fă o fandare înainte cu un picior. Ridică brațul de partea piciorului din spate deasupra capului (inspiră), înclină trunchiul spre partea piciorului din față (expiră) și rotește-l moderat. Ține 5 secunde. Vederea e din lateral, deci înclinarea laterală nu se vede.",
       "intro": "Stai în picioare. Fă o fandare înainte cu piciorul stâng, cu vârfurile picioarelor paralele. Ridică brațul drept deasupra capului, inspirând. Înclină trunchiul spre stânga, expirând, cu o rotație moderată. Ține cinci secunde. Două serii de cinci repetări pe fiecare parte.",
@@ -49,7 +49,7 @@ window.PROGRAMS.push({
     },
     {
       "id": "lb2",
-      "title": "Stretching pentru mușchii fesieri",
+      "title": "Întindere pentru mușchii fesieri",
       "sheet": "Rolul acestui exercițiu este de a relaxa musculatura fesierilor și de a reduce durerile lombare. Din poziția așezat, se prinde glezna dreaptă cu mâna stângă și se așază peste genunchiul stâng, cu palma dreaptă peste genunchiul drept. Din această poziție, se va efectua o aplecare a trunchiului înainte, păstrând coloana lombară dreaptă. Se păstrează poziția de tensiune maximă pentru 5 secunde. (2 serii x 5 repetări pe partea dreaptă, 2 serii x 5 repetări pe partea stângă; 5 secunde / repetare)",
       "plain": "Așezat, prinde glezna unui picior și așaz-o peste genunchiul opus. Apleacă trunchiul înainte, cu coloana lombară dreaptă, până simți întinderea în fese. Ține 5 secunde. Apoi cealaltă parte. Vederea e din față: stânga ecranului este dreapta ta.",
       "intro": "Stai pe scaun. Prinde glezna dreaptă cu mâna stângă și așaz-o peste genunchiul stâng, cu palma dreaptă pe genunchiul drept. Apleacă trunchiul înainte, cu coloana lombară dreaptă. Ține cinci secunde. Două serii de cinci repetări pe fiecare parte.",

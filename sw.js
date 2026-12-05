@@ -26,7 +26,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req)
+    // revalidare la fiecare cerere (fără memoria cache a browserului, care ține fișierele ~10 minute pe GitHub Pages); clipurile audio folosesc cache-ul normal
+    fetch(/\.mp3$/.test(new URL(req.url).pathname) ? req : new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }))
       .then((res) => {
         if (res.status === 200) { const copy = res.clone(); caches.open(/\.mp3$/.test(new URL(req.url).pathname) ? AUDIO : CACHE).then((c) => c.put(req, copy)); }
         return res;

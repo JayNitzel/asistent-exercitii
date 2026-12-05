@@ -596,6 +596,12 @@
         await caches.delete(k);
       }
     } catch (e) { /* ignorat */ }
+    // memoria cache a browserului (GitHub Pages cere păstrarea fișierelor ~10 minute): reîncarcă toate fișierele aplicației direct de pe server
+    try {
+      const urls = new Set([location.pathname, 'manifest.webmanifest', 'audio/manifest.js']);
+      document.querySelectorAll('script[src], link[rel="stylesheet"][href]').forEach((e) => urls.add(e.getAttribute('src') || e.getAttribute('href')));
+      await Promise.all([...urls].map((u) => fetch(u, { cache: 'reload' }).catch(() => null)));
+    } catch (e) { /* ignorat */ }
     const u = new URL(location.href);
     u.searchParams.set('r', String(Date.now()));
     location.replace(u.toString());

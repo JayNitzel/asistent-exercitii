@@ -1348,7 +1348,9 @@
         return r.end;
       };
       const drawArm =(obj, spec, side, active, hand) => {
-        const r = solve(sh, spec, L.uarm, L.farm);
+        // mâna nu coboară sub podea (la tranziții, ex. din patru labe în șezut pe călcâie, arcul mâinii trecea prin podea): țintă cel puțin la raza mâinii
+        const sp = !spec.k && spec.t[1] < 7.5 ? Object.assign({}, spec, { t: [spec.t[0], 7.5] }) : spec;
+        const r = solve(sh, sp, L.uarm, L.farm);
         setLine(obj.segs[0], sh, r.mid);
         setLine(obj.segs[1], r.mid, r.end);
         const c = col(side, active);

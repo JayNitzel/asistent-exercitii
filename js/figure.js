@@ -1338,10 +1338,22 @@
         // glezna, genunchiul și laba nu coboară sub podea (restricții continue, fără salturi): glezna ≥ 9, genunchiul ≥ 12,5 (grosimea coapsei), laba ≥ 7
         const sp = !spec.k && spec.t[1] < 9 ? Object.assign({}, spec, { t: [spec.t[0], 9] }) : spec;
         let r = solve(hip, sp, L.thigh, L.shin);
+        // genunchiul se ridică la nivelul podelei (aceeași parte a liniei șold–gleznă); ponderea w crește lin cu adâncimea intrării în podea și cu înclinarea coapsei,
+        // ca să nu sară dintr-o parte în alta când coapsa e aproape verticală și intrarea e mică (patru labe)
         if (!spec.k && r.mid[1] < 12.5 && Math.abs(hip[1] - 12.5) < L.thigh) {
-          const dy = hip[1] - 12.5, kx = hip[0] + (r.mid[0] >= hip[0] ? 1 : -1) * Math.sqrt(L.thigh * L.thigh - dy * dy);
-          const knee = [kx, 12.5], ex = r.end[0] - kx, ey = r.end[1] - 12.5, el = Math.hypot(ex, ey) || 1;
-          r = { mid: knee, end: [kx + (ex / el) * L.shin, 12.5 + (ey / el) * L.shin] };
+          const dxk0 = r.mid[0] - hip[0], dy = hip[1] - 12.5, dxk = Math.sqrt(L.thigh * L.thigh - dy * dy);
+          const smooth = (x) => { const q = Math.min(1, Math.max(0, x)); return q * q * (3 - 2 * q); };
+          const w = Math.max(smooth((Math.abs(dxk0) - 15) / 20), smooth((12.5 - r.mid[1] - 3) / 10));
+          if (w > 0) {
+            const cr = (kx0) => (r.end[0] - hip[0]) * (12.5 - hip[1]) - (r.end[1] - hip[1]) * (kx0 - hip[0]);
+            const side0 = (r.end[0] - hip[0]) * (r.mid[1] - hip[1]) - (r.end[1] - hip[1]) * (r.mid[0] - hip[0]);
+            const cR = cr(hip[0] + dxk), cL = cr(hip[0] - dxk);
+            const kx1 = Math.sign(cR) !== Math.sign(cL) ? (Math.sign(cR) === Math.sign(side0) ? hip[0] + dxk : hip[0] - dxk)
+              : (Math.abs(r.mid[0] - (hip[0] + dxk)) <= Math.abs(r.mid[0] - (hip[0] - dxk)) ? hip[0] + dxk : hip[0] - dxk);
+            const knee = [r.mid[0] + (kx1 - r.mid[0]) * w, r.mid[1] + (12.5 - r.mid[1]) * w];
+            const ex = r.end[0] - knee[0], ey = r.end[1] - knee[1], el = Math.hypot(ex, ey) || 1;
+            r = { mid: knee, end: [knee[0] + (ex / el) * L.shin, knee[1] + (ey / el) * L.shin] };
+          }
         }
         const sx = r.end[0] - r.mid[0], sy = r.end[1] - r.mid[1], sl = Math.hypot(sx, sy) || 1;
         const ux = sx / sl, uy = sy / sl;

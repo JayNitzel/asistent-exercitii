@@ -129,6 +129,7 @@
     const dual = !!(ex.view2 && ex.poses2);
     if (dual) {
       if (!Figure2) { Figure2 = Object.create(Figure); Figure2.mirror = null; Figure2.init($('fig2'), () => Clock.now()); }
+      Figure2.hlSwap = !!ex.hlSwap2;
       Figure.mirror = { fig: Figure2, map: ex.poses2 };
     } else Figure.mirror = null;
     $('stage2').hidden = !dual;

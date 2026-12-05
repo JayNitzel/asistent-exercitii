@@ -23,6 +23,8 @@
   const legS = (t, s, k) => ({ t, s, k: k || null });
   const leg = (t) => legS(t, 1);
   const arm = (t, s, k) => ({ t, s, k: k || null });
+  // laba cu direcția dată (grade față de orizontală), cu pondere w: la fandare călcâiul din spate se ridică, vârful rămâne pe podea
+  const legTo = (t, ang, w) => Object.assign(leg(t), { toeW: w === undefined ? 1 : w, toeAng: ang });
   const armRaw = (t, s) => ({ t, s, k: null, raw: true }); // partea cotului păstrată ca în poză (nu se normalizează anatomic)
   const rad = (d) => (d * Math.PI) / 180;
 
@@ -50,6 +52,7 @@
     backSeatWide: '100 -48 400 318',
     backSeatTall: '120 -150 360 420',
     backTall: '90 -270 420 540',
+    backUpper: '110 -175 380 320',
     frontSeat: '190 -48 220 318',
     frontSeatWide: '120 -100 360 370',
     lyTop: '60 20 480 200'
@@ -105,8 +108,8 @@
     armL: arm([434, 147], 1), armR: arm([430, 151], 1)
   });
   const lungeBase = (o) => standing(Object.assign({
-    view: 'lunge', hip: [300, 140], legL: leg([152, 12]), legR: leg([390, 9]),
-    armL: arm([304, 140], 1), armR: arm([300, 140], 1)
+    view: 'lunge', hip: [375, 140], legL: legTo([300, 30], -75), legR: leg([470, 9]),
+    armL: arm([379, 140], 1), armR: arm([375, 140], 1)
   }, o));
 
   /* ---------- poze de sus (culcat pe spate) ---------- */
@@ -425,12 +428,29 @@
 
     /* ===== Coloana lombară (fișă) ===== */
     lStand: standing({ view: 'lunge' }),
+    // pasul înainte și coborârea verticală (ca în demonstrația de referință): laba din spate rămâne pe loc, piciorul din față face pasul,
+    // apoi șoldul coboară; mâinile pe șold. A = piciorul din față legR; B = legL
+    lgA1: lungeBase({ hip: [306, 205], legL: leg([300, 9]), legR: leg([318, 38]), armL: arm([310, 191], 1), armR: arm([306, 191], 1) }),
+    lgA2: lungeBase({ hip: [320, 200], legL: leg([300, 9]), legR: leg([392, 34]), armL: arm([324, 186], 1), armR: arm([320, 186], 1) }),
+    lgA3: lungeBase({ hip: [340, 192], legL: legTo([300, 14], -75, 0.3), legR: leg([460, 12]), armL: arm([344, 178], 1), armR: arm([340, 178], 1) }),
+    lgA4: lungeBase({ hip: [362, 168], legL: legTo([300, 22], -75, 0.7), legR: leg([468, 9]), armL: arm([366, 154], 1), armR: arm([362, 154], 1) }),
+    lgB1: lungeBase({ hip: [306, 205], legR: leg([300, 9]), legL: leg([318, 38]), armL: arm([310, 191], 1), armR: arm([306, 191], 1) }),
+    lgB2: lungeBase({ hip: [320, 200], legR: leg([300, 9]), legL: leg([392, 34]), armL: arm([324, 186], 1), armR: arm([320, 186], 1) }),
+    lgB3: lungeBase({ hip: [340, 192], legR: legTo([300, 14], -75, 0.3), legL: leg([460, 12]), armL: arm([344, 178], 1), armR: arm([340, 178], 1) }),
+    lgB4: lungeBase({ hip: [362, 168], legR: legTo([300, 22], -75, 0.7), legL: leg([468, 9]), armL: arm([366, 154], 1), armR: arm([362, 154], 1) }),
     lungeA: lungeBase({}),
-    lungeAUp: lungeBase({ armL: arm([306, 408], 1) }),
-    lungeAHold: lungeBase({ torso: 100, armL: arm([310, 408], 1) }),
-    lungeB: lungeBase({ legL: leg([390, 9]), legR: leg([148, 11]) }),
-    lungeBUp: lungeBase({ legL: leg([390, 9]), legR: leg([148, 11]), armR: arm([296, 408], 1) }),
-    lungeBHold: lungeBase({ legL: leg([390, 9]), legR: leg([148, 11]), torso: 100, armR: arm([290, 408], 1) }),
+    // brațul urcă înainte și apoi în sus (poze intermediare pentru ridicarea brațului)
+    lungeAU1: lungeBase({ armL: arm([491, 203], 1) }),
+    lungeAU2: lungeBase({ armL: arm([491, 337], 1) }),
+    lungeAU3: lungeBase({ armL: arm([440, 395], 1) }),
+    lungeBU1: lungeBase({ legL: leg([470, 9]), legR: legTo([300, 30], -75), armR: arm([481, 203], 1) }),
+    lungeBU2: lungeBase({ legL: leg([470, 9]), legR: legTo([300, 30], -75), armR: arm([481, 337], 1) }),
+    lungeBU3: lungeBase({ legL: leg([470, 9]), legR: legTo([300, 30], -75), armR: arm([430, 395], 1) }),
+    lungeAUp: lungeBase({ armL: arm([381, 408], 1) }),
+    lungeAHold: lungeBase({ armL: arm([385, 408], 1) }),
+    lungeB: lungeBase({ legL: leg([470, 9]), legR: legTo([300, 30], -75) }),
+    lungeBUp: lungeBase({ legL: leg([470, 9]), legR: legTo([300, 30], -75), armR: arm([371, 408], 1) }),
+    lungeBHold: lungeBase({ legL: leg([470, 9]), legR: legTo([300, 30], -75), armR: arm([365, 408], 1) }),
     crossA: seated({ torso: 75, legL: legS([398, 122], 1, [372, 140]), armL: arm([396, 126], 1), armR: arm([394, 112], 1) }),
     crossBend: seated({ torso: 45, legL: legS([398, 122], 1, [372, 140]), armL: arm([396, 126], 1), armR: arm([394, 112], 1) }),
     crossB: seated({ torso: 75, legR: legS([398, 122], 1, [372, 140]), armR: arm([396, 126], 1), armL: arm([394, 112], 1) }),
@@ -707,8 +727,8 @@
   // celălalt se calculează prin IK, apoi totul se amestecă liniar (poziții de cot și de mână), ca antebrațul să nu se plieze nenatural
   function blendBack(a, b, k) {
     const norm = (p) => {
-      const q = Object.assign({}, p), T = bkT(p.hy, p.lean);
-      [['aL', 'sL', 'kL', T(-45, 130)], ['aR', 'sR', 'kR', T(45, 130)]].forEach(([t, sk, kk, sh]) => {
+      const q = Object.assign({}, p), T = bkT(p.hy, p.lean), tw = Math.cos(rad(p.tw || 0)); // umerii ca la desenare (cu rotația trunchiului)
+      [['aL', 'sL', 'kL', T(-45 * tw, 130)], ['aR', 'sR', 'kR', T(45 * tw, 130)]].forEach(([t, sk, kk, sh]) => {
         if (!q[kk]) { const r = ik(sh, q[t], L.uarm, L.farm, q[sk]); q[kk] = r.mid; q[t] = r.end; }
       });
       return q;
@@ -731,7 +751,8 @@
     }
     if (a && typeof a === 'object') {
       const r = {};
-      for (const key in a) r[key] = lerpPose(a[key], b[key], k);
+      for (const key in a) r[key] = b[key] === undefined ? a[key] : lerpPose(a[key], b[key], k);
+      if (b && typeof b === 'object') for (const key in b) if (a[key] === undefined) r[key] = key === 'toeW' ? b[key] * k : b[key];
       return r;
     }
     return k < 0.5 ? a : b;
@@ -853,6 +874,40 @@
   });
   Object.assign(POSES, frLevSet);
   Object.assign(POSES, frScSet);
+  // fandarea (Coloana lombară ex. 1) văzută din spate, doar corpul de la șold în sus: înclinare laterală + rotație (săgeată)
+  {
+    const bkH = (hy, o) => bk(Object.assign({ view: 'backUpper', hy, tw: 40, aL: [258, hy - 13], aR: [342, hy - 13], polar: 1 }, o));
+    POSES.bkLS0 = bkH(209, {});
+    POSES.bkLS1 = bkH(205, {}); POSES.bkLS2 = bkH(200, {}); POSES.bkLS3 = bkH(192, {}); POSES.bkLS4 = bkH(168, {});
+    POSES.bkLSD = bkH(140, {});
+    const T = bkT(140, 0);
+    POSES.bkLSUpA = bkH(140, { aR: T(52, 258), sR: -1, aL: T(-60, 70), sL: -1 });
+    POSES.bkLSUpB = bkH(140, { aL: T(-52, 258), sL: 1, aR: T(60, 70), sR: 1 });
+    const hold = (lean, tw, ar, mir) => {
+      const t = bkT(140, lean);
+      return bkH(140, mir ? { lean, tw, ar, aL: t(-52, 258), sL: 1, aR: t(60, 70), sR: 1 } : { lean, tw, ar, aR: t(52, 258), sR: -1, aL: t(-60, 70), sL: -1 });
+    };
+    // brațul urcă în arc (cot dat explicit: pe la exterior), ca să nu se strângă la corp pe drum; 3 poze intermediare pe partea A (dreapta) și B (oglindit)
+    {
+      const tw = Math.cos(rad(40)), SR = T(45 * tw, 130), mirp = (q) => [600 - q[0], q[1]];
+      const restR = ik(SR, [342, 127], L.uarm, L.farm, 1), endR = ik(SR, T(52, 258), L.uarm, L.farm, -1);
+      const ang = (c, q) => Math.atan2(q[1] - c[1], q[0] - c[0]);
+      const te0 = ang(SR, restR.mid), te1 = ang(SR, endR.mid), tf0 = ang(restR.mid, restR.end);
+      let tf1 = ang(endR.mid, endR.end); while (tf1 < tf0) tf1 += 2 * Math.PI; // antebrațul se ridică pe la exterior
+      let te1u = te1; while (te1u < te0 - 1e-6) te1u += 2 * Math.PI;
+      const restL = ik(T(-45 * tw, 130), [258, 127], L.uarm, L.farm, -1), endL = ik(T(-45 * tw, 130), T(-60, 70), L.uarm, L.farm, -1);
+      [0.25, 0.5, 0.75].forEach((u, n) => {
+        const te = te0 + (te1u - te0) * u, tf = tf0 + (tf1 - tf0) * u;
+        const e = [SR[0] + L.uarm * Math.cos(te), SR[1] + L.uarm * Math.sin(te)], h = [e[0] + L.farm * Math.cos(tf), e[1] + L.farm * Math.sin(tf)];
+        const lk = [restL.mid[0] + (endL.mid[0] - restL.mid[0]) * u, restL.mid[1] + (endL.mid[1] - restL.mid[1]) * u];
+        const lh = [restL.end[0] + (endL.end[0] - restL.end[0]) * u, restL.end[1] + (endL.end[1] - restL.end[1]) * u];
+        POSES['bkLSUpAc' + (n + 1)] = bkH(140, { aR: h, kR: e, sR: -1, aL: lh, kL: lk, sL: -1 });
+        POSES['bkLSUpBc' + (n + 1)] = bkH(140, { aL: mirp(h), kL: mirp(e), sL: 1, aR: mirp(lh), kR: mirp(lk), sR: 1 });
+      });
+    }
+    POSES.bkLSHoldA = hold(-18, 40, 1, false);
+    POSES.bkLSHoldB = hold(18, 40, -1, true);
+  }
   // „igiena articulară": bărbia spre piept, apoi capul se rotește în sus spre o parte (săgeata în arc arată drumul)
   {
     const U = POSES.frUpW, hy = (o) => Object.assign({}, U, o);
@@ -1027,7 +1082,9 @@
         head: mk('circle', { r: L.head }, b),
         armL: [line(13), line(11)], armR: [line(13), line(11)],
         handL: mk('circle', { r: 7 }, b), handR: mk('circle', { r: 7 }, b),
-        stick: mk('line', { 'stroke-width': 7, 'stroke-linecap': 'round', stroke: '#37d4c4' }, b)
+        stick: mk('line', { 'stroke-width': 7, 'stroke-linecap': 'round', stroke: '#37d4c4' }, b),
+        arc: mk('path', { fill: 'none', stroke: '#37d4c4', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-dasharray': '2 6' }, b),
+        arcHead: mk('path', { fill: '#37d4c4' }, b)
       };
     },
 
@@ -1097,7 +1154,11 @@
       this.draw();
       if (this.mirror && this.mirror.map[name]) this.mirror.fig.set(this.mirror.map[name]);
     },
-    setHl(list) { this.hl = new Set(list || []); this.draw(); if (this.mirror) this.mirror.fig.setHl(list); },
+    // hlSwap: la a doua vedere (spate) brațele din listă sunt cele ale vederii laterale (armL = brațul drept al persoanei): se schimbă între ele
+    setHl(list) {
+      const l = this.hlSwap ? (list || []).map((n) => (n === 'armL' ? 'armR' : n === 'armR' ? 'armL' : n)) : list;
+      this.hl = new Set(l || []); this.draw(); if (this.mirror) this.mirror.fig.setHl(list);
+    },
     // via (opțional): poză intermediară din aceeași familie de vedere; mișcarea trece prin ea (jumătate din durată),
     // ca mâinile să urce natural (ex. din poală spre frunte) în loc să se plieze pe drumul direct
     tween(name, sec, via) {
@@ -1365,7 +1426,8 @@
       const hl = this.hl, b = this.bk;
       const hy = p.hy;
       const T = bkT(hy, p.lean);
-      const shL = T(-45, 130), shR = T(45, 130), nb = T(0, 130);
+      const tw = Math.cos(rad(p.tw || 0)); // rotația trunchiului: umerii se apropie în proiecție
+      const shL = T(-45 * tw, 130), shR = T(45 * tw, 130), nb = T(0, 130);
       const seated = p.seat > 0.5;
       this.bkSeat.style.display = seated ? '' : 'none';
       // picioarele: în picioare (drepte) sau, așezat, gambele care coboară de sub scaun până la podea
@@ -1410,6 +1472,19 @@
         b.stick.parentNode.insertBefore(b.stick, b.handL); // deasupra brațelor, sub mâini
         b.stick.style.display = '';
       } else b.stick.style.display = 'none';
+      // săgeată de rotație în jurul trunchiului (p.ar: ±1 = sensul, |ar| = vizibilitatea)
+      const ar = p.ar || 0;
+      b.arc.style.display = b.arcHead.style.display = Math.abs(ar) > 0.02 ? '' : 'none';
+      if (Math.abs(ar) > 0.02) {
+        const c = T(0, 78), rx = 74, ry = 15, sg = ar < 0 ? -1 : 1, pts = [];
+        for (let i = 0; i <= 24; i++) { const a = rad(200 + 140 * i / 24 * sg + (sg < 0 ? 140 : 0)); pts.push([c[0] + rx * Math.cos(a), c[1] + ry * Math.sin(a)]); }
+        b.arc.setAttribute('d', 'M' + pts.map((q) => X(q[0]) + ',' + Y(q[1])).join(' L'));
+        const e = pts[24], q = pts[22], dx = e[0] - q[0], dy = e[1] - q[1], dl = Math.hypot(dx, dy) || 1, ux = dx / dl, uy = dy / dl;
+        const tip = [e[0] + ux * 10, e[1] + uy * 10], l1 = [e[0] - uy * 6, e[1] + ux * 6], l2 = [e[0] + uy * 6, e[1] - ux * 6];
+        b.arcHead.setAttribute('d', `M${X(tip[0])},${Y(tip[1])} L${X(l1[0])},${Y(l1[1])} L${X(l2[0])},${Y(l2[1])} Z`);
+        b.arc.setAttribute('opacity', Math.abs(ar).toFixed(2)); b.arcHead.setAttribute('opacity', Math.abs(ar).toFixed(2));
+        [b.arc, b.arcHead].forEach((e2) => b.arc.parentNode.appendChild(e2));
+      }
     },
 
     /* Întins pe o parte, văzut de sus. m = +1: pe partea stângă, cu fața în jos pe ecran (brațul
@@ -1522,6 +1597,14 @@
         const ux = sx / sl, uy = sy / sl;
         const fx = ux * Math.cos(fr) - uy * Math.sin(fr), fy = ux * Math.sin(fr) + uy * Math.cos(fr);
         let toe = [r.end[0] + fx * L.foot, r.end[1] + fy * L.foot];
+        if (spec.toeW) { // direcție dată pentru laba (se amestecă lin cu direcția obișnuită)
+          const t0 = Math.atan2(fy, fx);
+          let dd = rad(spec.toeAng) - t0;
+          while (dd > Math.PI) dd -= 2 * Math.PI;
+          while (dd < -Math.PI) dd += 2 * Math.PI;
+          const t1 = t0 + dd * Math.min(1, spec.toeW);
+          toe = [r.end[0] + Math.cos(t1) * L.foot, r.end[1] + Math.sin(t1) * L.foot];
+        }
         if (!spec.k && toe[1] < 7) { // laba nu trece prin podea: se ridică la nivelul podelei, păstrându-și lungimea
           const ddy = 7 - r.end[1], ddx = Math.sqrt(Math.max(0, L.foot * L.foot - ddy * ddy));
           toe = [r.end[0] + (p.footRot === 0 ? -p.faceSign : (fx >= 0 ? 1 : -1)) * ddx, 7]; // la patru labe / șezut pe călcâie laba stă cu vârful spre înapoi (partea opusă privirii)

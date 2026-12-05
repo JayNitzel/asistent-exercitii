@@ -28,22 +28,25 @@ window.PROGRAMS.push({
       "plain": "În picioare, fă o fandare înainte cu un picior. Ridică brațul de partea piciorului din spate deasupra capului (inspiră), înclină trunchiul spre partea piciorului din față (expiră) și rotește-l moderat. Ține 5 secunde. Vederea e din lateral, deci înclinarea laterală nu se vede.",
       "intro": "Stai în picioare. Fă o fandare înainte cu piciorul stâng, cu vârfurile picioarelor paralele. Ridică brațul drept deasupra capului, inspirând. Înclină trunchiul spre stânga, expirând, cu o rotație moderată. Ține cinci secunde. Două serii de cinci repetări pe fiecare parte.",
       "view": "lunge",
+      "view2": "backUpper",
+      "hlSwap2": true,
+      "poses2": { "lStand": "bkLS0", "lgA1": "bkLS1", "lgA2": "bkLS2", "lgA3": "bkLS3", "lgA4": "bkLS4", "lungeA": "bkLSD", "lungeAUp": "bkLSUpA", "lungeAU1": "bkLSUpAc1", "lungeAU2": "bkLSUpAc2", "lungeAU3": "bkLSUpAc3", "lungeAHold": "bkLSHoldA", "lgB1": "bkLS1", "lgB2": "bkLS2", "lgB3": "bkLS3", "lgB4": "bkLS4", "lungeB": "bkLSD", "lungeBUp": "bkLSUpB", "lungeBU1": "bkLSUpBc1", "lungeBU2": "bkLSUpBc2", "lungeBU3": "bkLSUpBc3", "lungeBHold": "bkLSHoldB" },
       "start": "lStand",
       "reps": 5,
       "sets": 2,
       "sides": ["Partea dreaptă.", "Partea stângă."],
       "variants": [
         [
-          { "cue": "Fandare înainte pe piciorul stâng, vârfurile picioarelor paralele.", "label": "Fandare pe piciorul stâng", "pose": "lungeA", "move": 3.5, "hl": ["legL", "legR"] },
-          { "cue": "Ridică brațul drept deasupra capului, inspirând.", "label": "Brațul drept sus, inspiră", "pose": "lungeAUp", "move": 3, "hl": ["armL"] },
+          { "cue": "Fandare înainte pe piciorul stâng, vârfurile picioarelor paralele.", "label": "Fandare pe piciorul stâng", "pose": "lungeA", "via": ["lgA1", "lgA2", "lgA3", "lgA4"], "move": 4.5, "hl": ["legL", "legR"] },
+          { "cue": "Ridică brațul drept deasupra capului, inspirând.", "label": "Brațul drept sus, inspiră", "pose": "lungeAUp", "via": ["lungeAU1", "lungeAU2", "lungeAU3"], "move": 3.5, "hl": ["armL"] },
           { "cue": "Înclină trunchiul spre stânga și rotește-l moderat, expirând. Ține cinci secunde.", "label": "Înclină spre stânga, ține", "pose": "lungeAHold", "move": 3, "hold": 5, "hl": ["armL", "back"] },
-          { "cue": "Revino în picioare.", "label": "Revino în picioare", "pose": "lStand", "move": 3, "hl": [] }
+          { "cue": "Revino în picioare.", "label": "Revino în picioare", "pose": "lStand", "via": ["lungeAU3", "lungeAU2", "lungeAU1", "lgA4", "lgA3", "lgA2", "lgA1"], "move": 4.5, "hl": [] }
         ],
         [
-          { "cue": "Fandare înainte pe piciorul drept, vârfurile picioarelor paralele.", "label": "Fandare pe piciorul drept", "pose": "lungeB", "move": 3.5, "hl": ["legL", "legR"] },
-          { "cue": "Ridică brațul stâng deasupra capului, inspirând.", "label": "Brațul stâng sus, inspiră", "pose": "lungeBUp", "move": 3, "hl": ["armR"] },
+          { "cue": "Fandare înainte pe piciorul drept, vârfurile picioarelor paralele.", "label": "Fandare pe piciorul drept", "pose": "lungeB", "via": ["lgB1", "lgB2", "lgB3", "lgB4"], "move": 4.5, "hl": ["legL", "legR"] },
+          { "cue": "Ridică brațul stâng deasupra capului, inspirând.", "label": "Brațul stâng sus, inspiră", "pose": "lungeBUp", "via": ["lungeBU1", "lungeBU2", "lungeBU3"], "move": 3.5, "hl": ["armR"] },
           { "cue": "Înclină trunchiul spre dreapta și rotește-l moderat, expirând. Ține cinci secunde.", "label": "Înclină spre dreapta, ține", "pose": "lungeBHold", "move": 3, "hold": 5, "hl": ["armR", "back"] },
-          { "cue": "Revino în picioare.", "label": "Revino în picioare", "pose": "lStand", "move": 3, "hl": [] }
+          { "cue": "Revino în picioare.", "label": "Revino în picioare", "pose": "lStand", "via": ["lungeBU3", "lungeBU2", "lungeBU1", "lgB4", "lgB3", "lgB2", "lgB1"], "move": 4.5, "hl": [] }
         ]
       ]
     },

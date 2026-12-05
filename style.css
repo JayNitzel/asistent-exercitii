@@ -114,6 +114,7 @@ details.card summary { font-size: 18px; font-weight: 600; cursor: pointer; }
 /* Index + pagina programului */
 .hero-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .hero-row .icon { flex: none; margin-top: 6px; }
+.hero-btns { display: flex; gap: 10px; flex: none; }
 .subbar { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; position: sticky; top: 0; z-index: 5;
   background: var(--bg); padding: 4px 0 8px; }
 .sub-title { color: var(--mute); font-size: 16px; font-weight: 600; }

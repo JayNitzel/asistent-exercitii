@@ -586,6 +586,21 @@
   });
   $('btnHome').addEventListener('click', goHome);
   $('btnSettings').addEventListener('click', () => go({ s: 'settings' }));
+  // reîncărcare completă: scoate service worker-ul și memoria cache a codului (clipurile audio rămân), apoi încarcă din nou de pe server
+  $('btnReload').addEventListener('click', async () => {
+    $('btnReload').disabled = true;
+    try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map((r) => r.unregister())); } catch (e) { /* ignorat */ }
+    try {
+      for (const k of await caches.keys()) {
+        if (k === 'asistent-audio') continue;
+        await caches.delete(k);
+      }
+    } catch (e) { /* ignorat */ }
+    const u = new URL(location.href);
+    u.searchParams.set('r', String(Date.now()));
+    location.replace(u.toString());
+  });
+  if (qs.has('r')) { const u = new URL(location.href); u.searchParams.delete('r'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }
   document.querySelectorAll('.icon.back').forEach((b) => b.addEventListener('click', () => history.back()));
 
   /* ---------- ecran complet ---------- */

@@ -1,5 +1,6 @@
 /* Service worker: aplicația funcționează și fără internet după prima deschidere. */
-const CACHE = 'asistent-ex-v16';
+const CACHE = 'asistent-ex-v17';
+const AUDIO = 'asistent-audio'; // clipurile audio (nume cu hash) nu se șterg la fiecare versiune nouă
 const CORE = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/figure.js', 'js/voice.js', 'js/app.js', 'data/faza1.js', 'data/faza2.js', 'data/faza3.js', 'data/cervical.js', 'data/baston.js',
@@ -15,7 +16,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== AUDIO).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -27,7 +28,7 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     fetch(req)
       .then((res) => {
-        if (res.status === 200) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+        if (res.status === 200) { const copy = res.clone(); caches.open(/\.mp3$/.test(new URL(req.url).pathname) ? AUDIO : CACHE).then((c) => c.put(req, copy)); }
         return res;
       })
       .catch(() => caches.match(req).then((r) => r || caches.match('index.html')))

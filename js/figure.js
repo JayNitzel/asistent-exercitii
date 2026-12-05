@@ -794,6 +794,42 @@
     out.frLevR1 = out.frLevRc6; out.frLevL1 = out.frLevLc6;
     return out;
   })();
+  // „mușchii scaleni", din față: palma pe bărbie (brațul urcă în arc, cu cotul jos), capul se rotește spre partea opusă și bărbia coboară,
+  // apoi capul se ridică în diagonală. R = mâna dreaptă a persoanei (stânga ecranului) pe bărbie; L = oglindită.
+  const frScSet = (() => {
+    const SA = [254, 242], SB = [346, 242], N = 6, HEAD = L.head;
+    const ang = (c, q) => Math.atan2(q[1] - c[1], q[0] - c[0]);
+    const unw = (a0, a1) => { let d = a1 - a0; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return a0 + d; };
+    const mir = (q) => [600 - q[0], q[1]];
+    const seatB = [336, 100], seatA = [264, 100];
+    const restA = ik(SA, seatA, L.uarm, L.farm, -1), restB = ik(SB, seatB, L.uarm, L.farm, 1);
+    const headC = (h) => [300 + 30 * Math.sin(rad(h.ht)), 112 + 130 + 30 * Math.cos(rad(h.ht)) - h.hd];
+    const chinHand = (h) => { const c = headC(h); return [c[0] + h.hn * HEAD * 0.5, c[1] - HEAD * 0.8 - h.nd * 0.5]; };
+    const lowElbow = (t) => { const a = ik(SA, t, L.uarm, L.farm, -1), b = ik(SA, t, L.uarm, L.farm, 1); return a.mid[1] < b.mid[1] ? a : b; };
+    const h1 = { ht: 0, hd: 5, hn: 0.55, nd: 7 }, h2 = { ht: 8, hd: -2, hn: 0.55, nd: -6 };
+    const end1 = lowElbow(chinHand(h1));
+    const te0 = ang(SA, restA.mid), te1 = unw(te0, ang(SA, end1.mid));
+    // în vederea din față antebrațul se scurtează (perspectivă) când mâna urcă spre bărbie: mâna urcă pe lângă piept, cotul rămâne jos
+    const chain = (u) => {
+      const te = te0 + (te1 - te0) * u;
+      const e = [SA[0] + L.uarm * Math.cos(te), SA[1] + L.uarm * Math.sin(te)];
+      const t = [restA.end[0] + (end1.end[0] - restA.end[0]) * u - 8 * Math.sin(Math.PI * u), restA.end[1] + (end1.end[1] - restA.end[1]) * u];
+      return { k: e, t };
+    };
+    const poseR = (arm, h) => ({ view: 'frontSeatWide', hA: arm.t, eA: arm.k, sA: -1, hB: seatB, eB: restB.mid, ht: h.ht, hd: h.hd, hn: h.hn, nd: h.nd });
+    const mirror = (o) => Object.assign({}, o, { hA: mir(o.hB), eA: mir(o.eB), hB: mir(o.hA), eB: mir(o.eA), sA: 1, sB: -1, ht: -o.ht, hn: -o.hn });
+    const out = {};
+    const hAt = (u) => { const g = Math.max(0, (u - 0.4) / 0.6); return { ht: 0, hd: h1.hd * g, hn: h1.hn * g, nd: h1.nd * g }; };
+    for (let j = 0; j <= N; j++) {
+      const u = j / N, o = poseR(chain(u), hAt(u));
+      out['frScRc' + j] = fr(o); out['frScLc' + j] = fr(mirror(o));
+    }
+    const e2 = lowElbow(chinHand(h2));
+    const o2 = poseR({ t: e2.end, k: e2.mid }, h2);
+    out.frScR2 = fr(o2); out.frScL2 = fr(mirror(o2));
+    out.frScR1 = out.frScRc6; out.frScL1 = out.frScLc6;
+    return out;
+  })();
   const frCrossA = { kA: [232, 100], aA: [326, 112], kB: [332, 88], aB: [334, 14], hA: [232, 100], hB: [326, 112], top: 'A' };
   const frCrossB = { kB: [368, 100], aB: [274, 112], kA: [268, 88], aA: [266, 14], hB: [368, 100], hA: [274, 112], top: 'B' };
   Object.assign(POSES, {
@@ -816,6 +852,7 @@
     frCrossBendB: fr(Object.assign({ lean: 42 }, frCrossB))
   });
   Object.assign(POSES, frLevSet);
+  Object.assign(POSES, frScSet);
 
   /* Orientarea anatomică a încheieturilor în vederile laterale: cotul se îndoaie cu antebrațul spre „înainte" (față de privirea
    * figurii), genunchiul cu gamba spre „înapoi". Altfel cotul/genunchiul apare îndoit în sens invers (hiperextensie).

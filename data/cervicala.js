@@ -87,23 +87,23 @@ window.PROGRAMS.push({
       "id": "cv4",
       "title": "Întindere pentru mușchii scaleni",
       "sheet": "Rolul acestui exercițiu este de a combate a posturii de cap și gât anteriorizate, produsă de orele petrecute în fața calculatorului. Din poziția așezat cu spatele drept, se pune mâna dreaptă pe bărbie. Se realizează o coborâre a bărbiei spre clavicula stângă, pe durata unei inspirații, iar apoi se ridică capul în diagonală, împingând bărbia cu ajutorul palmei, în finalul mișcării. Se păstrează poziția de întindere pentru 5 secunde, dând aerul afară. (2 serii x 5 repetări pe partea dreaptă, 2 serii x 5 repetări pe partea stângă; 5 secunde / repetare)",
-      "plain": "Așezat cu spatele drept, pune mâna pe bărbie. Coboară bărbia spre claviculă de partea opusă, inspirând, apoi ridică capul în diagonală, împingând bărbia cu palma. Ține 5 secunde și expiră. 2 serii de 5 repetări pe fiecare parte.",
+      "plain": "Așezat cu spatele drept, pune mâna pe bărbie. Coboară bărbia spre claviculă de partea opusă, inspirând, apoi ridică capul în diagonală, împingând bărbia cu palma. Ține 5 secunde și expiră. 2 serii de 5 repetări pe fiecare parte. Vederea e din față: stânga ecranului este dreapta ta.",
       "intro": "Stai pe scaun, cu spatele drept, cu mâna pe bărbie. Coboară bărbia spre claviculă de partea opusă, inspirând. Apoi ridică capul în diagonală, împingând bărbia cu palma. Ține cinci secunde, expirând. Două serii de cinci repetări pe fiecare parte.",
-      "view": "seated",
-      "start": "seatedUp",
+      "view": "frontSeatWide",
+      "start": "frUpW",
       "reps": 5,
       "sets": 2,
       "sides": ["Partea dreaptă.", "Partea stângă."],
       "variants": [
         [
-          { "cue": "Mâna dreaptă pe bărbie. Coboară bărbia spre clavicula stângă, inspirând.", "label": "Bărbia spre clavicula stângă", "pose": "scFlexA", "via": ["scLiftA1", "scLiftA2", "scLiftA3"], "move": 3.5, "hl": ["head", "armL"] },
-          { "cue": "Ridică încet capul în diagonală, împingând bărbia cu palma. Ține cinci secunde, expirând.", "label": "Capul în diagonală", "pose": "scExtA", "move": 3.5, "hold": 5, "hl": ["head", "armL"] },
-          { "cue": "Revino.", "label": "Revino", "pose": "seatedUp", "via": ["scRelA1", "scRelA2", "scRelA3"], "move": 2.5, "hl": [] }
+          { "cue": "Mâna dreaptă pe bărbie. Coboară bărbia spre clavicula stângă, inspirând.", "label": "Bărbia spre clavicula stângă", "pose": "frScR1", "via": ["frScRc1", "frScRc2", "frScRc3", "frScRc4", "frScRc5"], "move": 4, "hl": ["head", "armL"] },
+          { "cue": "Ridică încet capul în diagonală, împingând bărbia cu palma. Ține cinci secunde, expirând.", "label": "Capul în diagonală", "pose": "frScR2", "move": 3.5, "hold": 5, "hl": ["head", "armL"] },
+          { "cue": "Revino.", "label": "Revino", "pose": "frUpW", "via": ["frScRc5", "frScRc4", "frScRc3", "frScRc2", "frScRc1"], "move": 3, "hl": [] }
         ],
         [
-          { "cue": "Mâna stângă pe bărbie. Coboară bărbia spre clavicula dreaptă, inspirând.", "label": "Bărbia spre clavicula dreaptă", "pose": "scFlexB", "via": ["scLiftB1", "scLiftB2", "scLiftB3"], "move": 3.5, "hl": ["head", "armR"] },
-          { "cue": "Ridică încet capul în diagonală, împingând bărbia cu palma. Ține cinci secunde, expirând.", "label": "Capul în diagonală", "pose": "scExtB", "move": 3.5, "hold": 5, "hl": ["head", "armR"] },
-          { "cue": "Revino.", "label": "Revino", "pose": "seatedUp", "via": ["scRelB1", "scRelB2", "scRelB3"], "move": 2.5, "hl": [] }
+          { "cue": "Mâna stângă pe bărbie. Coboară bărbia spre clavicula dreaptă, inspirând.", "label": "Bărbia spre clavicula dreaptă", "pose": "frScL1", "via": ["frScLc1", "frScLc2", "frScLc3", "frScLc4", "frScLc5"], "move": 4, "hl": ["head", "armR"] },
+          { "cue": "Ridică încet capul în diagonală, împingând bărbia cu palma. Ține cinci secunde, expirând.", "label": "Capul în diagonală", "pose": "frScL2", "move": 3.5, "hold": 5, "hl": ["head", "armR"] },
+          { "cue": "Revino.", "label": "Revino", "pose": "frUpW", "via": ["frScLc5", "frScLc4", "frScLc3", "frScLc2", "frScLc1"], "move": 3, "hl": [] }
         ]
       ]
     },

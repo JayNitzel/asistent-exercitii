@@ -25,24 +25,24 @@ window.PROGRAMS.push({
       "id": "f3e1",
       "title": "Bazinul basculat, cu pernă sub cap",
       "sheet": "Întins pe spate cu o pernă sub cap, șoldurile și genunchii flectați, picioarele pe sol - se presează coloana lombară de podea, contractând mușchii fesieri și abdominali, apoi se basculează bazinul prin ridicarea feselor de pe sol. Treptat se fac aceleași mișcări lombare și ale bazinului cu genunchii tot mai puțin flectați.",
-      "plain": "Pe spate, cu o pernă sub cap, genunchii îndoiți, tălpile pe podea. Strânge fesele și abdomenul și lipește zona lombară de podea (10 secunde), apoi ridică fesele de pe podea. Treptat, repetă mișcarea cu genunchii tot mai puțin îndoiți: primele repetări cu genunchii îndoiți, apoi mai întinși, apoi aproape întinși.",
-      "intro": "Întins pe spate, cu o pernă sub cap și genunchii îndoiți. Strânge fesele și abdomenul, lipește zona lombară de podea, apoi ridică fesele de pe sol. Treptat, repetă cu genunchii tot mai puțin îndoiți.",
+      "plain": "Pe spate, cu o pernă sub cap, genunchii îndoiți, tălpile pe podea. Strânge fesele și abdomenul și lipește zona lombară de podea (10 secunde), apoi ridică fesele de pe podea și ține 5 secunde. Treptat, repetă mișcarea cu genunchii tot mai puțin îndoiți: primele repetări cu genunchii îndoiți, apoi mai întinși, apoi aproape întinși.",
+      "intro": "Întins pe spate, cu o pernă sub cap și genunchii îndoiți. Strânge fesele și abdomenul, lipește zona lombară de podea, ține zece secunde, apoi ridică fesele de pe sol și ține cinci secunde. Treptat, repetă cu genunchii tot mai puțin îndoiți.",
       "view": "supine",
       "start": "pad1",
       "variants": [
         [
           { "cue": "Strânge fesele și abdomenul. Lipește zona lombară de podea. Ține zece secunde.", "label": "Lombara lipită de podea", "pose": "pad1Flat", "move": 2.5, "hold": 10, "hl": ["back"] },
-          { "cue": "Ridică fesele de pe sol.", "label": "Ridică fesele de pe sol", "pose": "pad1Lift", "move": 3, "hl": ["back"] },
+          { "cue": "Ridică fesele de pe sol. Ține cinci secunde.", "label": "Ridică fesele de pe sol", "pose": "pad1Lift", "move": 3, "hold": 5, "hl": ["back"] },
           { "cue": "Coboară încet.", "label": "Coboară încet", "pose": "pad1", "move": 3, "hl": [] }
         ],
         [
           { "cue": "Genunchii mai puțin îndoiți. Strânge fesele și abdomenul. Lipește zona lombară de podea. Ține zece secunde.", "label": "Genunchii mai întinși, lombara lipită", "pose": "pad2Flat", "move": 2.5, "hold": 10, "hl": ["back"] },
-          { "cue": "Ridică fesele de pe sol.", "label": "Ridică fesele de pe sol", "pose": "pad2Lift", "move": 3, "hl": ["back"] },
+          { "cue": "Ridică fesele de pe sol. Ține cinci secunde.", "label": "Ridică fesele de pe sol", "pose": "pad2Lift", "move": 3, "hold": 5, "hl": ["back"] },
           { "cue": "Coboară încet.", "label": "Coboară încet", "pose": "pad2", "move": 3, "hl": [] }
         ],
         [
           { "cue": "Genunchii și mai puțin îndoiți. Strânge fesele și abdomenul. Lipește zona lombară de podea. Ține zece secunde.", "label": "Genunchii aproape întinși, lombara lipită", "pose": "pad3Flat", "move": 2.5, "hold": 10, "hl": ["back"] },
-          { "cue": "Ridică fesele de pe sol.", "label": "Ridică fesele de pe sol", "pose": "pad3Lift", "move": 3, "hl": ["back"] },
+          { "cue": "Ridică fesele de pe sol. Ține cinci secunde.", "label": "Ridică fesele de pe sol", "pose": "pad3Lift", "move": 3, "hold": 5, "hl": ["back"] },
           { "cue": "Coboară încet.", "label": "Coboară încet", "pose": "pad3", "move": 3, "hl": [] }
         ]
       ]

@@ -168,14 +168,14 @@ window.PROGRAMS.push({
       "id": "f3e10",
       "title": "Genunchii spre podea, în lateral",
       "sheet": "Din culcat pe spate, genunchii îndoiți, tălpile pe sol se duc ambii spre sol lateral.",
-      "plain": "Pe spate, genunchii îndoiți, tălpile pe sol. Lasă ambii genunchi să cadă spre podea, în lateral: întâi spre stânga, apoi spre dreapta. Vederea e de sus: stânga ta este stânga ecranului.",
-      "intro": "Întins pe spate, cu genunchii îndoiți și tălpile pe sol. Lasă ambii genunchi spre podea, în lateral, întâi spre stânga, apoi spre dreapta.",
+      "plain": "Pe spate, genunchii îndoiți, tălpile pe sol. Lasă ambii genunchi să cadă spre podea, în lateral: întâi spre stânga, apoi spre dreapta, ținând 5 secunde pe fiecare parte. Vederea e de sus: stânga ta este stânga ecranului.",
+      "intro": "Întins pe spate, cu genunchii îndoiți și tălpile pe sol. Lasă ambii genunchi spre podea, în lateral, întâi spre stânga, apoi spre dreapta, ținând cinci secunde pe fiecare parte.",
       "view": "topHook",
       "start": "topHook",
       "steps": [
-        { "cue": "Lasă genunchii spre stânga.", "label": "Genunchii spre stânga", "pose": "topRollL", "move": 3, "hl": ["legL", "legR"] },
+        { "cue": "Lasă genunchii spre stânga. Ține cinci secunde.", "label": "Genunchii spre stânga", "pose": "topRollL", "move": 3, "hold": 5, "hl": ["legL", "legR"] },
         { "cue": "Revino la mijloc.", "label": "Revino la mijloc", "pose": "topHook", "move": 2.5, "hl": ["legL", "legR"] },
-        { "cue": "Lasă genunchii spre dreapta.", "label": "Genunchii spre dreapta", "pose": "topRollR", "move": 3, "hl": ["legL", "legR"] },
+        { "cue": "Lasă genunchii spre dreapta. Ține cinci secunde.", "label": "Genunchii spre dreapta", "pose": "topRollR", "move": 3, "hold": 5, "hl": ["legL", "legR"] },
         { "cue": "Revino la mijloc.", "label": "Revino la mijloc", "pose": "topHook", "move": 2.5, "hl": ["legL", "legR"] }
       ]
     },

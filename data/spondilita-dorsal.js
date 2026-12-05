@@ -122,7 +122,7 @@ window.PROGRAMS.push({
       "id": "spd6",
       "title": "Înclinări laterale, mâinile la ceafă",
       "sheet": "Așezat, cu mâinile împreunate la ceafă și picioarele depărtate cam cincizeci de centimetri. Înclinați bustul lateral spre stânga și apoi spre dreapta, cu spatele drept. Repetați aceste mișcări de 10 ori. (Original: „Sentado, las manos juntas detrás de la cabeza y los pies separados unos cincuenta centímetros. Inclinar el busto en lateral hacia la izquierda y después hacia la derecha con la espalda recta. 10 veces repita estos movimientos.”)",
-      "plain": "Așezat, mâinile împreunate la ceafă, picioarele depărtate cam 50 cm. Înclină trunchiul lateral spre stânga, apoi spre dreapta, cu spatele drept. 10 repetări. Vederea e din spate: stânga ta este stânga ecranului.",
+      "plain": "Așezat, mâinile împreunate la ceafă, picioarele depărtate cam 50 cm. Înclină trunchiul lateral spre stânga, apoi spre dreapta, cu spatele drept. 10 repetări. Vederea e ca într-o oglindă: stânga ta este în dreapta ecranului.",
       "intro": "Stai pe un scaun, cu mâinile împreunate la ceafă și picioarele depărtate, cam cincizeci de centimetri. Înclină trunchiul lateral spre stânga, apoi spre dreapta, cu spatele drept. Zece repetări.",
       "view": "backSeatWide",
       "start": "bsLeanHands0",

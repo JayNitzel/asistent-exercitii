@@ -39,7 +39,7 @@ window.PROGRAMS.push({
       "id": "c2",
       "title": "Capul înclinat spre umăr",
       "sheet": "Din șezut pe scaun, se înclină capul spre stânga și apoi spre dreapta. Se menține 2-3 secunde pe fiecare parte.",
-      "plain": "Așezat pe scaun, înclină capul spre umărul stâng și ține 3 secunde, apoi spre umărul drept și ține 3 secunde. Umerii rămân jos. Vederea e din spate: stânga ta este stânga ecranului.",
+      "plain": "Așezat pe scaun, înclină capul spre umărul stâng și ține 3 secunde, apoi spre umărul drept și ține 3 secunde. Umerii rămân jos. Vederea e ca într-o oglindă: stânga ta este în dreapta ecranului.",
       "intro": "Stai pe scaun. Înclină capul spre umărul stâng și ține trei secunde, apoi spre umărul drept și ține trei secunde. Umerii rămân relaxați.",
       "view": "backSeat",
       "start": "bsUp",

@@ -38,7 +38,7 @@ window.PROGRAMS.push({
       "id": "b2",
       "title": "Bastonul în lateral, dreapta și stânga",
       "sheet": "Se prinde bastonul de capetele lui și se duce înspre dreapta, ridicând brațul drept (cu cotul întins); apoi facem pe partea stângă. Se trage aer în piept când se ridică bastonul, se dă tot aerul afară când se revine în poziția inițială.",
-      "plain": "În picioare, ține bastonul de capete. Inspiră și du bastonul spre dreapta, ridicând brațul drept cu cotul întins; expiră și revino. Apoi la fel spre stânga. Bastonul se ține de capete, pornește de la orizontală și ajunge vertical; brațul de sus rămâne întins, iar mâna lui descrie un arc de cerc; brațul de jos, cu cotul pe lângă corp, împinge bastonul în sus ca o pompă, cu pivotul în cot. Vederea e din spate: stânga ta este stânga ecranului.",
+      "plain": "În picioare, ține bastonul de capete. Inspiră și du bastonul spre dreapta, ridicând brațul drept cu cotul întins; expiră și revino. Apoi la fel spre stânga. Bastonul se ține de capete, pornește de la orizontală și ajunge vertical; brațul de sus rămâne întins, iar mâna lui descrie un arc de cerc; brațul de jos, cu cotul pe lângă corp, împinge bastonul în sus ca o pompă, cu pivotul în cot. Vederea e ca într-o oglindă: stânga ta este în dreapta ecranului.",
       "intro": "Stai în picioare și ține bastonul de capete. Trage aer în piept și du bastonul spre dreapta, ridicând brațul drept cu cotul întins. Dă aerul afară și revino. Apoi fă la fel spre stânga.",
       "view": "backTall",
       "start": "stkLowT",

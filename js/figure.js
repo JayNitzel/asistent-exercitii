@@ -801,7 +801,7 @@
       if (svg.parentNode) {
         const tag = (this.viewTag = document.createElement('div'));
         tag.className = 'viewtag';
-        tag.innerHTML = 'Vedere din spate<small>stânga ta = stânga ecranului</small>';
+        tag.innerHTML = 'Ca într-o oglindă<small>stânga ta = dreapta ecranului</small>';
         svg.parentNode.appendChild(tag);
       }
       const g = (cls, parent) => mk('g', { class: cls }, parent || svg);
@@ -925,6 +925,7 @@
     /* Vederea din spate (în picioare sau așezat). */
     buildBack(svg) {
       const b = (this.backG = mk('g', { class: 'back' }, svg));
+      b.setAttribute('transform', 'translate(600 0) scale(-1 1)'); // ca într-o oglindă: dreapta personajului = stânga ecranului
       const fl = (this.bkFloor = mk('g', {}, b));
       mk('rect', { x: -200, y: FLOOR, width: 1400, height: 40, fill: '#1c2a3a' }, fl);
       mk('line', { x1: -200, y1: FLOOR, x2: 1200, y2: FLOOR, stroke: '#32465c', 'stroke-width': 3 }, fl);

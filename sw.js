@@ -1,5 +1,5 @@
 /* Service worker: aplicația funcționează și fără internet după prima deschidere. */
-const CACHE = 'asistent-ex-v20';
+const CACHE = 'asistent-ex-v21';
 const AUDIO = 'asistent-audio'; // clipurile audio (nume cu hash) nu se șterg la fiecare versiune nouă
 const CORE = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',

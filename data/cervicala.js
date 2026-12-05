@@ -27,7 +27,7 @@ window.PROGRAMS.push({
       "title": "Întindere pentru trapez",
       "sheet": "Rolul acestui exercițiu este de a combate durerea resimțită la nivelul umerilor și cefei. Din poziția așezat pe scaun, se împinge spre sol cu mâna stângă întinsă pe lângă corp. Capul se înclină spre dreapta, iar cu palma dreaptă se va tracționa ușor capul spre umărul drept. Se păstrează această tensiune pentru 5 secunde, dând aerul afară. (1 serie x 5 repetări pe partea dreaptă, 1 serie x 5 repetări pe partea stângă; 5 secunde / repetare)",
       "plain": "Așezat pe scaun, împinge spre podea cu mâna întinsă pe lângă corp. Înclină capul spre partea opusă și trage-l ușor cu palma. Ține 5 secunde și expiră. 5 repetări pe o parte, apoi 5 pe cealaltă. Vederea e din spate: stânga ta este stânga ecranului.",
-      "intro": "Stai pe scaun. Împinge spre podea cu o mână întinsă pe lângă corp. Înclină capul spre partea opusă și trage-l ușor cu palma, spre umăr. Ține cinci secunde, expirând. Cinci repetări pe o parte, apoi cinci pe cealaltă.",
+      "intro": "Stai pe scaun. Împinge spre podea cu o mână întinsă pe lângă corp. Înclină capul spre partea opusă și trage-l ușor cu palma spre umăr. Ține cinci secunde, expirând. Cinci repetări pe o parte, apoi cinci pe cealaltă.",
       "view": "backSeatWide",
       "start": "bsUpP",
       "reps": 5,

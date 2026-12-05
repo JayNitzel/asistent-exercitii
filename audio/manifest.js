@@ -129,7 +129,7 @@ window.AUDIO_MANIFEST = {
  "Repetarea șapte.": "audio/c_35b27b8d61b3.mp3",
  "Repetarea opt.": "audio/c_b7e89c231433.mp3",
  "Repetarea nouă.": "audio/c_9f96f627e6fd.mp3",
- "Exercițiul unu. Întindere pentru trapez. Stai pe scaun. Împinge spre podea cu o mână întinsă pe lângă corp. Înclină capul spre partea opusă și trage-l ușor cu palma, spre umăr. Ține cinci secunde, expirând. Cinci repetări pe o parte, apoi cinci pe cealaltă.": "audio/c_8da7d3342539.mp3",
+ "Exercițiul unu. Întindere pentru trapez. Stai pe scaun. Împinge spre podea cu o mână întinsă pe lângă corp. Înclină capul spre partea opusă și trage-l ușor cu palma spre umăr. Ține cinci secunde, expirând. Cinci repetări pe o parte, apoi cinci pe cealaltă.": "audio/c_1f84f0ec1f2d.mp3",
  "Împinge spre podea cu mâna stângă. Înclină capul spre dreapta și trage-l ușor cu palma dreaptă. Ține cinci secunde, expirând.": "audio/c_46d931a7ab49.mp3",
  "Revino.": "audio/c_3c1b4e7de781.mp3",
  "Împinge spre podea cu mâna dreaptă. Înclină capul spre stânga și trage-l ușor cu palma stângă. Ține cinci secunde, expirând.": "audio/c_dd56dfec7056.mp3",

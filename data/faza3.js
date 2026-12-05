@@ -138,16 +138,16 @@ window.PROGRAMS.push({
       "id": "f3e8",
       "title": "Genunchi la piept, piciorul în spate",
       "sheet": "Din 4 labe se trage un genunchi la piept apoi se întinde piciorul în spate.",
-      "plain": "Din patru labe, trage un genunchi spre piept, apoi întinde piciorul înapoi, în linie cu spatele. Revino în patru labe și fă la fel cu celălalt picior.",
-      "intro": "Din patru labe, trage un genunchi spre piept, apoi întinde piciorul în spate. Revino în patru labe și fă la fel cu celălalt picior.",
+      "plain": "Din patru labe, trage un genunchi spre piept și ține 3 secunde, apoi întinde piciorul înapoi, în linie cu spatele, și ține 3 secunde. Revino în patru labe și fă la fel cu celălalt picior.",
+      "intro": "Din patru labe, trage un genunchi spre piept și ține trei secunde, apoi întinde piciorul în spate și ține trei secunde. Revino în patru labe și fă la fel cu celălalt picior.",
       "view": "quad",
       "start": "quad",
       "steps": [
-        { "cue": "Trage genunchiul stâng spre piept.", "label": "Genunchiul stâng spre piept", "pose": "kcL", "move": 3, "hl": ["legL"] },
-        { "cue": "Întinde piciorul stâng în spate.", "label": "Piciorul stâng în spate", "pose": "bdLegL", "move": 3, "hl": ["legL"] },
+        { "cue": "Trage genunchiul stâng spre piept. Ține trei secunde.", "label": "Genunchiul stâng spre piept", "pose": "kcL", "move": 3, "hold": 3, "hl": ["legL"] },
+        { "cue": "Întinde piciorul stâng în spate. Ține trei secunde.", "label": "Piciorul stâng în spate", "pose": "bdLegL", "move": 3, "hold": 3, "hl": ["legL"] },
         { "cue": "Revino în patru labe.", "label": "Revino în patru labe", "pose": "quad", "move": 2.5, "hl": [] },
-        { "cue": "Trage genunchiul drept spre piept.", "label": "Genunchiul drept spre piept", "pose": "kcR", "move": 3, "hl": ["legR"] },
-        { "cue": "Întinde piciorul drept în spate.", "label": "Piciorul drept în spate", "pose": "bdLegR", "move": 3, "hl": ["legR"] },
+        { "cue": "Trage genunchiul drept spre piept. Ține trei secunde.", "label": "Genunchiul drept spre piept", "pose": "kcR", "move": 3, "hold": 3, "hl": ["legR"] },
+        { "cue": "Întinde piciorul drept în spate. Ține trei secunde.", "label": "Piciorul drept în spate", "pose": "bdLegR", "move": 3, "hold": 3, "hl": ["legR"] },
         { "cue": "Revino în patru labe.", "label": "Revino în patru labe", "pose": "quad", "move": 2.5, "hl": [] }
       ]
     },

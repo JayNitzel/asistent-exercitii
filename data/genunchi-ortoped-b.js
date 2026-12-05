@@ -98,7 +98,7 @@ window.PROGRAMS.push({
     {
       "id": "go7",
       "title": "Extensia genunchiului, așezat",
-      "sheet": "Așezat pe un scaun, cu spatele drept. Încordează mușchii coapsei și ridică piciorul afectat cât poți de sus, ținând mușchii încordați 5 secunde. Relaxează și coboară piciorul pe podea. Nu legăna piciorul și nu-l forța dincolo de limita fără durere. 3 serii de 10 repetări, 4-5 zile pe săptămână.",
+      "sheet": "Așezat pe un scaun, cu spatele drept. Încordează mușchii coapsei și ridică piciorul afectat cât poți de sus, ținând mușchii încordați 5 secunde. Relaxează și coboară piciorul pe podea. Nu legăna piciorul și nu-l forța dincolo de limita fără durere. 2 serii de 10 repetări, 4-5 zile pe săptămână.",
       "plain": "Așezat pe scaun, cu spatele drept. Încordează coapsa și ridică un picior întins cât poți de sus, fără să-l legeni. Ține 5 secunde, apoi coboară. 2 serii de 10 repetări pe piciorul ales.",
       "intro": "Stai pe scaun, cu spatele drept. Încordează coapsa și ridică un picior cât poți de sus, fără să-l legeni. Ține cinci secunde, apoi coboară-l pe podea. Două serii de zece repetări.",
       "view": "seatedWide",
@@ -154,7 +154,7 @@ window.PROGRAMS.push({
     {
       "id": "go8",
       "title": "Ridicarea piciorului întins, culcat pe spate",
-      "sheet": "Piciorul afectat e întins, celălalt genunchi e îndoit cu talpa pe podea. Încordezi coapsa și ridici piciorul vreo 15-20 cm. Ții 5 secunde, apoi cobori și relaxezi. Fără să încordezi gâtul sau umerii. 3 serii de 10 repetări, 4-5 zile pe săptămână.",
+      "sheet": "Piciorul afectat e întins, celălalt genunchi e îndoit cu talpa pe podea. Încordezi coapsa și ridici piciorul vreo 15-20 cm. Ții 5 secunde, apoi cobori și relaxezi. Fără să încordezi gâtul sau umerii. 2 serii de 10 repetări, 4-5 zile pe săptămână.",
       "plain": "Culcat pe spate, un picior întins și celălalt genunchi îndoit, cu talpa pe podea. Încordează coapsa și ridică piciorul întins cam 15-20 cm. Ține 5 secunde, apoi coboară. 2 serii de 10 repetări pe piciorul ales.",
       "intro": "Întinde-te pe spate, cu un picior întins și celălalt genunchi îndoit, cu talpa pe podea. Încordează coapsa și ridică piciorul întins cam cincisprezece sau douăzeci de centimetri. Ține cinci secunde, apoi coboară și relaxează. Două serii de zece repetări.",
       "view": "supine",
@@ -210,7 +210,7 @@ window.PROGRAMS.push({
     {
       "id": "go9",
       "title": "Ridicarea piciorului, culcat pe burtă",
-      "sheet": "Culcat pe burtă, cu picioarele întinse și capul pe brațe. Încordezi fesa și coapsa și ridici piciorul cât poți de sus, ținând 5 secunde. Cobori și relaxezi 2 secunde. Bazinul rămâne lipit de podea. 3 serii de 10 repetări, 4-5 zile pe săptămână.",
+      "sheet": "Culcat pe burtă, cu picioarele întinse și capul pe brațe. Încordezi fesa și coapsa și ridici piciorul cât poți de sus, ținând 5 secunde. Cobori și relaxezi 2 secunde. Bazinul rămâne lipit de podea. 2 serii de 10 repetări, 4-5 zile pe săptămână.",
       "plain": "Culcat pe burtă, capul pe brațe. Încordează fesa și coapsa și ridică un picior întins cât poți de sus, cu bazinul lipit de podea. Ține 5 secunde, coboară și relaxează 2 secunde. 2 serii de 10 repetări pe piciorul ales.",
       "intro": "Întinde-te pe burtă, cu capul pe brațe. Încordează fesa și coapsa și ridică un picior întins cât poți de sus, cu bazinul lipit de podea. Ține cinci secunde, apoi coboară și relaxează două secunde. Două serii de zece repetări.",
       "view": "supineTall",

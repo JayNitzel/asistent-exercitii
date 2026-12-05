@@ -212,7 +212,7 @@ window.PROGRAMS.push({
     {
       "id": "go4",
       "title": "Genuflexiuni ușoare",
-      "sheet": "În picioare, cu picioarele depărtate. Cu pieptul înainte, cobori coapsele cam 25 cm, ca și cum te-ai așeza pe un scaun, cu greutatea pe călcâie. Ții 5 secunde, apoi te ridici împingând în călcâie, fără să te apleci din trunchi. 3 serii de 10 repetări, 4-5 zile pe săptămână.",
+      "sheet": "În picioare, cu picioarele depărtate. Cu pieptul înainte, cobori coapsele cam 25 cm, ca și cum te-ai așeza pe un scaun, cu greutatea pe călcâie. Ții 5 secunde, apoi te ridici împingând în călcâie, fără să te apleci din trunchi. 2 serii de 10 repetări, 4-5 zile pe săptămână.",
       "plain": "În picioare, picioarele depărtate. Coboară cam 25 cm, ca și cum te-ai așeza pe un scaun, cu greutatea pe călcâie și pieptul înainte. Ține 5 secunde, apoi ridică-te împingând în călcâie, fără să te apleci din trunchi. 2 serii de 10 repetări.",
       "intro": "Stai în picioare, cu picioarele depărtate. Coboară cam douăzeci și cinci de centimetri, ca și cum te-ai așeza pe un scaun, cu greutatea pe călcâie. Ține cinci secunde, apoi ridică-te împingând în călcâie. Două serii de zece repetări.",
       "view": "standing",
@@ -246,7 +246,7 @@ window.PROGRAMS.push({
     {
       "id": "go5",
       "title": "Flexia genunchiului, în picioare",
-      "sheet": "În picioare, cu mâna pe spătarul unui scaun. Îndoaie genunchiul piciorului afectat și ridică călcâiul spre tavan cât poți de sus, fără durere. Ține 5 secunde, apoi relaxează. Genunchii apropiați. 3 serii de 10 repetări, 4-5 zile pe săptămână.",
+      "sheet": "În picioare, cu mâna pe spătarul unui scaun. Îndoaie genunchiul piciorului afectat și ridică călcâiul spre tavan cât poți de sus, fără durere. Ține 5 secunde, apoi relaxează. Genunchii apropiați. 2 serii de 10 repetări, 4-5 zile pe săptămână.",
       "plain": "În picioare, ține-te de un scaun. Îndoaie genunchiul și ridică călcâiul spre tavan cât poți de sus, fără durere, cu genunchii apropiați. Ține 5 secunde, apoi coboară. 2 serii de 10 repetări pe piciorul ales.",
       "intro": "Stai în picioare, ținându-te de spătarul scaunului. Îndoaie genunchiul și ridică călcâiul spre tavan cât poți de sus, fără durere, cu genunchii apropiați. Ține cinci secunde, apoi coboară. Două serii de zece repetări.",
       "view": "standing",

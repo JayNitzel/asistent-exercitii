@@ -9,7 +9,7 @@ window.PROGRAMS.push({
   "title": "Genunchi · Ziua A: întinderi și genuflexiuni",
   "group": "Exerciții pentru genunchi (din surse online)",
   "subtitle": "5 exerciții: întinderea Ahile, cvadriceps, ischiogambieri, genuflexiuni, flexia genunchiului",
-  "note": "Program din surse online, nu de la terapeutul tău: confirmă-l cu medicul. Parte din cele 3 zile (A, B, C); alternezi zilele.",
+  "note": "Parte din cele 3 zile (A, B, C); alternezi zilele.",
   "defaults": {
     "reps": 10,
     "rest": 10,
@@ -20,7 +20,7 @@ window.PROGRAMS.push({
     "Programul complet din sursă e împărțit în 3 zile: Ziua A, Ziua B, Ziua C. Le poți alterna (de exemplu A, B, C în zile diferite) sau le poți face la rând, cu pauze lungi între ele.",
     "Sursa recomandă întinderea tendonului lui Ahile 6-7 zile pe săptămână; celelalte exerciții 4-5 zile pe săptămână. Împărțirea în 3 zile scade frecvența: dacă poți, adaugă întinderea Ahile și în celelalte zile.",
     "În timpul exercițiilor nu ar trebui să simți durere. Dacă apare durere, oprește-te și cere părerea medicului sau a kinetoterapeutului.",
-    "Dacă ai nevoie de mai mult efort, sursa propune greutăți la gleznă: începi cu aproximativ 2 kg și crești treptat spre 4 kg. Aici exercițiile sunt fără greutăți.",
+    "Dacă ai nevoie de mai mult efort, poți folosi greutăți la gleznă: începi cu aproximativ 2 kg.",
     "Dacă doare doar un genunchi, alege în Setări „Genunchiul afectat”: aplicația face doar piciorul ales, la exercițiile pe un singur picior."
   ],
   "phrases": {
@@ -40,7 +40,7 @@ window.PROGRAMS.push({
     {
       "id": "go1",
       "title": "Întinderea tendonului lui Ahile",
-      "sheet": "Reformulat după sursă: în picioare, cu fața la perete. Piciorul afectat e întins în spate, cu talpa pe podea și vârful ușor spre interior; celălalt genunchi e ușor îndoit, în față. Împingi șoldurile spre perete, fără să arcuiești spatele. Ții 30 de secunde, apoi relaxezi 30 de secunde. 2 serii a câte 4 repetări, 6-7 zile pe săptămână.",
+      "sheet": "În picioare, cu fața la perete. Piciorul afectat e întins în spate, cu talpa pe podea și vârful ușor spre interior; celălalt genunchi e ușor îndoit, în față. Împingi șoldurile spre perete, fără să arcuiești spatele. Ții 30 de secunde, apoi relaxezi 30 de secunde. 2 serii a câte 4 repetări, 6-7 zile pe săptămână.",
       "plain": "În picioare, cu fața la perete și mâinile pe perete. Un picior e întins în spate, cu călcâiul pe podea; celălalt genunchi e ușor îndoit în față. Împinge șoldurile spre perete, fără să arcuiești spatele. Ține 30 de secunde, relaxează 30 de secunde. 2 serii de 4 repetări.",
       "intro": "Stai în picioare, cu fața la perete și mâinile pe perete. Un picior este întins în spate, cu călcâiul pe podea, iar celălalt genunchi este ușor îndoit. Împinge șoldurile spre perete, fără să arcuiești spatele. Ține treizeci de secunde, apoi relaxează treizeci de secunde. Două serii de patru repetări.",
       "view": "standing",
@@ -98,7 +98,7 @@ window.PROGRAMS.push({
     {
       "id": "go2",
       "title": "Întinderea cvadricepsului, în picioare",
-      "sheet": "Reformulat după sursă: în picioare, cu mâna pe spătarul unui scaun sau pe perete. Îndoaie genunchiul și adu călcâiul spre fese, prinzând glezna cu mâna și trăgând ușor. Ține 30-60 de secunde (aici: 30), apoi celălalt picior. Fără să arcuiești sau să rotești spatele. 2-3 repetări (aici: 2), 4-5 zile pe săptămână.",
+      "sheet": "În picioare, cu mâna pe spătarul unui scaun sau pe perete. Îndoaie genunchiul și adu călcâiul spre fese, prinzând glezna cu mâna și trăgând ușor. Ține 30-60 de secunde (aici: 30), apoi celălalt picior. Fără să arcuiești sau să rotești spatele. 2-3 repetări (aici: 2), 4-5 zile pe săptămână.",
       "plain": "În picioare, cu o mână pe spătarul scaunului. Îndoaie genunchiul și adu călcâiul spre fese, prinzând glezna cu mâna. Ține 30 de secunde, fără să arcuiești spatele. Apoi celălalt picior. 2 repetări pe fiecare picior.",
       "intro": "Stai în picioare, cu o mână pe spătarul scaunului. Îndoaie genunchiul și adu călcâiul spre fese, prinzând glezna cu mâna. Ține treizeci de secunde, fără să arcuiești spatele. Apoi fă la fel cu celălalt picior. Două repetări pe fiecare picior.",
       "view": "standing",
@@ -155,7 +155,7 @@ window.PROGRAMS.push({
     {
       "id": "go3",
       "title": "Întinderea ischiogambierilor, culcat pe spate",
-      "sheet": "Reformulat după sursă: culcat pe spate, cu genunchii îndoiți. Ridici un picior și aduci genunchiul spre piept, prinzi coapsa în spate, sub genunchi, cu ambele mâini. Întinzi încet piciorul spre cap până simți întinderea. Ții 30-60 de secunde (aici: 30), relaxezi 30 de secunde, apoi celălalt picior. Nu trage de articulația genunchiului; dacă nu ajungi cu mâinile, folosește un prosop. 2-3 repetări (aici: 2), 4-5 zile pe săptămână.",
+      "sheet": "Culcat pe spate, cu genunchii îndoiți. Ridici un picior și aduci genunchiul spre piept, prinzi coapsa în spate, sub genunchi, cu ambele mâini. Întinzi încet piciorul spre cap până simți întinderea. Ții 30-60 de secunde (aici: 30), relaxezi 30 de secunde, apoi celălalt picior. Nu trage de articulația genunchiului; dacă nu ajungi cu mâinile, folosește un prosop. 2-3 repetări (aici: 2), 4-5 zile pe săptămână.",
       "plain": "Culcat pe spate, genunchii îndoiți. Ridică un picior, prinde-l cu ambele mâini în spatele coapsei (nu de genunchi) și trage-l ușor spre cap, cu piciorul întins. Ține 30 de secunde, relaxează 30 de secunde. Apoi celălalt picior. 2 repetări pe fiecare picior.",
       "intro": "Întinde-te pe spate, cu genunchii îndoiți. Ridică un picior și prinde-l cu ambele mâini în spatele coapsei, nu de genunchi. Trage-l ușor spre cap, cu piciorul întins. Ține treizeci de secunde, apoi relaxează treizeci de secunde. Apoi celălalt picior. Două repetări pe fiecare picior.",
       "view": "supineTall",
@@ -212,7 +212,7 @@ window.PROGRAMS.push({
     {
       "id": "go4",
       "title": "Genuflexiuni ușoare",
-      "sheet": "Reformulat după sursă: în picioare, cu picioarele depărtate. Cu pieptul înainte, cobori coapsele cam 25 cm, ca și cum te-ai așeza pe un scaun, cu greutatea pe călcâie. Ții 5 secunde, apoi te ridici împingând în călcâie, fără să te apleci din trunchi. 3 serii de 10 repetări, 4-5 zile pe săptămână. Aici redus la 2 serii de 10 repetări, ca programul să fie mai scurt (sursa: 3 serii de 10).",
+      "sheet": "În picioare, cu picioarele depărtate. Cu pieptul înainte, cobori coapsele cam 25 cm, ca și cum te-ai așeza pe un scaun, cu greutatea pe călcâie. Ții 5 secunde, apoi te ridici împingând în călcâie, fără să te apleci din trunchi. 3 serii de 10 repetări, 4-5 zile pe săptămână.",
       "plain": "În picioare, picioarele depărtate. Coboară cam 25 cm, ca și cum te-ai așeza pe un scaun, cu greutatea pe călcâie și pieptul înainte. Ține 5 secunde, apoi ridică-te împingând în călcâie, fără să te apleci din trunchi. 2 serii de 10 repetări.",
       "intro": "Stai în picioare, cu picioarele depărtate. Coboară cam douăzeci și cinci de centimetri, ca și cum te-ai așeza pe un scaun, cu greutatea pe călcâie. Ține cinci secunde, apoi ridică-te împingând în călcâie. Două serii de zece repetări.",
       "view": "standing",
@@ -246,7 +246,7 @@ window.PROGRAMS.push({
     {
       "id": "go5",
       "title": "Flexia genunchiului, în picioare",
-      "sheet": "Reformulat după sursă: în picioare, cu mâna pe spătarul unui scaun. Îndoaie genunchiul piciorului afectat și ridică călcâiul spre tavan cât poți de sus, fără durere. Ține 5 secunde, apoi relaxează. Genunchii apropiați. 3 serii de 10 repetări, 4-5 zile pe săptămână. Aici redus la 2 serii de 10 repetări, ca programul să fie mai scurt (sursa: 3 serii de 10).",
+      "sheet": "În picioare, cu mâna pe spătarul unui scaun. Îndoaie genunchiul piciorului afectat și ridică călcâiul spre tavan cât poți de sus, fără durere. Ține 5 secunde, apoi relaxează. Genunchii apropiați. 3 serii de 10 repetări, 4-5 zile pe săptămână.",
       "plain": "În picioare, ține-te de un scaun. Îndoaie genunchiul și ridică călcâiul spre tavan cât poți de sus, fără durere, cu genunchii apropiați. Ține 5 secunde, apoi coboară. 2 serii de 10 repetări pe piciorul ales.",
       "intro": "Stai în picioare, ținându-te de spătarul scaunului. Îndoaie genunchiul și ridică călcâiul spre tavan cât poți de sus, fără durere, cu genunchii apropiați. Ține cinci secunde, apoi coboară. Două serii de zece repetări.",
       "view": "standing",

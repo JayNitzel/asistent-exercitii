@@ -10,7 +10,8 @@ window.PROGRAMS.push({
   "group": "Spondilită anchilozantă (fișe traduse din spaniolă)",
   "subtitle": "Mobilizarea segmentului cervical și relaxarea cefei și a umerilor",
   "note": "Fișă tradusă din spaniolă. Se repetă de 2 ori pe zi, așezat pe un taburet, dacă se poate în fața unei oglinzi.",
-  "defaults": { "reps": 10, "rest": 10, "perDay": 2 },
+  "defaults": { "reps": 6, "rest": 10, "perDay": 2 },
+  "repsRange": [5, 7],
   "phrases": {
     "repFirst": "Repetarea {n} din {N}.",
     "repN": "Repetarea {n}.",
@@ -129,12 +130,11 @@ window.PROGRAMS.push({
     {
       "id": "spc6",
       "title": "Brațele ridicate lateral, la nivelul umerilor",
-      "sheet": "Ambele brațe ridicate lateral, la înălțimea umerilor. (Original: „Ambos brazos elevados lateralmente, a la altura de los hombros.” Fișa nu precizează numărul de repetări: se folosește valoarea implicită, 6.)",
-      "plain": "Așezat, ridică ambele brațe lateral până la înălțimea umerilor, apoi coboară-le. Fișa nu spune câte repetări: 6. Vederea e din spate.",
+      "sheet": "Ambele brațe ridicate lateral, la înălțimea umerilor. (Original: „Ambos brazos elevados lateralmente, a la altura de los hombros.”)",
+      "plain": "Așezat, ridică ambele brațe lateral până la înălțimea umerilor, apoi coboară-le. Exercițiul se repetă de 5-7 ori. Se ajustează în Setări. Vederea e din spate.",
       "intro": "Stai pe un taburet. Ridică ambele brațe lateral, până la înălțimea umerilor, apoi coboară-le.",
       "view": "backSeatWide",
       "start": "bsDownW",
-      "reps": 6,
       "steps": [
         { "cue": "Ridică ambele brațe lateral, până la înălțimea umerilor.", "label": "Brațele lateral, la umeri", "pose": "bsOutW", "move": 3, "hl": ["armL", "armR"] },
         { "cue": "Coboară brațele.", "label": "Coboară brațele", "pose": "bsDownW", "move": 3, "hl": ["armL", "armR"] }

@@ -7,7 +7,7 @@ window.PROGRAMS.push({
   "title": "Faza 2",
   "group": "Programul Williams · coloana lombară",
   "subtitle": "Programul Williams · coloana lombară",
-  "note": "Fișa nu precizează numărul de repetări la Faza 2; folosim aceeași setare ca la Faza 1 (se schimbă în Setări).",
+  "note": "Fiecare exercițiu se repetă de 5-7 ori. Se ajustează în Setări.",
   "defaults": { "reps": 6, "rest": 10, "perDay": 2 },
   "repsRange": [5, 7],
   "phrases": {

@@ -7,9 +7,9 @@ window.PROGRAMS.push({
   "title": "Faza 3",
   "group": "Programul Williams · coloana lombară",
   "subtitle": "Programul Williams · asuplizarea coloanei lombare și tonifierea musculaturii slabe",
-  "note": "Fișa cere 8-10 repetări pentru fiecare exercițiu, însoțite de respirație lentă (se schimbă în Setări).",
+  "note": "Fiecare exercițiu se repetă de 6-10 ori, însoțite de respirație lentă. Se ajustează în Setări.",
   "defaults": { "reps": 8, "rest": 10, "perDay": 2 },
-  "repsRange": [8, 10],
+  "repsRange": [6, 10],
   "phrases": {
     "repFirst": "Repetarea {n} din {N}.",
     "repN": "Repetarea {n}.",

@@ -7,9 +7,9 @@ window.PROGRAMS.push({
   "title": "Program cervico-dorsal",
   "group": "Programe de kinetoterapie",
   "subtitle": "Kinetoterapie pentru reeducarea coloanei cervico-dorsale",
-  "note": "Fișa nu precizează numărul de repetări; folosim 6 (se schimbă în Setări). Mișcările se fac lent.",
+  "note": "Fiecare exercițiu se repetă de 5-7 ori. Se ajustează în Setări. Mișcările se fac lent.",
   "defaults": { "reps": 6, "rest": 10, "perDay": 2 },
-  "repsRange": [4, 10],
+  "repsRange": [5, 7],
   "phrases": {
     "repFirst": "Repetarea {n} din {N}.",
     "repN": "Repetarea {n}.",

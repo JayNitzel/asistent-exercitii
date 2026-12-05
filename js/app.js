@@ -259,7 +259,7 @@
   function route(st) {
     st = st || { s: 'home' };
     if (st.s === 'prog' || st.s === 'player') { viewIdx = Math.min(PROGRAMS.length - 1, Math.max(0, st.pi || 0)); renderProg(); show('progScreen'); }
-    else if (st.s === 'settings') show('settingsScreen');
+    else if (st.s === 'settings') { buildRepSettings(); show('settingsScreen'); }
     else { renderIndex(); show('home'); }
   }
   function go(st) {
@@ -273,7 +273,25 @@
   });
 
   /* ---------- setări ---------- */
+  // numărul de repetări, câte unul pentru fiecare program la care poate fi ales (același cu cel din pagina programului)
+  function buildRepSettings() {
+    const box = $('repSettings');
+    box.innerHTML = '';
+    PROGRAMS.forEach((p) => {
+      if (!p.repsRange) return;
+      const lab = document.createElement('label');
+      lab.append(`Repetări – ${p.title}`);
+      const sel = document.createElement('select');
+      for (let n = p.repsRange[0]; n <= p.repsRange[1]; n++) { const o = document.createElement('option'); o.value = o.textContent = String(n); sel.appendChild(o); }
+      sel.value = String(settings.repsBy[p.id] || p.defaults.reps);
+      sel.onchange = () => { settings.repsBy[p.id] = +sel.value; saveSettings(); renderHome(); };
+      lab.appendChild(sel);
+      box.appendChild(lab);
+    });
+  }
+
   function initSettings() {
+    buildRepSettings();
     $('setKnee').value = settings.knee || 'both';
     $('setKnee').onchange = (e) => { settings.knee = e.target.value; saveSettings(); renderHome(); };
     $('setRest').value = settings.rest;

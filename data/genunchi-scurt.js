@@ -9,7 +9,7 @@ window.PROGRAMS.push({
   "title": "Genunchi · sesiune scurtă",
   "group": "Exerciții pentru genunchi (din surse online)",
   "subtitle": "6 exerciții alese din programul de recuperare (sursa: doctorortoped.ro), cam 30 de minute pe un picior",
-  "note": "Program din surse online, nu de la terapeutul tău: confirmă-l cu medicul. Variantă scurtă: cu un singur picior ales în Setări ține cam 30 de minute.",
+  "note": "Variantă scurtă: cu un singur picior ales în Setări ține cam 30 de minute.",
   "defaults": {
     "reps": 10,
     "rest": 10,
@@ -38,7 +38,7 @@ window.PROGRAMS.push({
     {
       "id": "go2",
       "title": "Întinderea cvadricepsului, în picioare",
-      "sheet": "Reformulat după sursă: în picioare, cu mâna pe spătarul unui scaun sau pe perete. Îndoaie genunchiul și adu călcâiul spre fese, prinzând glezna cu mâna și trăgând ușor. Ține 30-60 de secunde (aici: 30), apoi celălalt picior. Fără să arcuiești sau să rotești spatele. 2-3 repetări (aici: 2), 4-5 zile pe săptămână.",
+      "sheet": "În picioare, cu mâna pe spătarul unui scaun sau pe perete. Îndoaie genunchiul și adu călcâiul spre fese, prinzând glezna cu mâna și trăgând ușor. Ține 30-60 de secunde (aici: 30), apoi celălalt picior. Fără să arcuiești sau să rotești spatele. 2-3 repetări (aici: 2), 4-5 zile pe săptămână.",
       "plain": "În picioare, cu o mână pe spătarul scaunului. Îndoaie genunchiul și adu călcâiul spre fese, prinzând glezna cu mâna. Ține 30 de secunde, fără să arcuiești spatele. Apoi celălalt picior. 2 repetări pe fiecare picior.",
       "intro": "Stai în picioare, cu o mână pe spătarul scaunului. Îndoaie genunchiul și adu călcâiul spre fese, prinzând glezna cu mâna. Ține treizeci de secunde, fără să arcuiești spatele. Apoi fă la fel cu celălalt picior. Două repetări pe fiecare picior.",
       "view": "standing",
@@ -95,7 +95,7 @@ window.PROGRAMS.push({
     {
       "id": "go5",
       "title": "Flexia genunchiului, în picioare",
-      "sheet": "Reformulat după sursă: în picioare, cu mâna pe spătarul unui scaun. Îndoaie genunchiul piciorului afectat și ridică călcâiul spre tavan cât poți de sus, fără durere. Ține 5 secunde, apoi relaxează. Genunchii apropiați. 3 serii de 10 repetări, 4-5 zile pe săptămână. Aici redus la 2 serii de 10 repetări, ca programul să fie mai scurt (sursa: 3 serii de 10).",
+      "sheet": "În picioare, cu mâna pe spătarul unui scaun. Îndoaie genunchiul piciorului afectat și ridică călcâiul spre tavan cât poți de sus, fără durere. Ține 5 secunde, apoi relaxează. Genunchii apropiați. 3 serii de 10 repetări, 4-5 zile pe săptămână.",
       "plain": "În picioare, ține-te de un scaun. Îndoaie genunchiul și ridică călcâiul spre tavan cât poți de sus, fără durere, cu genunchii apropiați. Ține 5 secunde, apoi coboară. 2 serii de 10 repetări pe piciorul ales.",
       "intro": "Stai în picioare, ținându-te de spătarul scaunului. Îndoaie genunchiul și ridică călcâiul spre tavan cât poți de sus, fără durere, cu genunchii apropiați. Ține cinci secunde, apoi coboară. Două serii de zece repetări.",
       "view": "standing",
@@ -155,7 +155,7 @@ window.PROGRAMS.push({
     {
       "id": "go7",
       "title": "Extensia genunchiului, așezat",
-      "sheet": "Reformulat după sursă: așezat pe un scaun, cu spatele drept. Încordează mușchii coapsei și ridică piciorul afectat cât poți de sus, ținând mușchii încordați 5 secunde. Relaxează și coboară piciorul pe podea. Nu legăna piciorul și nu-l forța dincolo de limita fără durere. 3 serii de 10 repetări, 4-5 zile pe săptămână. Aici redus la 2 serii de 10 repetări, ca programul să fie mai scurt (sursa: 3 serii de 10).",
+      "sheet": "Așezat pe un scaun, cu spatele drept. Încordează mușchii coapsei și ridică piciorul afectat cât poți de sus, ținând mușchii încordați 5 secunde. Relaxează și coboară piciorul pe podea. Nu legăna piciorul și nu-l forța dincolo de limita fără durere. 3 serii de 10 repetări, 4-5 zile pe săptămână.",
       "plain": "Așezat pe scaun, cu spatele drept. Încordează coapsa și ridică un picior întins cât poți de sus, fără să-l legeni. Ține 5 secunde, apoi coboară. 2 serii de 10 repetări pe piciorul ales.",
       "intro": "Stai pe scaun, cu spatele drept. Încordează coapsa și ridică un picior cât poți de sus, fără să-l legeni. Ține cinci secunde, apoi coboară-l pe podea. Două serii de zece repetări.",
       "view": "seatedWide",
@@ -211,7 +211,7 @@ window.PROGRAMS.push({
     {
       "id": "go8",
       "title": "Ridicarea piciorului întins, culcat pe spate",
-      "sheet": "Reformulat după sursă (titlul spune culcat pe spate, descrierea de pe pagină vorbește despre sprijin pe coate; aici am ales varianta culcat pe spate): piciorul afectat e întins, celălalt genunchi e îndoit cu talpa pe podea. Încordezi coapsa și ridici piciorul vreo 15-20 cm. Ții 5 secunde, apoi cobori și relaxezi. Fără să încordezi gâtul sau umerii. 3 serii de 10 repetări, 4-5 zile pe săptămână. Aici redus la 2 serii de 10 repetări, ca programul să fie mai scurt (sursa: 3 serii de 10).",
+      "sheet": "Piciorul afectat e întins, celălalt genunchi e îndoit cu talpa pe podea. Încordezi coapsa și ridici piciorul vreo 15-20 cm. Ții 5 secunde, apoi cobori și relaxezi. Fără să încordezi gâtul sau umerii. 3 serii de 10 repetări, 4-5 zile pe săptămână.",
       "plain": "Culcat pe spate, un picior întins și celălalt genunchi îndoit, cu talpa pe podea. Încordează coapsa și ridică piciorul întins cam 15-20 cm. Ține 5 secunde, apoi coboară. 2 serii de 10 repetări pe piciorul ales.",
       "intro": "Întinde-te pe spate, cu un picior întins și celălalt genunchi îndoit, cu talpa pe podea. Încordează coapsa și ridică piciorul întins cam cincisprezece sau douăzeci de centimetri. Ține cinci secunde, apoi coboară și relaxează. Două serii de zece repetări.",
       "view": "supine",
@@ -267,7 +267,7 @@ window.PROGRAMS.push({
     {
       "id": "go10",
       "title": "Abducția șoldului, culcat pe o parte",
-      "sheet": "Reformulat după sursă: culcat pe o parte, cu piciorul afectat deasupra, iar cel de jos îndoit, ca sprijin. Întinde piciorul de sus și ridică-l la aproximativ 45 de grade. Ține 5 secunde, apoi coboară încet și relaxează 2 secunde. Nu răsuci piciorul ca să urci mai sus. 3 serii de 20 de repetări, 4-5 zile pe săptămână. Aici redus la 2 serii de 10 repetări, ca programul să fie mai scurt (sursa: 3 serii de 20).",
+      "sheet": "Culcat pe o parte, cu piciorul afectat deasupra, iar cel de jos îndoit, ca sprijin. Întinde piciorul de sus și ridică-l la aproximativ 45 de grade. Ține 5 secunde, apoi coboară încet și relaxează 2 secunde. Nu răsuci piciorul ca să urci mai sus. 3 serii de 20 de repetări, 4-5 zile pe săptămână.",
       "plain": "Culcat pe o parte, piciorul ales deasupra, iar cel de jos îndoit. Ridică piciorul de sus, întins, la aproximativ 45 de grade, fără să răsucești piciorul. Ține 5 secunde, coboară încet și relaxează 2 secunde. 2 serii de 10 repetări. Vederea e de sus.",
       "intro": "Întinde-te pe o parte, cu piciorul ales deasupra, iar piciorul de jos îndoit. Ridică piciorul de sus, întins, la aproximativ patruzeci și cinci de grade. Ține cinci secunde, apoi coboară încet și relaxează două secunde. Două serii de zece repetări.",
       "view": "lyTop",
@@ -341,7 +341,7 @@ window.PROGRAMS.push({
     {
       "id": "go12",
       "title": "Presa cu bandă elastică",
-      "sheet": "Reformulat după sursă: așezat pe podea, cu coatele îndoite. Pune mijlocul unei benzi elastice sub talpa piciorului afectat și ține capetele în mâini. Încordează coapsa și adu genunchiul spre piept, apoi întinde piciorul, împingând în bandă. Ține 2 secunde, relaxează și adu talpa pe podea. Abdomenul rămâne încordat. 3 serii de 10 repetări, 4-5 zile pe săptămână (fără greutăți la gleznă pentru acest exercițiu). Aici redus la 2 serii de 10 repetări, ca programul să fie mai scurt (sursa: 3 serii de 10).",
+      "sheet": "Așezat pe podea, cu coatele îndoite. Pune mijlocul unei benzi elastice sub talpa piciorului afectat și ține capetele în mâini. Încordează coapsa și adu genunchiul spre piept, apoi întinde piciorul, împingând în bandă. Ține 2 secunde, relaxează și adu talpa pe podea. Abdomenul rămâne încordat. 3 serii de 10 repetări, 4-5 zile pe săptămână (fără greutăți la gleznă pentru acest exercițiu).",
       "plain": "Așezat pe podea, cu banda elastică sub talpa piciorului ales și capetele în mâini. Adu genunchiul spre piept, apoi întinde piciorul împingând în bandă. Ține 2 secunde, relaxează. Abdomenul încordat. 2 serii de 10 repetări. Ai nevoie de o bandă elastică.",
       "intro": "Stai pe podea, cu banda elastică sub talpa piciorului ales și capetele în mâini. Adu genunchiul spre piept, apoi întinde piciorul, împingând în bandă. Ține două secunde, apoi relaxează. Ține abdomenul încordat. Două serii de zece repetări.",
       "view": "floorSit",

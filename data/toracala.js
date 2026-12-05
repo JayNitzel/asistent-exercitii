@@ -55,7 +55,7 @@ window.PROGRAMS.push({
       "id": "th3",
       "title": "Stretching pentru marele dorsal",
       "sheet": "Rolul acestui exercițiu este de a reduce durerile de coloană toracală. Din poziția așezat pe un scaun cu spătar redus, se poziționează mâinile la ceafă și se efectuează o inspirație în aplecare ușoară spre înainte. Apoi se vor face extensii de trunchi cu șezutul lipit de spătarul scaunului, pe durata unei expirații. Coatele se vor conduce permanent în direcția înapoi-sus. (1 serie x 5 repetări pe partea dreaptă, 1 serie x 5 repetări pe partea stângă; 5 secunde / repetare)",
-      "plain": "ATENȚIE: textul tipărit în fișă la acest exercițiu repetă exercițiul 1. Aici am urmat titlul și desenele: așezat, ridică un braț deasupra capului și înclină trunchiul spre partea opusă, ca să întinzi mușchiul mare dorsal. Ține 5 secunde. 5 repetări pe fiecare parte. Confirmă varianta cu terapeutul. Vederea e din spate: stânga ta este stânga ecranului.",
+      "plain": "Așezat, ridică un braț deasupra capului și înclină trunchiul spre partea opusă, ca să întinzi mușchiul mare dorsal. Ține 5 secunde. 5 repetări pe fiecare parte. Vederea e din spate: stânga ta este stânga ecranului.",
       "intro": "Stai pe un scaun. Ridică un braț deasupra capului și înclină trunchiul spre partea opusă, ca să întinzi mușchiul mare dorsal. Ține cinci secunde. Cinci repetări pe fiecare parte.",
       "view": "backSeatTall",
       "start": "bsLatStrC",

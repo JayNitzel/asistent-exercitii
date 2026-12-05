@@ -98,10 +98,10 @@ window.PROGRAMS.push({
       "plain": "Din patru labe, lasă șezutul pe călcâie și întinde brațele în față pe podea. Ține 10 secunde, apoi revino în patru labe.",
       "intro": "Din patru labe, lasă șezutul pe călcâie, întinde brațele în față și ține zece secunde. Apoi revino în patru labe.",
       "view": "quad",
-      "start": "quad",
+      "start": "quadK",
       "steps": [
-        { "cue": "Lasă șezutul pe călcâie și întinde brațele în față. Ține zece secunde.", "label": "Șezutul pe călcâie, brațele înainte", "pose": "child", "move": 3.5, "hold": 10, "hl": ["back"] },
-        { "cue": "Revino în patru labe.", "label": "Revino în patru labe", "pose": "quad", "move": 3.5, "hl": [] }
+        { "cue": "Lasă șezutul pe călcâie și întinde brațele în față. Ține zece secunde.", "label": "Șezutul pe călcâie, brațele înainte", "pose": "childK", "move": 3.5, "hold": 10, "hl": ["back"] },
+        { "cue": "Revino în patru labe.", "label": "Revino în patru labe", "pose": "quadK", "move": 3.5, "hl": [] }
       ]
     },
     {

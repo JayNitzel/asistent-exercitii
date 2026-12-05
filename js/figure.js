@@ -302,6 +302,12 @@
     crunchUpL: crunch(76),
     crunchUpR: crunch(122),
     quad: quad({}),
+    // șezut pe călcâie, brațele înainte (Faza 3 ex. 5): genunchii rămân pe loc (punct fix) pe toată durata; se mișcă doar șoldul, trunchiul și brațele
+    quadK: quad({ legL: legS([400, 9], -1, [300, 12.5]), legR: legS([394, 9], -1, [297, 12.5]) }),
+    childK: quad({
+      hip: [386, 58], torso: 188, legL: legS([400, 9], -1, [300, 12.5]), legR: legS([394, 9], -1, [297, 12.5]),
+      armL: arm([122, 6], 1), armR: arm([132, 6], 1)
+    }),
     child: quad({
       hip: [386, 58], torso: 188, legL: legS([400, 9], -1), legR: legS([394, 9], -1),
       armL: arm([122, 6], 1), armR: arm([132, 6], 1)

@@ -65,17 +65,16 @@ window.PROGRAMS.push({
       "id": "f3e3",
       "title": "Bicicleta în aer",
       "sheet": "Din culcat pe spate, se face bicicleta cu pelvisul mult basculat înainte.",
-      "plain": "Pe spate, pedalează cu picioarele în aer, ca pe bicicletă, ținând bazinul mult basculat înainte, așa cum ți-a arătat terapeutul.",
-      "intro": "Întins pe spate, pedalează cu picioarele în aer, ca pe bicicletă, ținând bazinul mult basculat înainte.",
+      "plain": "Pe spate, pedalează cu picioarele în aer, ca pe bicicletă, ținând bazinul mult basculat înainte, așa cum ți-a arătat terapeutul. Fiecare repetare durează 6 secunde, apoi cobori picioarele.",
+      "intro": "Întins pe spate, pedalează cu picioarele în aer, ca pe bicicletă, ținând bazinul mult basculat înainte. Fiecare repetare durează șase secunde, apoi coboară picioarele.",
       "view": "supineTall",
       "start": "flatTall",
       "steps": [
-        { "cue": "Pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeA", "move": 1.4, "hl": [] },
-        { "cue": "Pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeB", "move": 1.4, "hl": [], "quiet": true },
-        { "cue": "Pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeA", "move": 1.4, "hl": [], "quiet": true },
-        { "cue": "Pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeB", "move": 1.4, "hl": [], "quiet": true },
-        { "cue": "Pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeA", "move": 1.4, "hl": [], "quiet": true },
-        { "cue": "Pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeB", "move": 1.4, "hl": [], "quiet": true }
+        { "cue": "Ridică picioarele și pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeA", "move": 1.5, "hl": [] },
+        { "cue": "Pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeB", "move": 1.5, "hl": [], "quiet": true },
+        { "cue": "Pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeA", "move": 1.5, "hl": [], "quiet": true },
+        { "cue": "Pedalează în aer, ca pe bicicletă.", "label": "Pedalează în aer", "pose": "bikeB", "move": 1.5, "hl": [], "quiet": true },
+        { "cue": "Coboară picioarele.", "label": "Coboară picioarele", "pose": "flatTall", "move": 2, "hl": [] }
       ]
     },
     {

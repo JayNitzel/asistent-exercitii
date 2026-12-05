@@ -1335,9 +1335,10 @@
       const fr = rad(p.footRot);
 
       const drawLeg = (obj, spec, side, active) => {
-        let r = solve(hip, spec, L.thigh, L.shin);
-        // genunchiul nu coboară sub podea (ex. șezut pe călcâie: genunchiul de pe podea se desena pe jumătate sub ea): se ridică la grosimea coapsei
-        if (!spec.k && r.mid[1] < 9 && Math.abs(hip[1] - 12.5) < L.thigh) {
+        // glezna, genunchiul și laba nu coboară sub podea (restricții continue, fără salturi): glezna ≥ 9, genunchiul ≥ 12,5 (grosimea coapsei), laba ≥ 7
+        const sp = !spec.k && spec.t[1] < 9 ? Object.assign({}, spec, { t: [spec.t[0], 9] }) : spec;
+        let r = solve(hip, sp, L.thigh, L.shin);
+        if (!spec.k && r.mid[1] < 12.5 && Math.abs(hip[1] - 12.5) < L.thigh) {
           const dy = hip[1] - 12.5, kx = hip[0] + (r.mid[0] >= hip[0] ? 1 : -1) * Math.sqrt(L.thigh * L.thigh - dy * dy);
           const knee = [kx, 12.5], ex = r.end[0] - kx, ey = r.end[1] - 12.5, el = Math.hypot(ex, ey) || 1;
           r = { mid: knee, end: [kx + (ex / el) * L.shin, 12.5 + (ey / el) * L.shin] };
@@ -1345,7 +1346,11 @@
         const sx = r.end[0] - r.mid[0], sy = r.end[1] - r.mid[1], sl = Math.hypot(sx, sy) || 1;
         const ux = sx / sl, uy = sy / sl;
         const fx = ux * Math.cos(fr) - uy * Math.sin(fr), fy = ux * Math.sin(fr) + uy * Math.cos(fr);
-        const toe = [r.end[0] + fx * L.foot, r.end[1] + fy * L.foot];
+        let toe = [r.end[0] + fx * L.foot, r.end[1] + fy * L.foot];
+        if (!spec.k && toe[1] < 7) { // laba nu trece prin podea: se ridică la nivelul podelei, păstrându-și lungimea
+          const ddy = 7 - r.end[1], ddx = Math.sqrt(Math.max(0, L.foot * L.foot - ddy * ddy));
+          toe = [r.end[0] + (p.footRot === 0 ? -p.faceSign : (fx >= 0 ? 1 : -1)) * ddx, 7]; // la patru labe / șezut pe călcâie laba stă cu vârful spre înapoi (partea opusă privirii)
+        }
         setLine(obj.segs[0], hip, r.mid);
         setLine(obj.segs[1], r.mid, r.end);
         setLine(obj.segs[2], r.end, toe);

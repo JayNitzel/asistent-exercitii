@@ -108,14 +108,14 @@ window.PROGRAMS.push({
       "id": "f3e6",
       "title": "Braț și picior opus",
       "sheet": "Din 4 labe se ridică braț - picior opus.",
-      "plain": "Din patru labe, ridică brațul stâng întins în față și, în același timp, piciorul drept întins în spate. Coboară, apoi la fel cu brațul drept și piciorul stâng.",
-      "intro": "Din patru labe, ridică brațul stâng întins înainte și piciorul drept întins în spate, în același timp. Coboară, apoi fă la fel cu brațul drept și piciorul stâng.",
+      "plain": "Din patru labe, ridică brațul stâng întins în față și, în același timp, piciorul drept întins în spate. Ține 5 secunde. Coboară, apoi la fel cu brațul drept și piciorul stâng.",
+      "intro": "Din patru labe, ridică brațul stâng întins înainte și piciorul drept întins în spate, în același timp. Ține cinci secunde. Coboară, apoi fă la fel cu brațul drept și piciorul stâng.",
       "view": "quad",
       "start": "quad",
       "steps": [
-        { "cue": "Ridică brațul stâng și piciorul drept.", "label": "Brațul stâng și piciorul drept", "pose": "bdLArmRLeg", "move": 3, "hl": ["armL", "legR"] },
+        { "cue": "Ridică brațul stâng și piciorul drept. Ține cinci secunde.", "label": "Brațul stâng și piciorul drept", "pose": "bdLArmRLeg", "move": 3, "hold": 5, "hl": ["armL", "legR"] },
         { "cue": "Coboară.", "label": "Coboară", "pose": "quad", "move": 3, "hl": [] },
-        { "cue": "Ridică brațul drept și piciorul stâng.", "label": "Brațul drept și piciorul stâng", "pose": "bdRArmLLeg", "move": 3, "hl": ["armR", "legL"] },
+        { "cue": "Ridică brațul drept și piciorul stâng. Ține cinci secunde.", "label": "Brațul drept și piciorul stâng", "pose": "bdRArmLLeg", "move": 3, "hold": 5, "hl": ["armR", "legL"] },
         { "cue": "Coboară.", "label": "Coboară", "pose": "quad", "move": 3, "hl": [] }
       ]
     },

@@ -1354,9 +1354,13 @@
       leg(f.A, hipA, p.kA, p.aA, hl.has('legL'));
       leg(f.B, hipB, p.kB, p.aB, hl.has('legR'));
       // piciorul care trece peste celălalt se desenează deasupra
-      const topKey = p.top === 'A' ? 'A' : 'B';
+      // (în tranziții „top" nu se interpolează: aflăm piciorul încrucișat din cât a trecut glezna peste poziția ei obișnuită)
+      const crA = (p.aA[0] - 266) / 60, crB = (334 - p.aB[0]) / 60, crossed = Math.max(crA, crB) > 0.03;
+      const topKey = crossed ? (crA >= crB ? 'A' : 'B') : (p.top === 'A' ? 'A' : 'B');
       f.A.g.parentNode.appendChild(f[topKey === 'A' ? 'B' : 'A'].g); f.A.g.parentNode.appendChild(f[topKey].g);
       ['torso', 'neck', 'head', 'nose'].forEach((n) => f.A.g.parentNode.appendChild(f[n]));
+      // picioarele (coapsele) vin spre privitor: se desenează peste partea de jos a trunchiului / abdomen (dar sub cap și brațe)
+      f.A.g.parentNode.insertBefore(f[topKey === 'A' ? 'B' : 'A'].g, f.neck); f.A.g.parentNode.insertBefore(f[topKey].g, f.neck);
       const tcol = hl.has('back') ? AMBER : '#aebdca';
       f.torso.setAttribute('d', `M278,${Y(p.hy)} L${X(shA[0])},${Y(shA[1])} L${X(shB[0])},${Y(shB[1])} L322,${Y(p.hy)} Z`);
       f.torso.setAttribute('fill', tcol); f.torso.setAttribute('stroke', tcol);

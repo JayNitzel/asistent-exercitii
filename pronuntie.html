@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Test pronunție</title>
+<style>body{font-family:system-ui,sans-serif;background:#0d1520;color:#eef3f8;margin:0;padding:18px;max-width:640px;margin:auto}
+.v{background:#162231;border-radius:14px;padding:14px;margin:12px 0}button{font-size:18px;padding:14px 18px;border:0;border-radius:12px;
+background:#37d4c4;color:#052622;font-weight:700}.t{color:#9db0c3;margin-top:8px;font-size:15px}p{color:#9db0c3}</style></head><body>
+<h2>Test pronunție: „fesieri”</h2><p>Ascultă fiecare variantă și spune-mi litera celei care sună corect.</p>
+<div class="v"><button onclick="play('A')">▶ Varianta A</button> <b>fesieri</b><div class="t">Întindere pentru mușchii fesieri.</div><audio id="aA" src="pron/A.mp3" preload="auto"></audio></div>
+<div class="v"><button onclick="play('B')">▶ Varianta B</button> <b>fe-si-e-ri</b><div class="t">Întindere pentru mușchii fe-si-e-ri.</div><audio id="aB" src="pron/B.mp3" preload="auto"></audio></div>
+<div class="v"><button onclick="play('C')">▶ Varianta C</button> <b>fesi-eri</b><div class="t">Întindere pentru mușchii fesi-eri.</div><audio id="aC" src="pron/C.mp3" preload="auto"></audio></div>
+<div class="v"><button onclick="play('D')">▶ Varianta D</button> <b>fe-sieri</b><div class="t">Întindere pentru mușchii fe-sieri.</div><audio id="aD" src="pron/D.mp3" preload="auto"></audio></div>
+<div class="v"><button onclick="play('E')">▶ Varianta E</button> <b>fesiéri</b><div class="t">Întindere pentru mușchii fesiéri.</div><audio id="aE" src="pron/E.mp3" preload="auto"></audio></div>
+<script>function play(l){document.querySelectorAll('audio').forEach(a=>{a.pause();a.currentTime=0});document.getElementById('a'+l).play()}</script>
+</body></html>

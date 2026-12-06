@@ -568,7 +568,7 @@
         run.sig = null;
         Clock.resume(); setPauseBtn(false);
         if (sig.type === 'stop') { goHome(); return; }
-        if (sig.type === 'next') { if (only) { goHome(); return; } i++; }
+        if (sig.type === 'next') { if (only && i >= N - 1) { goHome(); return; } i++; }
         else if (sig.type === 'prev') { if (Clock.now() - exStart < 5000) i = Math.max(0, i - 1); }
       }
     }
